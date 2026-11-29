@@ -2,7 +2,8 @@ name: CI
 on:
   push: { branches: [main] }
   pull_request:
-permissions: { contents: read, pages: write, id-token: write }
+  workflow_dispatch:
+permissions: { contents: write }
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -15,15 +16,7 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npm run build-storybook -- --quiet
-      - uses: actions/upload-pages-artifact@v3
+      # Publishes Storybook to the gh-pages branch (GitHub Pages serves it).
+      - uses: JamesIves/github-pages-deploy-action@v4
         if: github.ref == 'refs/heads/main'
-        with: { path: storybook-static }
-  # Publishes Storybook to GitHub Pages. Enable once: Settings -> Pages -> Source: GitHub Actions.
-  pages:
-    if: github.ref == 'refs/heads/main'
-    needs: check
-    runs-on: ubuntu-latest
-    environment: { name: github-pages, url: '${{ steps.deploy.outputs.page_url }}' }
-    steps:
-      - id: deploy
-        uses: actions/deploy-pages@v4
+        with: { folder: storybook-static, branch: gh-pages, clean: true }
