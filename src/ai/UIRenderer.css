@@ -1,0 +1,6 @@
+.dd-ai-stack { display: flex; min-width: 0; }
+.dd-ai-stack--vertical { flex-direction: column; }
+.dd-ai-stack--horizontal { flex-direction: row; align-items: center; }
+.dd-ai-stack--wrap { flex-direction: row; flex-wrap: wrap; }
+.dd-ai-text { margin: 0; color: var(--color-text-primary); }
+.dd-ai-media { display: block; width: 100%; object-fit: cover; border-radius: var(--radius-xl); background: var(--color-accent-cream-bg); }

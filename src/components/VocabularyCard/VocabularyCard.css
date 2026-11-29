@@ -1,0 +1,8 @@
+.dd-vocab { display: flex; flex-direction: column; gap: var(--space-2); width: 280px; padding: var(--space-4); border-radius: var(--radius-xl); background: var(--color-accent-pink-bg); box-shadow: var(--elevation-2); }
+.dd-vocab__header { display: flex; align-items: center; }
+.dd-vocab__word { flex: 1; margin: 0; color: var(--color-accent-pink-fg); }
+.dd-vocab__pos, .dd-vocab__ipa { color: var(--color-text-secondary); }
+.dd-vocab__def { margin: 0; color: var(--color-text-primary); }
+.dd-vocab__pron { display: flex; align-items: center; gap: var(--space-2); }
+.dd-vocab__ipa { flex: 1; }
+.dd-vocab__pron .dd-icon-button { color: var(--color-text-brand); }

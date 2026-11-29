@@ -1,0 +1,52 @@
+/* Base layer: font + resets used by every component. Tokens live in tokens.css. */
+.dd-root,
+[class^='dd-'],
+[class*=' dd-'] {
+  box-sizing: border-box;
+  font-family: var(--font-family);
+  -webkit-font-smoothing: antialiased;
+}
+[class^='dd-'] *,
+[class*=' dd-'] * {
+  box-sizing: border-box;
+}
+.dd-reset-btn {
+  appearance: none;
+  border: 0;
+  margin: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.dd-reset-btn:disabled {
+  cursor: not-allowed;
+}
+.dd-focus:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+.dd-visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  [class^='dd-'],
+  [class*=' dd-'] {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Category hue scopes: set --hue-bg / --hue-strong / --hue-fg from the accent tokens. */
+.dd-hue-violet { --hue-bg: var(--color-accent-violet-bg); --hue-strong: var(--color-accent-violet-strong); --hue-fg: var(--color-accent-violet-fg); }
+.dd-hue-pink { --hue-bg: var(--color-accent-pink-bg); --hue-strong: var(--color-accent-pink-strong); --hue-fg: var(--color-accent-pink-fg); }
+.dd-hue-lime { --hue-bg: var(--color-accent-lime-bg); --hue-strong: var(--color-accent-lime-strong); --hue-fg: var(--color-accent-lime-fg); }
+.dd-hue-sky { --hue-bg: var(--color-accent-sky-bg); --hue-strong: var(--color-accent-sky-strong); --hue-fg: var(--color-accent-sky-fg); }
+.dd-hue-peach { --hue-bg: var(--color-accent-peach-bg); --hue-strong: var(--color-accent-peach-strong); --hue-fg: var(--color-accent-peach-fg); }
+.dd-hue-cream { --hue-bg: var(--color-accent-cream-bg); --hue-strong: var(--color-accent-cream-strong); --hue-fg: var(--color-accent-cream-fg); }

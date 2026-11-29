@@ -1,0 +1,1578 @@
+{
+  "system": "Doooodle Design System",
+  "version": "1.0.0",
+  "figmaFile": "https://www.figma.com/design/Nv6JODgBtGSMimdioqHIWN",
+  "platform": {
+    "device": "iPhone 393×852",
+    "safeTop": 54,
+    "screenMargin": "space/5 (20)",
+    "minTouchTarget": 48
+  },
+  "audience": "Kids 4–10 (primary) and parents (settings, account)",
+  "icons": {
+    "style": "24px grid, 2px round stroke",
+    "names": [
+      "arrow-left",
+      "arrow-right",
+      "close",
+      "check",
+      "plus",
+      "chevron-down",
+      "chevron-right",
+      "search",
+      "bell",
+      "home",
+      "book",
+      "brush",
+      "gallery",
+      "user",
+      "star",
+      "lock",
+      "sparkle",
+      "mic",
+      "volume",
+      "settings",
+      "ruler",
+      "eraser",
+      "hand",
+      "palette",
+      "camera",
+      "magic-eye",
+      "collapse",
+      "timer",
+      "more",
+      "undo",
+      "chevron-up"
+    ],
+    "figmaPrefix": "Icon/"
+  },
+  "components": [
+    {
+      "name": "Button",
+      "figma": {
+        "nodeId": "5009:146",
+        "componentKey": "910bc4f6d57338d3b5c529d550ffe1bfbd8d412a",
+        "variantCount": 24
+      },
+      "category": "action",
+      "purpose": "Trigger an action. The only button component.",
+      "props": {
+        "Label": {
+          "type": "TEXT",
+          "default": "Let’s go!"
+        },
+        "Leading icon": {
+          "type": "BOOLEAN",
+          "default": false
+        },
+        "Trailing icon": {
+          "type": "BOOLEAN",
+          "default": false
+        },
+        "Leading glyph": {
+          "type": "INSTANCE_SWAP",
+          "default": "Icon/arrow-left"
+        },
+        "Trailing glyph": {
+          "type": "INSTANCE_SWAP",
+          "default": "Icon/arrow-right"
+        },
+        "Variant": {
+          "type": "VARIANT",
+          "default": "Primary",
+          "options": [
+            "Primary",
+            "On Brand",
+            "Secondary",
+            "Ghost"
+          ]
+        },
+        "Size": {
+          "type": "VARIANT",
+          "default": "L",
+          "options": [
+            "L",
+            "M"
+          ]
+        },
+        "State": {
+          "type": "VARIANT",
+          "default": "Default",
+          "options": [
+            "Default",
+            "Pressed",
+            "Disabled"
+          ]
+        }
+      },
+      "use": [
+        "Primary (brand blue): the ONE main CTA per screen on light backgrounds (Next, Sign up, Submit)",
+        "On Brand (black): the main CTA when the background is bg/brand (onboarding, Magic Eye, topic picker) - never on light screens",
+        "Secondary: alternative action (Continue with Apple, Leave)",
+        "Ghost: low emphasis (Skip, Forgot password?)"
+      ],
+      "dont": [
+        "More than 1 main CTA (Primary/On Brand) per screen",
+        "Primary on bg/brand (blue on blue)",
+        "On Brand on light screens",
+        "Size M for a kid-facing primary CTA",
+        "Using Button for selection (use Chip / Answer Option)",
+        "Label text <16px or >3 words"
+      ],
+      "layout": "Hug width; in bottom CTA zone width=fill with screen margin space/5. Two side-by-side: equal fill, gap space/3.",
+      "tokens": [
+        "action/primary/*",
+        "action/on-brand/*",
+        "action/secondary/*",
+        "border/brand",
+        "action/disabled/*",
+        "radius/full",
+        "size/control-lg",
+        "size/control-md"
+      ],
+      "a11y": "Min 48px target. Label is a verb phrase.",
+      "replaces": [
+        "Primary Button",
+        "Secondary Button",
+        "Button",
+        "Small Button",
+        "Couple Button/Large"
+      ]
+    },
+    {
+      "name": "Icon Button",
+      "figma": {
+        "nodeId": "5009:199",
+        "componentKey": "80f8a9d8c1e2c5ed33e8e80f758bbd13df8873c2",
+        "variantCount": 16
+      },
+      "category": "action",
+      "purpose": "Circular icon-only action.",
+      "props": {
+        "Icon": {
+          "type": "INSTANCE_SWAP",
+          "default": "Icon/arrow-left"
+        },
+        "Variant": {
+          "type": "VARIANT",
+          "default": "Primary",
+          "options": [
+            "Primary",
+            "On Brand",
+            "Secondary",
+            "Ghost"
+          ]
+        },
+        "Size": {
+          "type": "VARIANT",
+          "default": "L",
+          "options": [
+            "L",
+            "M"
+          ]
+        },
+        "State": {
+          "type": "VARIANT",
+          "default": "Default",
+          "options": [
+            "Default",
+            "Disabled"
+          ]
+        }
+      },
+      "use": [
+        "Primary (blue) L: Create FAB / main icon action",
+        "On Brand (black) M: back/next & Top Bar back; any icon action on bg/brand",
+        "Secondary: drawing tools (camera, zoom)",
+        "Ghost: bell/search in Top Bar"
+      ],
+      "dont": [
+        "Icon-only for unfamiliar actions",
+        "Sizes below 48",
+        "Primary on bg/brand"
+      ],
+      "tokens": [
+        "action/primary/*",
+        "action/on-brand/*",
+        "action/secondary/bg",
+        "border/default"
+      ],
+      "a11y": "Accessible name = action verb ('Go back').",
+      "replaces": [
+        "arrow-circle-left",
+        "arrow-circle-right",
+        "Icon/ Zoom in",
+        "Icon/ Camera (as button)"
+      ]
+    },
+    {
+      "name": "Input",
+      "figma": {
+        "nodeId": "5010:56",
+        "componentKey": "4a9cb7e6d9a0fb1b21c0f96d97644928cc59a6ae",
+        "variantCount": 5
+      },
+      "category": "form",
+      "purpose": "Single-line text entry with persistent label.",
+      "props": {
+        "Label": {
+          "type": "TEXT",
+          "default": "What is the little artist’s name?"
+        },
+        "Value": {
+          "type": "TEXT",
+          "default": "Your child’s name"
+        },
+        "Helper": {
+          "type": "TEXT",
+          "default": "We only use it for your parents."
+        },
+        "Show helper": {
+          "type": "BOOLEAN",
+          "default": false
+        },
+        "Error message": {
+          "type": "TEXT",
+          "default": "Oops! That email looks incomplete."
+        },
+        "Trailing icon": {
+          "type": "BOOLEAN",
+          "default": false
+        },
+        "Trailing glyph": {
+          "type": "INSTANCE_SWAP",
+          "default": "Icon/close"
+        },
+        "State": {
+          "type": "VARIANT",
+          "default": "Default",
+          "options": [
+            "Default",
+            "Filled",
+            "Focus",
+            "Error",
+            "Disabled"
+          ]
+        }
+      },
+      "use": [
+        "Sign up / sign in",
+        "Profile edits (parent-facing)"
+      ],
+      "dont": [
+        "Placeholder as label",
+        "Asking kids to type when a Chip/Answer Option works"
+      ],
+      "tokens": [
+        "bg/surface",
+        "border/strong",
+        "border/focus",
+        "feedback/error/*",
+        "radius/lg",
+        "size/control-lg"
+      ],
+      "a11y": "Error shown as text + 2px red border; friendly fix-it copy.",
+      "replaces": [
+        "Input Field",
+        "Input field",
+        ".Input",
+        ".Label",
+        "Search box (field part)"
+      ]
+    },
+    {
+      "name": "Chip",
+      "figma": {
+        "nodeId": "5010:102",
+        "componentKey": "efe57d8b321b897a6d1b54120e002f9123b0bab7",
+        "variantCount": 6
+      },
+      "category": "selection",
+      "purpose": "Selectable pill for single/multi choice among short options.",
+      "props": {
+        "Label": {
+          "type": "TEXT",
+          "default": "Adventure"
+        },
+        "Leading icon": {
+          "type": "BOOLEAN",
+          "default": true
+        },
+        "Leading glyph": {
+          "type": "INSTANCE_SWAP",
+          "default": "Icon/sparkle"
+        },
+        "Size": {
+          "type": "VARIANT",
+          "default": "L",
+          "options": [
+            "L",
+            "M"
+          ]
+        },
+        "State": {
+          "type": "VARIANT",
+          "default": "Default",
+          "options": [
+            "Default",
+            "Selected",
+            "Disabled"
+          ]
+        }
+      },
+      "use": [
+        "Emotion check-in",
+        "Favourite topics",
+        "Filters / categories"
+      ],
+      "dont": [
+        "Navigation or actions",
+        "Non-interactive labels (use Tag)",
+        "Random colors per chip"
+      ],
+      "tokens": [
+        "bg/surface",
+        "selection/bg",
+        "selection/fg",
+        "border/default",
+        "border/selected"
+      ],
+      "a11y": "role checkbox/radio; Selected adds check icon (non-color cue).",
+      "replaces": [
+        "Topic tag",
+        "Chip/Emotion Day",
+        "Gategory",
+        "Tab (filter usage)"
+      ]
+    },
+    {
+      "name": "Answer Option",
+      "figma": {
+        "nodeId": "5010:136",
+        "componentKey": "16b2f080ae3d775f58a76fec6ab36f3bfbf8d600",
+        "variantCount": 5
+      },
+      "category": "selection",
+      "purpose": "Answer row in quizzes/tests with result feedback.",
+      "props": {
+        "Label": {
+          "type": "TEXT",
+          "default": "3 squares"
+        },
+        "Key": {
+          "type": "TEXT",
+          "default": "A"
+        },
+        "Show key": {
+          "type": "BOOLEAN",
+          "default": true
+        },
+        "State": {
+          "type": "VARIANT",
+          "default": "Default",
+          "options": [
+            "Default",
+            "Selected",
+            "Correct",
+            "Incorrect",
+            "Disabled"
+          ]
+        }
+      },
+      "use": [
+        "Lesson questions",
+        "Magic Eye test",
+        "Vocabulary"
+      ],
+      "dont": [
+        "Color-only feedback",
+        "More than 4 options"
+      ],
+      "layout": "Vertical stack gap space/3 (or 2-col grid for ≤4 very short answers). Width fill.",
+      "tokens": [
+        "bg/surface",
+        "border/brand",
+        "selection/*",
+        "feedback/success/*",
+        "feedback/error/*",
+        "radius/lg"
+      ],
+      "a11y": "Correct/Incorrect = color + icon + encouraging copy.",
+      "replaces": [
+        "Options Box",
+        "Secondary Button (quiz answers)"
+      ]
+    },
+    {
+      "name": "Toggle",
+      "figma": {
+        "nodeId": "5010:148",
+        "componentKey": "97858d6e62c1f20b50ccb20f0b7273a113a9db0c",
+        "variantCount": 4
+      },
+      "category": "selection",
+      "purpose": "Instant on/off setting.",
+      "props": {
+        "Value": {
+          "type": "VARIANT",
+          "default": "Off",
+          "options": [
+            "Off",
+            "On"
+          ]
+        },
+        "State": {
+          "type": "VARIANT",
+          "default": "Default",
+          "options": [
+            "Default",
+            "Disabled"
+          ]
+        }
+      },
+      "use": [
+        "Magic Lens mode",
+        "Music / sound effects"
+      ],
+      "dont": [
+        "Standalone without a label row",
+        "Settings that need Save"
+      ],
+      "tokens": [
+        "control/track-on",
+        "control/track-off",
+        "control/thumb"
+      ],
+      "a11y": "Lives inside List Row (row = 56px target).",
+      "replaces": [
+        "Toggle"
+      ]
+    },
+    {
+      "name": "Tag",
+      "figma": {
+        "nodeId": "5010:240",
+        "componentKey": "d96fe4633177621a9ae0379c57948e30aaccf82b",
+        "variantCount": 22
+      },
+      "category": "display",
+      "purpose": "Non-interactive label for level, status, counts, category.",
+      "props": {
+        "Label": {
+          "type": "TEXT",
+          "default": "Tag"
+        },
+        "Leading icon": {
+          "type": "BOOLEAN",
+          "default": false
+        },
+        "Leading glyph": {
+          "type": "INSTANCE_SWAP",
+          "default": "Icon/star"
+        },
+        "Tone": {
+          "type": "VARIANT",
+          "default": "Neutral",
+          "options": [
+            "Neutral",
+            "Brand",
+            "Violet",
+            "Pink",
+            "Lime",
+            "Sky",
+            "Peach",
+            "Success",
+            "Warning",
+            "Error",
+            "Inverse"
+          ]
+        },
+        "Size": {
+          "type": "VARIANT",
+          "default": "M",
+          "options": [
+            "M",
+            "S"
+          ]
+        }
+      },
+      "use": [
+        "Brand: level/info",
+        "Success: completed",
+        "Warning: streak/attention",
+        "Error: missed",
+        "Neutral: meta",
+        "Violet/Pink/Lime/Sky/Peach: category code matching the card hue",
+        "Inverse: on photos"
+      ],
+      "dont": [
+        "Making it tappable",
+        "Text <14px",
+        "More than 2 per card"
+      ],
+      "tokens": [
+        "accent/*/bg",
+        "accent/*/fg",
+        "feedback/*",
+        "bg/brand-subtle",
+        "text/brand"
+      ],
+      "replaces": [
+        "Tag",
+        "Badge",
+        "Lesson tag",
+        "Badges - Achievements (label part)"
+      ]
+    },
+    {
+      "name": "Tab Item",
+      "figma": {
+        "nodeId": "5012:39",
+        "componentKey": "979a1f721a58a619dbbbd9b3b36bb7b0c2d7c5fd",
+        "variantCount": 2
+      },
+      "category": "navigation",
+      "purpose": "Segment inside Tabs. Never standalone.",
+      "props": {
+        "Label": {
+          "type": "TEXT",
+          "default": "Practice"
+        },
+        "State": {
+          "type": "VARIANT",
+          "default": "Default",
+          "options": [
+            "Default",
+            "Selected"
+          ]
+        }
+      },
+      "tokens": [
+        "bg/surface-raised",
+        "text/primary",
+        "text/secondary"
+      ],
+      "replaces": [
+        "Tab"
+      ]
+    },
+    {
+      "name": "Tabs",
+      "figma": {
+        "nodeId": "5012:40",
+        "componentKey": "70f1868a94a48a7c6037daafe82b2ce5ea5a61f1",
+        "variantCount": 1
+      },
+      "category": "navigation",
+      "purpose": "Switch views within one screen (Tutorial / Practice / Vocabulary).",
+      "props": {
+        "Tab 1..3": {
+          "type": "EXPOSED_INSTANCE",
+          "default": "Tab Item"
+        }
+      },
+      "use": [
+        "2–4 equal segments, one-word labels"
+      ],
+      "dont": [
+        "Filtering lists (use Chip)",
+        "App-level navigation (use Bottom Nav)"
+      ],
+      "tokens": [
+        "bg/sunken",
+        "radius/full"
+      ],
+      "replaces": [
+        "Tab Bar"
+      ]
+    },
+    {
+      "name": "Progress Bar",
+      "figma": {
+        "nodeId": "5012:96",
+        "componentKey": "68805c827d29075f585c39080efec0327d594509",
+        "variantCount": 10
+      },
+      "category": "feedback",
+      "purpose": "Show completion.",
+      "props": {
+        "Label": {
+          "type": "TEXT",
+          "default": "Practice"
+        },
+        "Size": {
+          "type": "VARIANT",
+          "default": "M",
+          "options": [
+            "M",
+            "S"
+          ]
+        },
+        "Value": {
+          "type": "VARIANT",
+          "default": "0",
+          "options": [
+            "0",
+            "25",
+            "50",
+            "75",
+            "100"
+          ]
+        }
+      },
+      "use": [
+        "Lesson / question progress",
+        "Streak goals",
+        "Onboarding steps"
+      ],
+      "dont": [
+        "4px hairlines",
+        "M without a % or 'x of y' text"
+      ],
+      "tokens": [
+        "brand/accent",
+        "bg/sunken",
+        "radius/full"
+      ],
+      "replaces": [
+        "Progress bar",
+        "Progress line bar",
+        "Duration bar"
+      ]
+    },
+    {
+      "name": "List Row",
+      "figma": {
+        "nodeId": "5012:119",
+        "componentKey": "a9fbb9ed2026c4857aae34a9124f675e91d970b8",
+        "variantCount": 3
+      },
+      "category": "layout",
+      "purpose": "Settings / profile / notification row.",
+      "props": {
+        "Label": {
+          "type": "TEXT",
+          "default": "Background music"
+        },
+        "Leading icon": {
+          "type": "BOOLEAN",
+          "default": true
+        },
+        "Leading glyph": {
+          "type": "INSTANCE_SWAP",
+          "default": "Icon/settings"
+        },
+        "Trailing": {
+          "type": "VARIANT",
+          "default": "Chevron",
+          "options": [
+            "Chevron",
+            "Toggle",
+            "None"
+          ]
+        }
+      },
+      "use": [
+        "Chevron: navigates",
+        "Toggle: instant setting",
+        "None: info"
+      ],
+      "dont": [
+        "Rows shorter than 56"
+      ],
+      "tokens": [
+        "bg/surface",
+        "radius/lg",
+        "space/3",
+        "space/4"
+      ],
+      "replaces": [
+        "Function",
+        "General",
+        "Personal information"
+      ]
+    },
+    {
+      "name": "Top Bar",
+      "figma": {
+        "nodeId": "5012:140",
+        "componentKey": "d8b04df3dd19f0f27e613bf829b7683e65eb517f",
+        "variantCount": 2
+      },
+      "category": "navigation",
+      "purpose": "Screen header.",
+      "props": {
+        "Title": {
+          "type": "TEXT",
+          "default": "Stage 1"
+        },
+        "Show back": {
+          "type": "BOOLEAN",
+          "default": true
+        },
+        "Show action": {
+          "type": "BOOLEAN",
+          "default": true
+        },
+        "Type": {
+          "type": "VARIANT",
+          "default": "Compact",
+          "options": [
+            "Compact",
+            "Large title"
+          ]
+        }
+      },
+      "use": [
+        "Compact: inner screens (back + title)",
+        "Large title: tab-root screens"
+      ],
+      "dont": [
+        "Pairing with another header component",
+        "Titles >1 line"
+      ],
+      "tokens": [
+        "bg/canvas",
+        "heading/lg",
+        "display/md"
+      ],
+      "replaces": [
+        "Header",
+        "Top Bar"
+      ]
+    },
+    {
+      "name": "Nav Item",
+      "figma": {
+        "nodeId": "5012:156",
+        "componentKey": "70506d79eed6f7bba74e467d4538e2d96c45af1f",
+        "variantCount": 2
+      },
+      "category": "navigation",
+      "purpose": "Destination inside Bottom Nav. Never standalone.",
+      "props": {
+        "Label": {
+          "type": "TEXT",
+          "default": "Home"
+        },
+        "Icon": {
+          "type": "INSTANCE_SWAP",
+          "default": "Icon/home"
+        },
+        "State": {
+          "type": "VARIANT",
+          "default": "Default",
+          "options": [
+            "Default",
+            "Active"
+          ]
+        }
+      },
+      "tokens": [
+        "text/on-inverse",
+        "text/on-inverse-subtle",
+        "brand/accent"
+      ],
+      "replaces": [
+        "Icon/ Home-happy",
+        "Icon/ Collection",
+        "Icon/ Goal",
+        "Icon/ Account"
+      ]
+    },
+    {
+      "name": "Bottom Nav",
+      "figma": {
+        "nodeId": "5012:157",
+        "componentKey": "1a71b3eb5ba961eb0c69728a7a2828c2264c34ab",
+        "variantCount": 1
+      },
+      "category": "navigation",
+      "purpose": "App navigation on tab-root screens.",
+      "props": {
+        "Home|Lessons|Gallery|Me": {
+          "type": "EXPOSED_INSTANCE",
+          "default": "Nav Item"
+        }
+      },
+      "use": [
+        "Home, Lessons, Create (FAB), Gallery, Me"
+      ],
+      "dont": [
+        "Showing during lessons, practice or fullscreen drawing",
+        "Icon-only items"
+      ],
+      "layout": "Absolute, x=space/5, bottom 28px (above home indicator).",
+      "tokens": [
+        "bg/inverse",
+        "elevation/2",
+        "radius/full"
+      ],
+      "replaces": [
+        "Menu Botton Bar",
+        "MenuBar 02"
+      ]
+    },
+    {
+      "name": "Lesson Card",
+      "figma": {
+        "nodeId": "5013:174",
+        "componentKey": "36b07d2679cd177e9a96eb6eeb7d2dda96fa953f",
+        "variantCount": 6
+      },
+      "category": "content",
+      "purpose": "Entry point to a stage or lesson.",
+      "props": {
+        "Title": {
+          "type": "TEXT",
+          "default": "Play with shapes"
+        },
+        "Meta": {
+          "type": "TEXT",
+          "default": "Lesson 1–10"
+        },
+        "Layout": {
+          "type": "VARIANT",
+          "default": "Vertical",
+          "options": [
+            "Vertical",
+            "Horizontal"
+          ]
+        },
+        "State": {
+          "type": "VARIANT",
+          "default": "In progress",
+          "options": [
+            "In progress",
+            "Locked",
+            "Completed"
+          ]
+        }
+      },
+      "use": [
+        "Vertical: 2-col grid (170 wide)",
+        "Horizontal: list rows"
+      ],
+      "dont": [
+        "Mixing hues inside one card",
+        "Opacity on locked text"
+      ],
+      "color_rule": "Card = accent/{hue}/bg, artwork = accent/{hue}/strong, title = accent/{hue}/fg. One hue per stage. Rotate violet → pink → lime → sky → peach → cream.",
+      "tokens": [
+        "accent/*",
+        "radius/xl",
+        "radius/lg",
+        "space/3"
+      ],
+      "replaces": [
+        "Lesson card",
+        "Stage Card",
+        "Stage box",
+        "Card",
+        "Tales Card",
+        "Artwork Card"
+      ]
+    },
+    {
+      "name": "Dialog",
+      "figma": {
+        "nodeId": "5013:215",
+        "componentKey": "5bb888abac0e04abe12f25217db16eebd8a06936",
+        "variantCount": 2
+      },
+      "category": "overlay",
+      "purpose": "Modal for celebration or confirmation.",
+      "props": {
+        "Title": {
+          "type": "TEXT",
+          "default": "Doing great!"
+        },
+        "Body": {
+          "type": "TEXT",
+          "default": "Banana gives you a perfect 10!"
+        },
+        "Type": {
+          "type": "VARIANT",
+          "default": "Celebrate",
+          "options": [
+            "Celebrate",
+            "Confirm"
+          ]
+        }
+      },
+      "use": [
+        "Celebrate: one Primary action",
+        "Confirm: Secondary (risky) + Primary (safe) on the right"
+      ],
+      "dont": [
+        "Tilted/rotated cards",
+        "Title > 5 words or body > 2 lines"
+      ],
+      "layout": "Width 329, centered over bg/overlay at 50%.",
+      "tokens": [
+        "bg/surface-raised",
+        "elevation/3",
+        "radius/2xl",
+        "space/6"
+      ],
+      "replaces": [
+        "Complete Pop-up",
+        "Vocabulary popup (container)"
+      ]
+    },
+    {
+      "name": "Chat Bubble",
+      "figma": {
+        "nodeId": "5013:241",
+        "componentKey": "13f9a08d629dfaffe8101b39ff0b7190eb154b83",
+        "variantCount": 3
+      },
+      "category": "ai",
+      "purpose": "Message in Banana Chat (AI drawing buddy).",
+      "props": {
+        "Message": {
+          "type": "TEXT",
+          "default": "Let’s start with a dark blue sky, then add a big yellow moon!"
+        },
+        "Sender": {
+          "type": "VARIANT",
+          "default": "Kid",
+          "options": [
+            "Kid",
+            "AI",
+            "AI thinking"
+          ]
+        }
+      },
+      "use": [
+        "Kid: right, pink",
+        "AI: left with avatar + name",
+        "AI thinking: streaming placeholder"
+      ],
+      "dont": [
+        "Raw markdown",
+        "Bubbles wider than 75%"
+      ],
+      "ai_note": "Stream tokens into 'AI thinking', then set Sender=AI on completion. Split long instructions into numbered steps of ≤12 words.",
+      "tokens": [
+        "accent/pink/bg",
+        "accent/pink/fg",
+        "bg/surface",
+        "border/default",
+        "text/brand"
+      ],
+      "replaces": [
+        "Question Chat",
+        "Ask Box (message part)"
+      ]
+    },
+    {
+      "name": "Tool Button",
+      "figma": {
+        "nodeId": "5021:397",
+        "componentKey": "91e1ad44248209efa4d2143c70db1d0a1a219303",
+        "variantCount": 6
+      },
+      "category": "drawing",
+      "purpose": "A drawing tool or floating canvas control.",
+      "props": {
+        "Label": {
+          "type": "TEXT",
+          "default": "Brush"
+        },
+        "Icon": {
+          "type": "INSTANCE_SWAP",
+          "default": "Icon/brush"
+        },
+        "Layout": {
+          "type": "VARIANT",
+          "default": "Labeled",
+          "options": [
+            "Labeled",
+            "Icon only"
+          ]
+        },
+        "State": {
+          "type": "VARIANT",
+          "default": "Default",
+          "options": [
+            "Default",
+            "Selected",
+            "Disabled"
+          ]
+        }
+      },
+      "use": [
+        "Labeled 64×64: tools in Tool Dock (Brush, Ruler, Erase, Hand)",
+        "Icon only 48×48: canvas controls (Magic Lens, Ask Banana, Camera, Collapse, Undo)"
+      ],
+      "dont": [
+        "App actions (use Button / Icon Button)",
+        "More than one Selected tool per dock",
+        "Labels <14px"
+      ],
+      "tokens": [
+        "selection/*",
+        "border/selected",
+        "bg/surface-raised",
+        "elevation/1",
+        "radius/lg"
+      ],
+      "a11y": "Selected = pink fill + outline (non-color cue).",
+      "replaces": [
+        "Tools",
+        "Choose?=yes/no",
+        "Magic Lens",
+        "Icon/ Camera",
+        "Icon/ Zoom in",
+        "Icon/ Zoom out"
+      ]
+    },
+    {
+      "name": "Color Swatch",
+      "figma": {
+        "nodeId": "5021:414",
+        "componentKey": "93f1517e50c6311730368b968be2e8197fd7472d",
+        "variantCount": 2
+      },
+      "category": "drawing",
+      "purpose": "One crayon color in the drawing palette.",
+      "props": {
+        "Paint": {
+          "type": "FILL_OVERRIDE",
+          "default": "paint/purple",
+          "options": [
+            "paint/red",
+            "paint/orange",
+            "paint/yellow",
+            "paint/green",
+            "paint/blue",
+            "paint/purple",
+            "paint/pink",
+            "paint/brown",
+            "paint/black",
+            "paint/white"
+          ]
+        },
+        "State": {
+          "type": "VARIANT",
+          "default": "Default",
+          "options": [
+            "Default",
+            "Selected"
+          ]
+        }
+      },
+      "use": [
+        "Override Paint ellipse fill with a paint/* variable"
+      ],
+      "dont": [
+        "UI tokens as paint colors",
+        "More than one Selected"
+      ],
+      "tokens": [
+        "paint/*",
+        "border/focus",
+        "border/default"
+      ],
+      "a11y": "Selected = 3px ring (shape cue). Announce color name.",
+      "replaces": [
+        "Yellow",
+        "Red",
+        "Green",
+        "Blue (palette dots)",
+        "colors-palette"
+      ]
+    },
+    {
+      "name": "Timer",
+      "figma": {
+        "nodeId": "5021:433",
+        "componentKey": "ecde3c2fc3451950eef15aa38f5b2cc4160bdd21",
+        "variantCount": 3
+      },
+      "category": "feedback",
+      "purpose": "Countdown for practice/test. Display only.",
+      "props": {
+        "Time": {
+          "type": "TEXT",
+          "default": "60:00"
+        },
+        "State": {
+          "type": "VARIANT",
+          "default": "Running",
+          "options": [
+            "Running",
+            "Low time",
+            "Time's up"
+          ]
+        }
+      },
+      "use": [
+        "Running → Low time (last 10s) → Time's up"
+      ],
+      "dont": [
+        "Making it tappable",
+        "Showing in free-draw"
+      ],
+      "tokens": [
+        "bg/surface",
+        "border/selected",
+        "feedback/warning/*",
+        "feedback/error/*",
+        "reward/star"
+      ],
+      "a11y": "Announce at 10s and 0s; no pulse with Reduce Motion.",
+      "replaces": [
+        "Timer",
+        "timer"
+      ]
+    },
+    {
+      "name": "Menu Item",
+      "figma": {
+        "nodeId": "5023:360",
+        "componentKey": "f6855213196cdc04a2e38a809e8400ff256ac1df",
+        "variantCount": 3
+      },
+      "category": "selection",
+      "purpose": "Option inside a dropdown menu.",
+      "props": {
+        "Label": {
+          "type": "TEXT",
+          "default": "Lesson 2"
+        },
+        "Subtitle": {
+          "type": "TEXT",
+          "default": "The Traffic Light"
+        },
+        "State": {
+          "type": "VARIANT",
+          "default": "Default",
+          "options": [
+            "Default",
+            "Selected",
+            "Locked"
+          ]
+        }
+      },
+      "tokens": [
+        "bg/brand-subtle",
+        "text/brand",
+        "text/tertiary"
+      ],
+      "replaces": [
+        "(lesson list rows)"
+      ]
+    },
+    {
+      "name": "Lesson Picker",
+      "figma": {
+        "nodeId": "5023:406",
+        "componentKey": "8f08cde42f82eec0af4b15a223cfd7b1103e97eb",
+        "variantCount": 2
+      },
+      "category": "navigation",
+      "purpose": "Lesson header that opens a lesson menu.",
+      "props": {
+        "Title": {
+          "type": "TEXT",
+          "default": "Lesson 1"
+        },
+        "Subtitle": {
+          "type": "TEXT",
+          "default": "The Fruit Garden"
+        },
+        "State": {
+          "type": "VARIANT",
+          "default": "Closed",
+          "options": [
+            "Closed",
+            "Open"
+          ]
+        }
+      },
+      "use": [
+        "Closed: title + subtitle + chevron",
+        "Open: Menu of Menu Items (current Selected, future Locked)"
+      ],
+      "dont": [
+        "Pushing content down when open"
+      ],
+      "tokens": [
+        "bg/surface-raised",
+        "elevation/2",
+        "radius/xl"
+      ],
+      "replaces": [
+        "Lesson Dropdown",
+        "Lesson dropdown"
+      ]
+    },
+    {
+      "name": "Tool Dock",
+      "figma": {
+        "nodeId": "5023:482",
+        "componentKey": "29b2777f5d438139ed159bf9ae47c4bfed59d052",
+        "variantCount": 2
+      },
+      "category": "drawing",
+      "purpose": "Color row + tool row for drawing.",
+      "props": {
+        "Mode": {
+          "type": "VARIANT",
+          "default": "Expanded",
+          "options": [
+            "Expanded",
+            "Collapsed"
+          ]
+        }
+      },
+      "use": [
+        "Expanded: below Practice Canvas in lessons",
+        "Collapsed: floating pill in fullscreen drawing"
+      ],
+      "dont": [
+        "More than 5 visible swatches",
+        "No Selected tool"
+      ],
+      "tokens": [
+        "bg/sunken",
+        "bg/surface-raised",
+        "elevation/2",
+        "radius/xl"
+      ],
+      "replaces": [
+        "Tools - Normal",
+        "Tools (bar)"
+      ]
+    },
+    {
+      "name": "Practice Canvas",
+      "figma": {
+        "nodeId": "5023:486",
+        "componentKey": "afd2b280e97ecbc1c8fd502e457c9e87876112d9",
+        "variantCount": 1
+      },
+      "category": "drawing",
+      "purpose": "Drawing surface inside a lesson.",
+      "props": {
+        "Timer|Magic Lens|Undo|Ask Banana": {
+          "type": "EXPOSED_INSTANCE",
+          "default": "Timer / Tool Button"
+        },
+        "Artwork slot": {
+          "type": "SLOT",
+          "default": "tracing guide image"
+        }
+      },
+      "layout": "Width 353, height 360–480; top: Timer + Magic Lens; bottom-right: Undo + Ask Banana.",
+      "ai_note": "Ask Banana opens the Chat Bubble sheet with drawing hints.",
+      "tokens": [
+        "accent/cream/bg",
+        "radius/xl",
+        "space/3"
+      ],
+      "replaces": [
+        "Practice Space",
+        "Practice Space/State3",
+        "Funtion top"
+      ]
+    },
+    {
+      "name": "Search Bar",
+      "figma": {
+        "nodeId": "5026:526",
+        "componentKey": "888f0e62786854178371228911e3bf8f6cbeb94a",
+        "variantCount": 2
+      },
+      "category": "form",
+      "purpose": "Search in Gallery, Lessons, chat history.",
+      "props": {
+        "Query": {
+          "type": "TEXT",
+          "default": "Search everything"
+        },
+        "State": {
+          "type": "VARIANT",
+          "default": "Empty",
+          "options": [
+            "Empty",
+            "Typing"
+          ]
+        }
+      },
+      "use": [
+        "Empty: placeholder",
+        "Typing: focus ring + Clear (48px) + Cancel"
+      ],
+      "dont": [
+        "16px clear icons",
+        "Placeholder as the only instruction for kids"
+      ],
+      "tokens": [
+        "bg/sunken",
+        "border/focus",
+        "text/tertiary",
+        "radius/full",
+        "size/control-lg"
+      ],
+      "replaces": [
+        "Search box"
+      ]
+    },
+    {
+      "name": "Day Pill",
+      "figma": {
+        "nodeId": "5026:554",
+        "componentKey": "62f0431840adeba1e8fc9733ab0b573d53953262",
+        "variantCount": 4
+      },
+      "category": "display",
+      "purpose": "One day in the streak week strip.",
+      "props": {
+        "Weekday": {
+          "type": "TEXT",
+          "default": "Sun"
+        },
+        "Date": {
+          "type": "TEXT",
+          "default": "7"
+        },
+        "State": {
+          "type": "VARIANT",
+          "default": "Upcoming",
+          "options": [
+            "Upcoming",
+            "Done",
+            "Today",
+            "Missed"
+          ]
+        }
+      },
+      "use": [
+        "7 pills, space-between, width = content"
+      ],
+      "tokens": [
+        "bg/sunken",
+        "accent/pink/strong",
+        "bg/brand",
+        "reward/star"
+      ],
+      "a11y": "Done = star mark, Today = brand weekday label (not color alone).",
+      "replaces": [
+        "Date"
+      ]
+    },
+    {
+      "name": "Streak Card",
+      "figma": {
+        "nodeId": "5026:555",
+        "componentKey": "7ac559ec0e0eb649f529b4b74923cd646df1c2d2",
+        "variantCount": 1
+      },
+      "category": "content",
+      "purpose": "Daily goal / streak summary.",
+      "props": {
+        "Title|Value|Body": {
+          "type": "TEXT_LAYER",
+          "default": "Today / 100% / …"
+        },
+        "Progress|Time left|Points|Go": {
+          "type": "EXPOSED_INSTANCE",
+          "default": "Progress Bar / Tag / Icon Button"
+        },
+        "Hue": {
+          "type": "FILL_OVERRIDE",
+          "default": "accent/sky",
+          "options": [
+            "accent/sky",
+            "accent/pink",
+            "accent/lime",
+            "accent/violet",
+            "accent/peach",
+            "accent/cream"
+          ]
+        }
+      },
+      "use": [
+        "Stack vertically gap space/3",
+        "One hue per goal type (Today=sky, Practice=pink, Vocabulary=lime)"
+      ],
+      "dont": [
+        "Points without star icon",
+        "Body > 2 lines"
+      ],
+      "ai_note": "Only override the hue when it differs from the default (sky) - re-applying the same variable as an override can break the fill.",
+      "tokens": [
+        "accent/*",
+        "radius/xl",
+        "space/5"
+      ],
+      "replaces": [
+        "Streak Card"
+      ]
+    },
+    {
+      "name": "Vocabulary Card",
+      "figma": {
+        "nodeId": "5026:638",
+        "componentKey": "94298f35174f12de77bffaeac32fe24b07724fd8",
+        "variantCount": 2
+      },
+      "category": "overlay",
+      "purpose": "Word card popping from a tapped word in a lesson.",
+      "props": {
+        "Word": {
+          "type": "TEXT",
+          "default": "square"
+        },
+        "Part of speech": {
+          "type": "TEXT",
+          "default": "noun"
+        },
+        "Definition": {
+          "type": "TEXT",
+          "default": "A flat shape with four equal sides and four corners."
+        },
+        "IPA": {
+          "type": "TEXT",
+          "default": "/skweər/"
+        },
+        "State": {
+          "type": "VARIANT",
+          "default": "Default",
+          "options": [
+            "Default",
+            "Saved"
+          ]
+        }
+      },
+      "use": [
+        "Anchor below the tapped word, flip above if no room",
+        "Default → Saved"
+      ],
+      "dont": [
+        "Definitions > 15 words",
+        "More than one card open"
+      ],
+      "tokens": [
+        "accent/pink/bg",
+        "accent/pink/fg",
+        "elevation/2",
+        "radius/xl"
+      ],
+      "replaces": [
+        "Vocabulary popup",
+        "Vocabulary popup-Medium"
+      ]
+    },
+    {
+      "name": "Avatar",
+      "figma": {
+        "nodeId": "5026:674",
+        "componentKey": "406b3c281b2d8e1b97b706a1d2e991b68d3fa4a9",
+        "variantCount": 8
+      },
+      "category": "display",
+      "purpose": "Kid profile, friends, Banana in chat.",
+      "props": {
+        "Initials": {
+          "type": "TEXT",
+          "default": "OR"
+        },
+        "Show status": {
+          "type": "BOOLEAN",
+          "default": false
+        },
+        "Type": {
+          "type": "VARIANT",
+          "default": "Image",
+          "options": [
+            "Image",
+            "Initials"
+          ]
+        },
+        "Size": {
+          "type": "VARIANT",
+          "default": "S",
+          "options": [
+            "S",
+            "M",
+            "L",
+            "XL"
+          ]
+        }
+      },
+      "use": [
+        "Image: kid's own drawing or mascot",
+        "Initials: fallback"
+      ],
+      "dont": [
+        "Real photos of children",
+        "Tappable without a 48px wrapper"
+      ],
+      "tokens": [
+        "accent/*/strong",
+        "feedback/success/border",
+        "radius/full"
+      ],
+      "replaces": [
+        "Account",
+        "User Account (photo)",
+        "Online/ Offline"
+      ]
+    },
+    {
+      "name": "Empty State",
+      "figma": {
+        "nodeId": "5026:708",
+        "componentKey": "8e7f43192f759f0c91959878a985b99d2e041c09",
+        "variantCount": 2
+      },
+      "category": "feedback",
+      "purpose": "No results, empty gallery, offline, 404.",
+      "props": {
+        "Title": {
+          "type": "TEXT",
+          "default": "Oh no!"
+        },
+        "Body": {
+          "type": "TEXT",
+          "default": "Looks like we can’t find “nasty crocodile”. Try another word!"
+        },
+        "Show action": {
+          "type": "BOOLEAN",
+          "default": true
+        },
+        "Tone": {
+          "type": "VARIANT",
+          "default": "Light",
+          "options": [
+            "Light",
+            "On Brand"
+          ]
+        }
+      },
+      "use": [
+        "Light: inside normal screens",
+        "On Brand: full brand-blue error screens (Button On Brand)"
+      ],
+      "dont": [
+        "Error codes shown to kids",
+        "Blaming copy"
+      ],
+      "tokens": [
+        "bg/canvas",
+        "bg/brand",
+        "text/on-brand",
+        "accent/*",
+        "radius/2xl"
+      ],
+      "replaces": [
+        "Oh no! (search empty)",
+        "404 error"
+      ]
+    }
+  ]
+}

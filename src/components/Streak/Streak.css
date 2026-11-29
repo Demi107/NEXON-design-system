@@ -1,0 +1,16 @@
+.dd-day { display: flex; flex-direction: column; align-items: center; gap: var(--space-1); width: 44px; }
+.dd-day__weekday { color: var(--color-text-secondary); }
+.dd-day__date { width: 40px; height: 40px; border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; background: var(--color-bg-sunken); color: var(--color-text-secondary); }
+.dd-day__mark { height: 16px; color: var(--color-reward-star); }
+.dd-day--done .dd-day__date { background: var(--color-accent-pink-strong); color: var(--color-text-primary); }
+.dd-day--today .dd-day__date { background: var(--color-bg-brand); color: var(--color-text-on-brand); }
+.dd-day--today .dd-day__weekday { color: var(--color-text-brand); }
+.dd-day--missed .dd-day__date { background: var(--color-bg-surface); color: var(--color-text-tertiary); box-shadow: inset 0 0 0 1.5px var(--color-border-default); }
+
+.dd-streak { display: flex; flex-direction: column; gap: var(--space-3); width: 100%; padding: var(--space-5); border-radius: var(--radius-xl); background: var(--hue-bg); }
+.dd-streak__header { display: flex; justify-content: space-between; align-items: center; }
+.dd-streak__title { margin: 0; color: var(--hue-fg); }
+.dd-streak__value { color: var(--color-text-primary); }
+.dd-streak__body { margin: 0; color: var(--color-text-secondary); }
+.dd-streak__footer { display: flex; align-items: center; gap: var(--space-2); }
+.dd-streak__spacer { flex: 1; }

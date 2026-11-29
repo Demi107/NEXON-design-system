@@ -1,0 +1,22 @@
+import { Meta } from '@storybook/blocks';
+
+<Meta title="Introduction" />
+
+# Doooodle Design System
+
+React + TypeScript implementation of the Doooodle Figma library ([Figma file](https://www.figma.com/design/Nv6JODgBtGSMimdioqHIWN/AI-native-design-system)).
+Figma is the source of truth; names, variants and slots in code mirror Figma 1:1.
+
+**Layers:** Tokens → Components (30) → Patterns (7) → Templates (12, with slots) → Screens.
+
+## Kid-first rules
+- Touch target ≥ 48px (56 for the kid CTA). Kid-facing text ≥ 16px, instructions 20px, 14px absolute minimum.
+- One main CTA per layer (screen, overlay). Never use color alone to carry meaning.
+- Action blue `action/primary/bg` (#3454CC) for buttons; logo blue (#4169FF) only for logo, illustration and titles ≥ 24px.
+- On a brand-blue background, buttons switch to **On Brand** (black).
+- Category hues rotate violet → pink → lime → sky → peach → cream. One hue per stage.
+- Paint colors (`paint/*`) are for artwork only, never UI.
+
+## For AI
+Generate **template + slots JSON** (see `ai/design-system.md` §8), validate with `validateTree()`, render with `<UIRenderer>`.
+Try it in **AI / Playground**.

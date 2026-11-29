@@ -1,0 +1,11 @@
+.dd-lesson-card { display: flex; gap: var(--space-3); padding: var(--space-3); border-radius: var(--radius-xl); background: var(--hue-bg); text-align: left; width: 100%; }
+.dd-lesson-card--vertical { flex-direction: column; }
+.dd-lesson-card--horizontal { flex-direction: row; align-items: center; }
+.dd-lesson-card__art { display: flex; align-items: center; justify-content: center; border-radius: var(--radius-lg); background: var(--hue-strong); color: var(--color-text-primary); overflow: hidden; flex-shrink: 0; }
+.dd-lesson-card--vertical .dd-lesson-card__art { height: 100px; width: 100%; }
+.dd-lesson-card--horizontal .dd-lesson-card__art { width: 96px; height: 96px; }
+.dd-lesson-card__body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); flex: 1; min-width: 0; }
+.dd-lesson-card__title { color: var(--hue-fg); }
+.dd-lesson-card__meta { color: var(--color-text-secondary); }
+.dd-lesson-card--locked { cursor: default; }
+.dd-lesson-card--locked .dd-lesson-card__title { color: var(--color-text-secondary); }

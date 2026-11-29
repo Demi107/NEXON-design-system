@@ -1,0 +1,149 @@
+import templatesSpec from './contracts/templates.json';
+import componentsSpec from './contracts/components.json';
+import { tokens } from '../tokens/tokens';
+import { iconPaths } from '../icons/paths';
+import { type UINode, type UITree, type Props, isComponent, isPattern, isPlaceholder, isStack, isText, nodeName } from './schema';
+
+/** Lint for AI-generated trees. Mirrors design-system.md §9 so screens fail here before they reach a kid. */
+export interface Issue { level: 'error' | 'warning'; path: string; rule: string; message: string }
+export interface ValidationResult { valid: boolean; issues: Issue[] }
+
+interface SlotRegion { name: string; kind: 'slot' | 'text-in-template'; required?: boolean; accepts: string[]; slotSettings?: { minChildren?: number; maxChildren?: number; allowPreferredValuesOnly?: boolean } }
+interface TemplateSpec { name: string; regions: Array<{ kind: string } & Partial<SlotRegion> & { component?: string }>; noCTA?: boolean }
+interface ComponentSpec { name: string; props?: Record<string, { type: string; options?: string[] }> }
+
+const TEMPLATES = (templatesSpec as unknown as { templates: TemplateSpec[] }).templates;
+const PATTERNS = (templatesSpec as unknown as { patterns: { name: string; props?: Record<string, unknown> }[] }).patterns;
+const COMPONENTS = (componentsSpec as unknown as { components: ComponentSpec[] }).components;
+
+export const TEMPLATE_NAMES = TEMPLATES.map((t) => t.name);
+export const PATTERN_NAMES = PATTERNS.map((p) => p.name);
+export const COMPONENT_NAMES = COMPONENTS.map((c) => c.name);
+/** Code-only extras that exist as React components but are parts in Figma. */
+const EXTRA_COMPONENTS = ['Practice Canvas', 'Tool Dock', 'Timer', 'Streak Card', 'Vocabulary Card'];
+const KNOWN = new Set([...PATTERN_NAMES, ...COMPONENT_NAMES, ...EXTRA_COMPONENTS].map((n) => n.toLowerCase()));
+const TEXT_STYLES = new Set(Object.keys(tokens.typography));
+const DESCRIPTORS = /mascot|image|artwork|plate|illustration|dot grid|tracing|photo/i;
+
+export const getTemplateSpec = (name: string) => TEMPLATES.find((t) => t.name === name);
+const slotRegions = (t: TemplateSpec) => t.regions.filter((r): r is TemplateSpec['regions'][number] & SlotRegion => r.kind === 'slot' || r.kind === 'text-in-template');
+
+/** "Practice Canvas + Tool Dock (Practice, drawing)" -> ["practice canvas", "tool dock"]; "Chip (wrap)" -> ["chip"] */
+function acceptedNames(accepts: string[]): { names: Set<string>; text: boolean; placeholder: boolean } {
+  const names = new Set<string>();
+  let text = false, placeholder = false;
+  for (const a of accepts) {
+    if (/^text\b/i.test(a)) text = true;
+    if (DESCRIPTORS.test(a)) placeholder = true;
+    for (const part of a.replace(/\(.*?\)/g, '').split(/\+| - |,/)) {
+      const p = part.trim().toLowerCase();
+      // longest known name that the part starts with ("chip wrap size=m" -> "chip")
+      const hit = [...KNOWN].filter((k) => p === k || p.startsWith(`${k} `)).sort((x, y) => y.length - x.length)[0];
+      if (hit) names.add(hit);
+    }
+  }
+  return { names, text, placeholder };
+}
+
+function checkProps(kind: 'component' | 'pattern', name: string, props: Props | undefined, path: string, issues: Issue[]) {
+  if (!props) return;
+  for (const k of ['Icon', 'Leading glyph', 'Trailing glyph']) {
+    const v = props[k];
+    if (v !== undefined && !(String(v).replace(/^Icon\//, '') in iconPaths))
+      issues.push({ level: 'error', path: `${path}.props.${k}`, rule: 'icon', message: `Unknown icon "${String(v)}" - use one of the 33 icons in components.json` });
+  }
+  if (kind !== 'component') return;
+  const spec = COMPONENTS.find((c) => c.name === name);
+  if (!spec?.props) return;
+  for (const [k, v] of Object.entries(props)) {
+    const p = spec.props[k];
+    if (p?.type === 'VARIANT' && p.options && !p.options.includes(String(v)))
+      issues.push({ level: 'error', path: `${path}.props.${k}`, rule: 'variant-value', message: `${name}.${k} must be one of ${p.options.join(' | ')} (got "${String(v)}")` });
+  }
+}
+
+function labelOf(n: UINode): string {
+  const p = (isComponent(n) || isPattern(n) ? n.props : undefined) ?? {};
+  return String(p.Label ?? p.Title ?? '');
+}
+
+/** Counts main CTAs: Button Variant=Primary|On Brand, CTA Zone Primary action. */
+function countMainCTAs(nodes: UINode[]): number {
+  let n = 0;
+  for (const node of nodes) {
+    if (isComponent(node) && node.component === 'Button' && ['Primary', 'On Brand', undefined].includes(node.props?.Variant as string | undefined)) n++;
+    if (isPattern(node) && node.pattern === 'CTA Zone') n++;
+    if (isStack(node)) n += countMainCTAs(node.children);
+  }
+  return n;
+}
+
+function checkNode(node: UINode, path: string, accept: ReturnType<typeof acceptedNames> | null, issues: Issue[]) {
+  if (isStack(node)) {
+    for (const k of ['gap', 'padding'] as const) {
+      const v = node[k];
+      if (v && !(v.replace('space/', '') in tokens.space)) issues.push({ level: 'error', path: `${path}.${k}`, rule: 'token-only', message: `${k} must be a space token (got "${v}")` });
+    }
+    node.children.forEach((c, i) => checkNode(c, `${path}.children[${i}]`, accept, issues));
+    return;
+  }
+  if (isText(node)) {
+    const style = node.style.replace(/^text\//, '');
+    if (!TEXT_STYLES.has(style)) issues.push({ level: 'error', path, rule: 'token-only', message: `Text style "${node.style}" is not a text style token` });
+    if (['caption', 'label/sm'].includes(style)) issues.push({ level: 'warning', path, rule: 'kid-text-size', message: 'Kid-facing text should be ≥16px; caption/label-sm only for parent-facing meta' });
+    if (node.color && !(node.color in tokens.color)) issues.push({ level: 'error', path, rule: 'token-only', message: `Color "${node.color}" is not a semantic color token` });
+    if (accept && !accept.text) issues.push({ level: 'error', path, rule: 'slot-accepts', message: 'This slot does not accept free text' });
+    return;
+  }
+  if (isPlaceholder(node)) {
+    if (accept && !accept.placeholder) issues.push({ level: 'error', path, rule: 'slot-accepts', message: 'This slot does not accept an illustration/image placeholder' });
+    return;
+  }
+  const kind = isPattern(node) ? 'pattern' : 'component';
+  const name = nodeName(node);
+  if (!KNOWN.has(name.toLowerCase())) {
+    issues.push({ level: 'error', path, rule: 'unknown', message: `Unknown ${kind} "${name}" - use only names from components.json / templates.json` });
+    return;
+  }
+  if (accept && !accept.names.has(name.toLowerCase()))
+    issues.push({ level: 'error', path, rule: 'slot-accepts', message: `"${name}" is not accepted here (accepts: ${[...accept.names].join(', ') || 'text/placeholder only'})` });
+  checkProps(kind, name, (node as { props?: Props }).props, path, issues);
+  if (isComponent(node) && ['Button', 'Chip', 'Answer Option'].includes(name) && labelOf(node).length > 24)
+    issues.push({ level: 'warning', path, rule: 'kid-copy', message: `Label "${labelOf(node)}" is long - kid labels ≤ 3 words` });
+}
+
+export function validateTree(tree: UITree): ValidationResult {
+  const issues: Issue[] = [];
+  const spec = getTemplateSpec(tree.template);
+  if (!spec) return { valid: false, issues: [{ level: 'error', path: 'template', rule: 'unknown-template', message: `Unknown template "${tree.template}". Use one of: ${TEMPLATE_NAMES.join(', ')}` }] };
+
+  const regions = slotRegions(spec);
+  const slots = tree.slots ?? {};
+  for (const key of Object.keys(slots))
+    if (!regions.some((r) => r.name === key)) issues.push({ level: 'error', path: `slots.${key}`, rule: 'unknown-slot', message: `"${tree.template}" has no slot "${key}". Slots: ${regions.map((r) => r.name).join(', ') || 'none'}` });
+
+  for (const r of regions) {
+    const nodes = slots[r.name];
+    const path = `slots.${r.name}`;
+    if (!nodes || nodes.length === 0) {
+      if (r.required && r.kind === 'slot') issues.push({ level: 'error', path, rule: 'slot-required', message: `Slot "${r.name}" is required` });
+      continue;
+    }
+    const s = r.slotSettings ?? {};
+    if (s.minChildren !== undefined && nodes.length < s.minChildren) issues.push({ level: 'error', path, rule: 'slot-min', message: `"${r.name}" needs at least ${s.minChildren} item(s)` });
+    if (s.maxChildren !== undefined && nodes.length > s.maxChildren) issues.push({ level: 'error', path, rule: 'slot-max', message: `"${r.name}" allows at most ${s.maxChildren} item(s), got ${nodes.length}` });
+    const accept = acceptedNames(r.accepts ?? []);
+    nodes.forEach((n, i) => checkNode(n, `${path}[${i}]`, accept, issues));
+  }
+  (tree.overlay ?? []).forEach((n, i) => {
+    const name = nodeName(n);
+    if (!['Modal Overlay', 'Vocabulary Card', 'Dialog'].includes(name)) issues.push({ level: 'error', path: `overlay[${i}]`, rule: 'overlay', message: `Only Modal Overlay / Dialog / Vocabulary Card go in the overlay layer (got "${name}")` });
+  });
+
+  // One main CTA per layer: the screen layer = template's CTA Zone + any primary buttons inside slots.
+  const templateHasCTA = spec.regions.some((r) => r.component === 'CTA Zone');
+  const screenCTAs = (templateHasCTA ? 1 : 0) + countMainCTAs(Object.values(slots).flat());
+  if (screenCTAs > 1) issues.push({ level: 'error', path: 'slots', rule: 'one-main-cta', message: `Found ${screenCTAs} main CTAs on the screen layer - keep exactly one (use Secondary/Ghost for the rest)` });
+
+  return { valid: !issues.some((i) => i.level === 'error'), issues };
+}

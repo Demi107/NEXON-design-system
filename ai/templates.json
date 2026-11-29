@@ -1,0 +1,757 @@
+{
+  "system": "Doooodle Design System",
+  "version": "1.6.0",
+  "knownGaps": [
+    "Video Player (Tutorial tab)",
+    "Camera capture pattern (Stage 4 camera)"
+  ],
+  "howToUse": [
+    "1. Pick exactly ONE template by 'use'.",
+    "2. Create an instance of figma.componentKey.",
+    "3. Set props on exposed fixed instances (Top Bar, CTA Zone, Tabs…).",
+    "4. Fill each native slot with components/patterns from 'accepts' (respect slotSettings).",
+    "5. Overlays (Dialog, Vocabulary Card) go in a wrapper frame above the template instance.",
+    "6. Verify slot limitViolations == [] and run the lint checklist (design-system.md §9)."
+  ],
+  "slotConvention": "Templates are Figma COMPONENTS with native slots (SlotNode, component property type SLOT). Designers: insert the template instance, edit exposed fixed parts from the instance panel, drop components into slots (preferred components listed first; slot shows limit warnings). Never detach. Plugins/AI: find the SLOT node by name inside the instance, clear default children, append content, then check slotNode.limitViolations is [].",
+  "patterns": [
+    {
+      "name": "CTA Zone",
+      "figma": {
+        "nodeId": "5030:48",
+        "componentKey": "477060e044a582180cf95535bc6f7ce4140ce065"
+      },
+      "props": {
+        "Actions": [
+          "Single",
+          "Double"
+        ],
+        "Tone": [
+          "Light",
+          "On Brand"
+        ]
+      },
+      "exposed": [
+        "Primary action",
+        "Secondary action"
+      ],
+      "rules": [
+        "Exactly one per non-tab-root screen, pinned bottom",
+        "Tone follows background: Light→Primary blue, On Brand→black button",
+        "Double only for a real alternative"
+      ]
+    },
+    {
+      "name": "Section Header",
+      "figma": {
+        "nodeId": "5030:64",
+        "componentKey": "b1374e5aecabe52b220452c922ba3c1bb4c5171f"
+      },
+      "props": {
+        "Action": [
+          "None",
+          "See all"
+        ],
+        "Title": "text"
+      },
+      "exposed": [
+        "Action"
+      ],
+      "rules": [
+        "Title ≤ 3 words",
+        "Gap to content space/3; between sections space/6"
+      ]
+    },
+    {
+      "name": "Question Block",
+      "figma": {
+        "nodeId": "5030:157",
+        "componentKey": "0b8320b97e4a6a2a27215f6bc6a283895bb30ca7"
+      },
+      "props": {
+        "Layout": [
+          "List",
+          "Grid"
+        ],
+        "Question": "text"
+      },
+      "exposed": [
+        "Option A",
+        "Option B",
+        "Option C",
+        "Option D"
+      ],
+      "rules": [
+        "List: 2–4 answers; Grid: exactly 4 very short answers",
+        "State flow Default→Selected→Correct/Incorrect, others Disabled"
+      ]
+    },
+    {
+      "name": "Card Grid",
+      "figma": {
+        "nodeId": "5030:889",
+        "componentKey": "21d992b4450f85381d631b28314fa23478cfbe6c"
+      },
+      "props": {
+        "Layout": [
+          "Grid",
+          "List"
+        ]
+      },
+      "exposed": [
+        "Header",
+        "Card 1",
+        "Card 2",
+        "Card 3",
+        "Card 4"
+      ],
+      "rules": [
+        "Grid on Home/browse, List in search & lesson lists",
+        "Hue rotation violet→pink→lime→sky→peach→cream"
+      ]
+    },
+    {
+      "name": "Auth Form",
+      "figma": {
+        "nodeId": "5030:993",
+        "componentKey": "d1db7379aa7600f268a7f9a61a6aacc75d6b2d22"
+      },
+      "props": {
+        "Type": [
+          "Sign up",
+          "Sign in"
+        ]
+      },
+      "exposed": [
+        "Name",
+        "Email",
+        "Password",
+        "Submit",
+        "Switch"
+      ],
+      "rules": [
+        "Parent-facing",
+        "Never ask a child's email or age"
+      ]
+    },
+    {
+      "name": "Chat Composer",
+      "figma": {
+        "nodeId": "5030:1020",
+        "componentKey": "3873392bcdc9e8c9d5c6256a28c58425b73f7195"
+      },
+      "props": {
+        "State": [
+          "Empty",
+          "Typing"
+        ],
+        "Message": "text"
+      },
+      "rules": [
+        "Voice-first: Empty shows mic",
+        "Replaces CTA Zone on Chat screens"
+      ]
+    },
+    {
+      "name": "Modal Overlay",
+      "figma": {
+        "nodeId": "5030:1061",
+        "componentKey": "490d7c0d84521b843a956f235e7a8dd238dbee2c"
+      },
+      "props": {
+        "Type": [
+          "Celebrate",
+          "Confirm"
+        ]
+      },
+      "exposed": [
+        "Dialog"
+      ],
+      "rules": [
+        "Top layer of the screen, absolute 0,0; screen height fixed 852",
+        "Tap-outside dismiss only for Celebrate",
+        "Scrim is a separate 50%-opacity layer (variable-bound fill opacity does not reach instances)"
+      ]
+    }
+  ],
+  "templates": [
+    {
+      "name": "Tab Root",
+      "figma": {
+        "nodeId": "5039:583",
+        "componentKey": "38ff5c618774f350bd05651a6038fb46965f005e",
+        "type": "COMPONENT"
+      },
+      "use": "Home, Lessons, Gallery, Me, Notifications (bottom-nav destinations)",
+      "background": "bg/canvas",
+      "regions": [
+        {
+          "kind": "fixed",
+          "component": "Top Bar",
+          "props": {
+            "Type": "Large title"
+          }
+        },
+        {
+          "name": "Sections",
+          "kind": "slot",
+          "required": true,
+          "accepts": [
+            "Section Header",
+            "Card Grid",
+            "Streak Card",
+            "Chip",
+            "Search Bar",
+            "Lesson Card"
+          ],
+          "rules": [
+            "1–4 sections, gap space/6",
+            "add 100px bottom padding under Bottom Nav"
+          ],
+          "figmaSlotProperty": "Sections#5039:0",
+          "slotSettings": {
+            "minChildren": 1,
+            "maxChildren": 8,
+            "stretchChildOnInsert": true
+          }
+        },
+        {
+          "kind": "fixed",
+          "component": "Bottom Nav",
+          "props": {
+            "position": "absolute bottom 28"
+          }
+        }
+      ],
+      "noCTA": true
+    },
+    {
+      "name": "Stage Overview",
+      "figma": {
+        "nodeId": "5039:1112",
+        "componentKey": "e09a8fd1190e453436ab18138b0a7b3ab2b672bb",
+        "type": "COMPONENT"
+      },
+      "use": "List of lessons inside one stage",
+      "background": "bg/canvas",
+      "scrolls": true,
+      "regions": [
+        {
+          "kind": "fixed",
+          "component": "Top Bar",
+          "props": {
+            "Type": "Compact",
+            "Title": "Stage n"
+          }
+        },
+        {
+          "kind": "fixed",
+          "component": "Tag",
+          "props": {
+            "Tone": "stage hue",
+            "Label": "stage name"
+          }
+        },
+        {
+          "kind": "fixed",
+          "component": "Progress Bar",
+          "props": {
+            "Size": "M",
+            "Label": "x of y lessons done"
+          }
+        },
+        {
+          "name": "Lessons",
+          "kind": "slot",
+          "required": true,
+          "accepts": [
+            "Lesson Card (Layout=Vertical)"
+          ],
+          "rules": [
+            "2-column wrap 170.5 + 12 + 170.5",
+            "all cards use the stage hue",
+            "Locked cards stay visible, in order"
+          ],
+          "figmaSlotProperty": "Lessons#5039:1",
+          "slotSettings": {
+            "minChildren": 1,
+            "stretchChildOnInsert": true
+          }
+        }
+      ],
+      "noCTA": true
+    },
+    {
+      "name": "Lesson",
+      "figma": {
+        "nodeId": "5039:1114",
+        "componentKey": "cd36329f350b6f989779fe7151ea136af0787903",
+        "type": "COMPONENT"
+      },
+      "use": "Any lesson screen: tabs Tutorial / Practice / Vocabulary",
+      "background": "bg/canvas",
+      "scrolls": true,
+      "regions": [
+        {
+          "kind": "fixed",
+          "component": "Top Bar",
+          "props": {
+            "Type": "Compact"
+          }
+        },
+        {
+          "kind": "fixed",
+          "component": "Progress Bar",
+          "props": {
+            "Size": "S"
+          }
+        },
+        {
+          "kind": "fixed",
+          "component": "Lesson Picker"
+        },
+        {
+          "kind": "fixed",
+          "component": "Tabs",
+          "props": {
+            "note": "hide Tab 1 when a lesson has no tutorial"
+          }
+        },
+        {
+          "name": "Instruction",
+          "kind": "slot",
+          "required": true,
+          "accepts": [
+            "text body/lg"
+          ],
+          "rules": [
+            "1–2 sentences",
+            "key words as text/brand underlined links → Vocabulary Card"
+          ],
+          "figmaSlotProperty": "Instruction#5039:2",
+          "slotSettings": {
+            "minChildren": 1,
+            "maxChildren": 1
+          }
+        },
+        {
+          "name": "Activity",
+          "kind": "slot",
+          "required": true,
+          "accepts": [
+            "Practice Canvas + Tool Dock (Practice, drawing)",
+            "Timer + Question Block Layout=Grid (Practice, choose)",
+            "Video Player + caption (Tutorial) - COMPONENT MISSING",
+            "Tag (count) + Chip wrap Size=M (Vocabulary)"
+          ],
+          "rules": [
+            "exactly one activity type, decided by the selected Tab"
+          ],
+          "figmaSlotProperty": "Activity#5039:3",
+          "slotSettings": {
+            "minChildren": 1,
+            "maxChildren": 3
+          }
+        },
+        {
+          "kind": "fixed",
+          "component": "CTA Zone",
+          "props": {
+            "Actions": "Single",
+            "Tone": "Light",
+            "Primary label": "Submit | Check | Let’s practice"
+          }
+        }
+      ],
+      "overlays": [
+        "Vocabulary Card (absolute, under the tapped word)",
+        "Modal Overlay Celebrate | Confirm (absolute 0,0; screen height fixed 852)"
+      ]
+    },
+    {
+      "name": "Lesson Result",
+      "figma": {
+        "nodeId": "5039:1117",
+        "componentKey": "55cf277703674814a99c161f3de921553c3c72c9",
+        "type": "COMPONENT"
+      },
+      "use": "After submitting a drawing (Completed works)",
+      "background": "bg/canvas",
+      "regions": [
+        {
+          "kind": "fixed",
+          "component": "Top Bar",
+          "props": {
+            "Type": "Compact"
+          }
+        },
+        {
+          "kind": "fixed",
+          "component": "Title text display/md centered",
+          "props": "\"Great job, {name}!\""
+        },
+        {
+          "name": "Artwork",
+          "kind": "slot",
+          "required": true,
+          "accepts": [
+            "image of the kid’s drawing on accent/cream/bg, radius/xl, 280–340 tall"
+          ],
+          "figmaSlotProperty": "Artwork#5039:4",
+          "slotSettings": {
+            "minChildren": 1,
+            "maxChildren": 1
+          }
+        },
+        {
+          "kind": "fixed",
+          "component": "Stats: Tag Violet time + Tag Warning points(star)"
+        },
+        {
+          "name": "Feedback",
+          "kind": "slot",
+          "required": true,
+          "accepts": [
+            "Chat Bubble Sender=AI"
+          ],
+          "rules": [
+            "1–2 encouraging sentences + 1 concrete tip"
+          ],
+          "figmaSlotProperty": "Feedback#5039:5",
+          "slotSettings": {
+            "minChildren": 1,
+            "maxChildren": 1,
+            "allowPreferredValuesOnly": true
+          }
+        },
+        {
+          "kind": "fixed",
+          "component": "CTA Zone",
+          "props": {
+            "Actions": "Double",
+            "Secondary": "Save",
+            "Primary": "Next lesson"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Quiz",
+      "figma": {
+        "nodeId": "5039:1120",
+        "componentKey": "e0f8be3d98e82a314be3648a2ca8e4dde223ef10",
+        "type": "COMPONENT"
+      },
+      "use": "Questions, tests (Magic Eye), vocabulary checks",
+      "background": "bg/canvas",
+      "regions": [
+        {
+          "kind": "fixed",
+          "component": "Top Bar",
+          "props": {
+            "Type": "Compact"
+          }
+        },
+        {
+          "kind": "fixed",
+          "component": "Progress Bar",
+          "props": {
+            "Size": "M",
+            "Label": "Question x of y"
+          }
+        },
+        {
+          "name": "Question",
+          "kind": "text-in-template",
+          "required": true,
+          "accepts": [
+            "Question Block"
+          ],
+          "note": "edited directly on the instance (not a native slot)"
+        },
+        {
+          "kind": "fixed",
+          "component": "CTA Zone",
+          "props": {
+            "Actions": "Single",
+            "Tone": "Light",
+            "Primary label": "Check → Next"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Onboarding Step - Brand",
+      "figma": {
+        "nodeId": "5039:1121",
+        "componentKey": "b70f603b6155c28a610dd6bc53f6f060a33ad8cd",
+        "type": "COMPONENT"
+      },
+      "use": "Intro / welcome steps on brand blue",
+      "background": "bg/brand",
+      "regions": [
+        {
+          "kind": "fixed",
+          "component": "Step bar: Icon Button On Brand + Progress Bar S + Ghost Skip"
+        },
+        {
+          "name": "Title & Body",
+          "kind": "text-in-template",
+          "required": true,
+          "accepts": [
+            "text display/lg text/on-brand",
+            "text body/lg text/on-brand"
+          ],
+          "note": "edited directly on the instance (not a native slot)"
+        },
+        {
+          "name": "Illustration",
+          "kind": "slot",
+          "required": true,
+          "accepts": [
+            "mascot",
+            "Magic Eye plate",
+            "Chip (wrap)"
+          ],
+          "figmaSlotProperty": "Illustration#5039:6",
+          "slotSettings": {
+            "minChildren": 1
+          }
+        },
+        {
+          "kind": "fixed",
+          "component": "CTA Zone",
+          "props": {
+            "Actions": "Single",
+            "Tone": "On Brand"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Onboarding Step - Light",
+      "figma": {
+        "nodeId": "5039:1123",
+        "componentKey": "a40cf9ab20888a7d987a40e41383bbeea5c79a8a",
+        "type": "COMPONENT"
+      },
+      "use": "Onboarding steps that need content contrast (topic picker, language)",
+      "background": "bg/canvas",
+      "regions": [
+        {
+          "kind": "fixed",
+          "component": "Step bar"
+        },
+        {
+          "name": "Title & Body",
+          "kind": "text-in-template",
+          "required": true,
+          "accepts": [
+            "text display/lg",
+            "text body/lg"
+          ],
+          "note": "edited directly on the instance (not a native slot)"
+        },
+        {
+          "name": "Illustration",
+          "kind": "slot",
+          "required": true,
+          "accepts": [
+            "mascot",
+            "Chip (wrap)",
+            "List Row"
+          ],
+          "figmaSlotProperty": "Illustration#5039:7",
+          "slotSettings": {
+            "minChildren": 1
+          }
+        },
+        {
+          "kind": "fixed",
+          "component": "CTA Zone",
+          "props": {
+            "Actions": "Single",
+            "Tone": "Light"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Fullscreen Drawing",
+      "figma": {
+        "nodeId": "5039:1125",
+        "componentKey": "ecd44ae0684022412e51af5cfb7f733a1773747e",
+        "type": "COMPONENT"
+      },
+      "use": "Free draw, practice expanded, camera mode",
+      "background": "accent/cream/bg",
+      "regions": [
+        {
+          "name": "Canvas",
+          "kind": "slot",
+          "required": true,
+          "accepts": [
+            "artwork / dot grid / tracing guide"
+          ],
+          "figmaSlotProperty": "Canvas#5039:8",
+          "slotSettings": {}
+        },
+        {
+          "kind": "fixed",
+          "component": "Timer",
+          "props": {
+            "position": "top-left 20,62",
+            "optional": true
+          }
+        },
+        {
+          "kind": "fixed",
+          "component": "Tool Button Magic Lens",
+          "props": {
+            "position": "top-right"
+          }
+        },
+        {
+          "kind": "fixed",
+          "component": "Tool Dock",
+          "props": {
+            "Mode": "Collapsed",
+            "position": "bottom-left"
+          }
+        },
+        {
+          "kind": "fixed",
+          "component": "Tool Button Collapse / Camera / Ask Banana",
+          "props": {
+            "position": "bottom row"
+          }
+        }
+      ],
+      "noCTA": true
+    },
+    {
+      "name": "Chat",
+      "figma": {
+        "nodeId": "5039:1127",
+        "componentKey": "ad9a97dd26d8535968477307c0345fe85bfd0855",
+        "type": "COMPONENT"
+      },
+      "use": "Banana Chat (AI drawing buddy)",
+      "background": "bg/canvas",
+      "regions": [
+        {
+          "kind": "fixed",
+          "component": "Top Bar",
+          "props": {
+            "Type": "Compact",
+            "Title": "Banana Chat"
+          }
+        },
+        {
+          "name": "Messages",
+          "kind": "slot",
+          "required": true,
+          "accepts": [
+            "Chat Bubble"
+          ],
+          "rules": [
+            "newest at bottom",
+            "stream into Sender=AI thinking, then switch to AI"
+          ],
+          "figmaSlotProperty": "Messages#5039:9",
+          "slotSettings": {
+            "allowPreferredValuesOnly": true
+          }
+        },
+        {
+          "kind": "fixed",
+          "component": "Chat Composer"
+        }
+      ],
+      "noCTA": true
+    },
+    {
+      "name": "Settings",
+      "figma": {
+        "nodeId": "5039:1129",
+        "componentKey": "83645243394f3a7f03ac11ce11c397685dd30f79",
+        "type": "COMPONENT"
+      },
+      "use": "Profile & settings (parent-facing)",
+      "background": "bg/canvas",
+      "regions": [
+        {
+          "kind": "fixed",
+          "component": "Top Bar",
+          "props": {
+            "Type": "Compact"
+          }
+        },
+        {
+          "kind": "fixed",
+          "component": "Profile row: Avatar L + name + Tag"
+        },
+        {
+          "name": "Groups",
+          "kind": "slot",
+          "required": true,
+          "accepts": [
+            "Section Header",
+            "List Row"
+          ],
+          "rules": [
+            "1–6 rows per group",
+            "destructive rows last"
+          ],
+          "figmaSlotProperty": "Groups#5039:10",
+          "slotSettings": {
+            "minChildren": 1
+          }
+        }
+      ],
+      "noCTA": true
+    },
+    {
+      "name": "Status - Empty",
+      "figma": {
+        "nodeId": "5039:1131",
+        "componentKey": "a3215b18bbc12bc295168695402ab388bcef7649",
+        "type": "COMPONENT"
+      },
+      "use": "No results, empty gallery, offline inside a flow",
+      "background": "bg/canvas",
+      "regions": [
+        {
+          "kind": "fixed",
+          "component": "Top Bar",
+          "props": {
+            "Type": "Compact",
+            "optional": true
+          }
+        },
+        {
+          "kind": "fixed",
+          "component": "Empty State",
+          "note": "exposed instance; set Title/Body/Tone"
+        }
+      ]
+    },
+    {
+      "name": "Status - Error",
+      "figma": {
+        "nodeId": "5039:1132",
+        "componentKey": "f57ca5a19e2408521704bec8250a2b1088e61b53",
+        "type": "COMPONENT"
+      },
+      "use": "404 / fatal error full screen",
+      "background": "bg/brand",
+      "regions": [
+        {
+          "kind": "fixed",
+          "component": "Empty State",
+          "note": "exposed instance; set Title/Body/Tone"
+        }
+      ]
+    }
+  ]
+}
