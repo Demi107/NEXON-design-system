@@ -14,7 +14,8 @@
     "./styles.css": "./dist/style.css",
     "./tokens.css": "./src/tokens/tokens.css",
     "./tokens.json": "./src/tokens/tokens.json",
-    "./ai/*": "./ai/*"
+    "./ai/*": "./ai/*",
+    "./schema.json": "./ai/ui-tree.schema.json"
   },
   "files": [
     "dist",
@@ -25,7 +26,7 @@
     "**/*.css"
   ],
   "scripts": {
-    "tokens": "node scripts/build-tokens.mjs",
+    "tokens": "node scripts/build-tokens.mjs && node scripts/build-schema.mjs",
     "dev": "storybook dev -p 6006",
     "build": "npm run tokens && tsc -p tsconfig.build.json && vite build",
     "build-storybook": "storybook build",
@@ -48,6 +49,7 @@
     "@types/react": "^18.3.32",
     "@types/react-dom": "^18.3.7",
     "@vitejs/plugin-react": "^4.7.0",
+    "ajv": "^8.20.0",
     "jsdom": "^25.0.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",

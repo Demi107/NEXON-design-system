@@ -46,7 +46,7 @@ import { Lesson, PracticeCanvas, ToolDock } from '@doooodle/design-system';
 | `src/patterns` | CTA Zone, Section Header, Question Block, Card Grid, Auth Form, Chat Composer, Modal Overlay |
 | `src/templates` | 12 screen templates. Every Figma **slot** is a `ReactNode` prop with the same name |
 | `src/ai` | `UIRenderer`, `validateTree()`, the JSON schema types and example trees |
-| `ai/` | Machine-readable contracts: `design-system.md`, `tokens.json`, `components.json`, `templates.json` |
+| `ai/` | Machine-readable contracts: `design-system.md` (UI rules), `content-rules.md` (Banana voice, copy, child safety), `ui-tree.schema.json` (structured output schema), `tokens.json`, `components.json`, `templates.json` |
 
 ### Templates and slots (Figma ⇄ code)
 
@@ -119,11 +119,32 @@ const result = validateTree(tree);   // { valid, issues: [{ level, path, rule, m
 
 When validation fails, `UIRenderer` shows a friendly error screen instead of a broken one (pass `unsafe` to render anyway in development). Try it in Storybook under **AI / Playground**.
 
+### Calling Claude from the backend
+
+```ts
+import Anthropic from '@anthropic-ai/sdk';
+import { buildGenerationRequest, parseGenerationResponse } from '@doooodle/design-system';
+
+const req = buildGenerationRequest({
+  screenIntent: 'lesson.practice',
+  kid: { displayName: 'Orion', ageBand: '6-7', locale: 'en', readingLevel: 'early' },
+  lesson: { stage: 1, stageName: 'Shapes', hue: 'violet', title: 'The Traffic Light', goal: 'Draw three equal circles' },
+  progress: { done: 3, total: 10, points: 120 },
+});
+const res = await new Anthropic().messages.create({ model: process.env.CLAUDE_MODEL!, max_tokens: 4000, ...req });
+const { tree, meta, validation } = parseGenerationResponse(res);
+// validation.valid === false -> log issues, render the fallback
+// meta.safety === 'escalate' -> run the parent notification flow (content-rules.md §4.3)
+// send `tree` to the app -> <UIRenderer tree={tree} onAction={...} />
+```
+
+What the model receives on every call: `content-rules.md` + `design-system.md` + `templates.json` (cached system prompt), the context JSON, and `ui-tree.schema.json` as the only tool it may call. It never sees the database or past sessions; everything it needs is in the request. Run this on the server only: never ship the API key in the app.
+
 ## Workflow
 
 1. **Change design in Figma first** (variables, components, slots).
 2. Re-export `ai/*.json` and `src/tokens/tokens.json`.
-3. `npm run build`: regenerates tokens, syncs AI contracts into `src/ai/contracts`, type-checks and builds `dist/`.
+3. `npm run build`: regenerates tokens and `ai/ui-tree.schema.json`, syncs AI contracts into `src/ai/contracts`, type-checks and builds `dist/`.
 4. `npm test`: validator and renderer tests (all example trees must stay valid).
 
 ```bash

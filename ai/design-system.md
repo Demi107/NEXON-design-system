@@ -264,6 +264,8 @@ AI generators output: one template, prop values for fixed regions, and content f
 }
 ```
 
+Response envelope, JSON Schema and words/safety rules: see `content-rules.md` (§6 context contract) and `ui-tree.schema.json`.
+
 Node kinds inside slots: `pattern`, `component` (name + props exactly as in the JSON contracts), `stack` (vertical | horizontal | wrap; gap/padding = space tokens), `text` (style + color tokens only), `slot` (illustration/photo/mascot placeholder). Anything a slot does not `accept` is invalid.
 
 ---

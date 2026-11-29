@@ -1,0 +1,2247 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Demi107/NEXON-design-system/ai/ui-tree.schema.json",
+  "title": "Doooodle UI response v1.6.0",
+  "description": "What the AI returns: one template + slots tree and safety metadata. Rules: design-system.md (UI) and content-rules.md (copy, safety).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "tree",
+    "meta"
+  ],
+  "properties": {
+    "tree": {
+      "$ref": "#/$defs/uiTree"
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "safety"
+      ],
+      "properties": {
+        "safety": {
+          "enum": [
+            "ok",
+            "redirected",
+            "escalate"
+          ]
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Internal note for the backend, never shown to the kid"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "componentNode": {
+      "oneOf": [
+        {
+          "type": "object",
+          "title": "Answer Option",
+          "additionalProperties": false,
+          "required": [
+            "component"
+          ],
+          "properties": {
+            "component": {
+              "const": "Answer Option"
+            },
+            "props": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Optional stable id echoed in onAction events"
+                },
+                "Label": {
+                  "type": "string",
+                  "maxLength": 24
+                },
+                "Key": {
+                  "type": "string",
+                  "maxLength": 160
+                },
+                "Show key": {
+                  "type": "boolean"
+                },
+                "State": {
+                  "enum": [
+                    "Default",
+                    "Selected",
+                    "Correct",
+                    "Incorrect",
+                    "Disabled"
+                  ]
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        {
+          "type": "object",
+          "title": "Avatar",
+          "additionalProperties": false,
+          "required": [
+            "component"
+          ],
+          "properties": {
+            "component": {
+              "const": "Avatar"
+            },
+            "props": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Optional stable id echoed in onAction events"
+                },
+                "Initials": {
+                  "type": "string",
+                  "maxLength": 160
+                },
+                "Show status": {
+                  "type": "boolean"
+                },
+                "Type": {
+                  "enum": [
+                    "Image",
+                    "Initials"
+                  ]
+                },
+                "Size": {
+                  "enum": [
+                    "S",
+                    "M",
+                    "L",
+                    "XL"
+                  ]
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        {
+          "type": "object",
+          "title": "Bottom Nav",
+          "additionalProperties": false,
+          "required": [
+            "component"
+          ],
+          "properties": {
+            "component": {
+              "const": "Bottom Nav"
+            },
+            "props": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Optional stable id echoed in onAction events"
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        {
+          "type": "object",
+          "title": "Button",
+          "additionalProperties": false,
+          "required": [
+            "component"
+          ],
+          "properties": {
+            "component": {
+              "const": "Button"
+            },
+            "props": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Optional stable id echoed in onAction events"
+                },
+                "Label": {
+                  "type": "string",
+                  "maxLength": 24
+                },
+                "Leading icon": {
+                  "type": "boolean"
+                },
+                "Trailing icon": {
+                  "type": "boolean"
+                },
+                "Leading glyph": {
+                  "enum": [
+                    "Icon/arrow-left",
+                    "Icon/arrow-right",
+                    "Icon/close",
+                    "Icon/check",
+                    "Icon/plus",
+                    "Icon/chevron-down",
+                    "Icon/chevron-right",
+                    "Icon/search",
+                    "Icon/bell",
+                    "Icon/home",
+                    "Icon/book",
+                    "Icon/brush",
+                    "Icon/gallery",
+                    "Icon/user",
+                    "Icon/star",
+                    "Icon/lock",
+                    "Icon/sparkle",
+                    "Icon/mic",
+                    "Icon/volume",
+                    "Icon/settings",
+                    "Icon/ruler",
+                    "Icon/eraser",
+                    "Icon/hand",
+                    "Icon/palette",
+                    "Icon/camera",
+                    "Icon/magic-eye",
+                    "Icon/collapse",
+                    "Icon/timer",
+                    "Icon/more",
+                    "Icon/undo",
+                    "Icon/chevron-up",
+                    "Icon/eye",
+                    "Icon/eye-off"
+                  ]
+                },
+                "Trailing glyph": {
+                  "enum": [
+                    "Icon/arrow-left",
+                    "Icon/arrow-right",
+                    "Icon/close",
+                    "Icon/check",
+                    "Icon/plus",
+                    "Icon/chevron-down",
+                    "Icon/chevron-right",
+                    "Icon/search",
+                    "Icon/bell",
+                    "Icon/home",
+                    "Icon/book",
+                    "Icon/brush",
+                    "Icon/gallery",
+                    "Icon/user",
+                    "Icon/star",
+                    "Icon/lock",
+                    "Icon/sparkle",
+                    "Icon/mic",
+                    "Icon/volume",
+                    "Icon/settings",
+                    "Icon/ruler",
+                    "Icon/eraser",
+                    "Icon/hand",
+                    "Icon/palette",
+                    "Icon/camera",
+                    "Icon/magic-eye",
+                    "Icon/collapse",
+                    "Icon/timer",
+                    "Icon/more",
+                    "Icon/undo",
+                    "Icon/chevron-up",
+                    "Icon/eye",
+                    "Icon/eye-off"
+                  ]
+                },
+                "Variant": {
+                  "enum": [
+                    "Primary",
+                    "On Brand",
+                    "Secondary",
+                    "Ghost"
+                  ]
+                },
+                "Size": {
+                  "enum": [
+                    "L",
+                    "M"
+                  ]
+                },
+                "State": {
+                  "enum": [
+                    "Default",
+                    "Pressed",
+                    "Disabled"
+                  ]
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        {
+          "type": "object",
+          "title": "Chat Bubble",
+          "additionalProperties": false,
+          "required": [
+            "component"
+          ],
+          "properties": {
+            "component": {
+              "const": "Chat Bubble"
+            },
+            "props": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Optional stable id echoed in onAction events"
+                },
+                "Message": {
+                  "type": "string",
+                  "maxLength": 160
+                },
+                "Sender": {
+                  "enum": [
+                    "Kid",
+                    "AI",
+                    "AI thinking"
+                  ]
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        {
+          "type": "object",
+          "title": "Chip",
+          "additionalProperties": false,
+          "required": [
+            "component"
+          ],
+          "properties": {
+            "component": {
+              "const": "Chip"
+            },
+            "props": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Optional stable id echoed in onAction events"
+                },
+                "Label": {
+                  "type": "string",
+                  "maxLength": 24
+                },
+                "Leading icon": {
+                  "type": "boolean"
+                },
+                "Leading glyph": {
+                  "enum": [
+                    "Icon/arrow-left",
+                    "Icon/arrow-right",
+                    "Icon/close",
+                    "Icon/check",
+                    "Icon/plus",
+                    "Icon/chevron-down",
+                    "Icon/chevron-right",
+                    "Icon/search",
+                    "Icon/bell",
+                    "Icon/home",
+                    "Icon/book",
+                    "Icon/brush",
+                    "Icon/gallery",
+                    "Icon/user",
+                    "Icon/star",
+                    "Icon/lock",
+                    "Icon/sparkle",
+                    "Icon/mic",
+                    "Icon/volume",
+                    "Icon/settings",
+                    "Icon/ruler",
+                    "Icon/eraser",
+                    "Icon/hand",
+                    "Icon/palette",
+                    "Icon/camera",
+                    "Icon/magic-eye",
+                    "Icon/collapse",
+                    "Icon/timer",
+                    "Icon/more",
+                    "Icon/undo",
+                    "Icon/chevron-up",
+                    "Icon/eye",
+                    "Icon/eye-off"
+                  ]
+                },
+                "Size": {
+                  "enum": [
+                    "L",
+                    "M"
+                  ]
+                },
+                "State": {
+                  "enum": [
+                    "Default",
+                    "Selected",
+                    "Disabled"
+                  ]
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        {
+          "type": "object",
+          "title": "Color Swatch",
+          "additionalProperties": false,
+          "required": [
+            "component"
+          ],
+          "properties": {
+            "component": {
+              "const": "Color Swatch"
+            },
+            "props": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Optional stable id echoed in onAction events"
+                },
+                "Paint": {},
+                "State": {
+                  "enum": [
+                    "Default",
+                    "Selected"
+                  ]
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        {
+          "type": "object",
+          "title": "Day Pill",
+          "additionalProperties": false,
+          "required": [
+            "component"
+          ],
+          "properties": {
+            "component": {
+              "const": "Day Pill"
+            },
+            "props": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Optional stable id echoed in onAction events"
+                },
+                "Weekday": {
+                  "type": "string",
+                  "maxLength": 160
+                },
+                "Date": {
+                  "type": "string",
+                  "maxLength": 160
+                },
+                "State": {
+                  "enum": [
+                    "Upcoming",
+                    "Done",
+                    "Today",
+                    "Missed"
+                  ]
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        {
+          "type": "object",
+          "title": "Dialog",
+          "additionalProperties": false,
+          "required": [
+            "component"
+          ],
+          "properties": {
+            "component": {
+              "const": "Dialog"
+            },
+            "props": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Optional stable id echoed in onAction events"
+                },
+                "Title": {
+                  "type": "string",
+                  "maxLength": 160
+                },
+                "Body": {
+                  "type": "string",
+                  "maxLength": 160
+                },
+                "Type": {
+                  "enum": [
+                    "Celebrate",
+                    "Confirm"
+                  ]
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        {
+          "type": "object",
+          "title": "Empty State",
+          "additionalProperties": false,
+          "required": [
+            "component"
+          ],
+          "properties": {
+            "component": {
+              "const": "Empty State"
+            },
+            "props": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Optional stable id echoed in onAction events"
+                },
+                "Title": {
+                  "type": "string",
+                  "maxLength": 160
+                },
+                "Body": {
+                  "type": "string",
+                  "maxLength": 160
+                },
+                "Show action": {
+                  "type": "boolean"
+                },
+                "Tone": {
+                  "enum": [
+                    "Light",
+                    "On Brand"
+                  ]
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        {
+          "type": "object",
+          "title": "Icon Button",
+          "additionalProperties": false,
+          "required": [
+            "component"
+          ],
+          "properties": {
+            "component": {
+              "const": "Icon Button"
+            },
+            "props": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Optional stable id echoed in onAction events"
+                },
+                "Icon": {
+                  "enum": [
+                    "Icon/arrow-left",
+                    "Icon/arrow-right",
+                    "Icon/close",
+                    "Icon/check",
+                    "Icon/plus",
+                    "Icon/chevron-down",
+                    "Icon/chevron-right",
+                    "Icon/search",
+                    "Icon/bell",
+                    "Icon/home",
+                    "Icon/book",
+                    "Icon/brush",
+                    "Icon/gallery",
+                    "Icon/user",
+                    "Icon/star",
+                    "Icon/lock",
+                    "Icon/sparkle",
+                    "Icon/mic",
+                    "Icon/volume",
+                    "Icon/settings",
+                    "Icon/ruler",
+                    "Icon/eraser",
+                    "Icon/hand",
+                    "Icon/palette",
+                    "Icon/camera",
+                    "Icon/magic-eye",
+                    "Icon/collapse",
+                    "Icon/timer",
+                    "Icon/more",
+                    "Icon/undo",
+                    "Icon/chevron-up",
+                    "Icon/eye",
+                    "Icon/eye-off"
+                  ]
+                },
+                "Variant": {
+                  "enum": [
+                    "Primary",
+                    "On Brand",
+                    "Secondary",
+                    "Ghost"
+                  ]
+                },
+                "Size": {
+                  "enum": [
+                    "L",
+                    "M"
+                  ]
+                },
+                "State": {
+                  "enum": [
+                    "Default",
+                    "Disabled"
+                  ]
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        {
+          "type": "object",
+          "title": "Input",
+          "additionalProperties": false,
+          "required": [
+            "component"
+          ],
+          "properties": {
+            "component": {
+              "const": "Input"
+            },
+            "props": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Optional stable id echoed in onAction events"
+                },
+                "Label": {
+                  "type": "string",
+                  "maxLength": 24
+                },
+                "Value": {
+                  "type": "string",
+                  "maxLength": 160
+                },
+                "Helper": {
+                  "type": "string",
+                  "maxLength": 160
+                },
+                "Show helper": {
+                  "type": "boolean"
+                },
+                "Error message": {
+                  "type": "string",
+                  "maxLength": 160
+                },
+                "Trailing icon": {
+                  "type": "boolean"
+                },
+                "Trailing glyph": {
+                  "enum": [
+                    "Icon/arrow-left",
+                    "Icon/arrow-right",
+                    "Icon/close",
+                    "Icon/check",
+                    "Icon/plus",
+                    "Icon/chevron-down",
+                    "Icon/chevron-right",
+                    "Icon/search",
+                    "Icon/bell",
+                    "Icon/home",
+                    "Icon/book",
+                    "Icon/brush",
+                    "Icon/gallery",
+                    "Icon/user",
+                    "Icon/star",
+                    "Icon/lock",
+                    "Icon/sparkle",
+                    "Icon/mic",
+                    "Icon/volume",
+                    "Icon/settings",
+                    "Icon/ruler",
+                    "Icon/eraser",
+                    "Icon/hand",
+                    "Icon/palette",
+                    "Icon/camera",
+                    "Icon/magic-eye",
+                    "Icon/collapse",
+                    "Icon/timer",
+                    "Icon/more",
+                    "Icon/undo",
+                    "Icon/chevron-up",
+                    "Icon/eye",
+                    "Icon/eye-off"
+                  ]
+                },
+                "State": {
+                  "enum": [
+                    "Default",
+                    "Filled",
+                    "Focus",
+                    "Error",
+                    "Disabled"
+                  ]
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        {
+          "type": "object",
+          "title": "Lesson Card",
+          "additionalProperties": false,
+          "required": [
+            "component"
+          ],
+          "properties": {
+            "component": {
+              "const": "Lesson Card"
+            },
+            "props": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Optional stable id echoed in onAction events"
+                },
+                "Title": {
+                  "type": "string",
+                  "maxLength": 160
+                },
+                "Meta": {
+                  "type": "string",
+                  "maxLength": 160
+                },
+                "Layout": {
+                  "enum": [
+                    "Vertical",
+                    "Horizontal"
+                  ]
+                },
+                "State": {
+                  "enum": [
+                    "In progress",
+                    "Locked",
+                    "Completed"
+                  ]
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        {
+          "type": "object",
+          "title": "Lesson Picker",
+          "additionalProperties": false,
+          "required": [
+            "component"
+          ],
+          "properties": {
+            "component": {
+              "const": "Lesson Picker"
+            },
+            "props": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Optional stable id echoed in onAction events"
+                },
+                "Title": {
+                  "type": "string",
+                  "maxLength": 160
+                },
+                "Subtitle": {
+                  "type": "string",
+                  "maxLength": 160
+                },
+                "State": {
+                  "enum": [
+                    "Closed",
+                    "Open"
+                  ]
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        {
+          "type": "object",
+          "title": "List Row",
+          "additionalProperties": false,
+          "required": [
+            "component"
+          ],
+          "properties": {
+            "component": {
+              "const": "List Row"
+            },
+            "props": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Optional stable id echoed in onAction events"
+                },
+                "Label": {
+                  "type": "string",
+                  "maxLength": 24
+                },
+                "Leading icon": {
+                  "type": "boolean"
+                },
+                "Leading glyph": {
+                  "enum": [
+                    "Icon/arrow-left",
+                    "Icon/arrow-right",
+                    "Icon/close",
+                    "Icon/check",
+                    "Icon/plus",
+                    "Icon/chevron-down",
+                    "Icon/chevron-right",
+                    "Icon/search",
+                    "Icon/bell",
+                    "Icon/home",
+                    "Icon/book",
+                    "Icon/brush",
+                    "Icon/gallery",
+                    "Icon/user",
+                    "Icon/star",
+                    "Icon/lock",
+                    "Icon/sparkle",
+                    "Icon/mic",
+                    "Icon/volume",
+                    "Icon/settings",
+                    "Icon/ruler",
+                    "Icon/eraser",
+                    "Icon/hand",
+                    "Icon/palette",
+                    "Icon/camera",
+                    "Icon/magic-eye",
+                    "Icon/collapse",
+                    "Icon/timer",
+                    "Icon/more",
+                    "Icon/undo",
+                    "Icon/chevron-up",
+                    "Icon/eye",
+                    "Icon/eye-off"
+                  ]
+                },
+                "Trailing": {
+                  "enum": [
+                    "Chevron",
+                    "Toggle",
+                    "None"
+                  ]
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        {
+          "type": "object",
+          "title": "Menu Item",
+          "additionalProperties": false,
+          "required": [
+            "component"
+          ],
+          "properties": {
+            "component": {
+              "const": "Menu Item"
+            },
+            "props": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Optional stable id echoed in onAction events"
+                },
+                "Label": {
+                  "type": "string",
+                  "maxLength": 24
+                },
+                "Subtitle": {
+                  "type": "string",
+                  "maxLength": 160
+                },
+                "State": {
+                  "enum": [
+                    "Default",
+                    "Selected",
+                    "Locked"
+                  ]
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        {
+          "type": "object",
+          "title": "Nav Item",
+          "additionalProperties": false,
+          "required": [
+            "component"
+          ],
+          "properties": {
+            "component": {
+              "const": "Nav Item"
+            },
+            "props": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Optional stable id echoed in onAction events"
+                },
+                "Label": {
+                  "type": "string",
+                  "maxLength": 24
+                },
+                "Icon": {
+                  "enum": [
+                    "Icon/arrow-left",
+                    "Icon/arrow-right",
+                    "Icon/close",
+                    "Icon/check",
+                    "Icon/plus",
+                    "Icon/chevron-down",
+                    "Icon/chevron-right",
+                    "Icon/search",
+                    "Icon/bell",
+                    "Icon/home",
+                    "Icon/book",
+                    "Icon/brush",
+                    "Icon/gallery",
+                    "Icon/user",
+                    "Icon/star",
+                    "Icon/lock",
+                    "Icon/sparkle",
+                    "Icon/mic",
+                    "Icon/volume",
+                    "Icon/settings",
+                    "Icon/ruler",
+                    "Icon/eraser",
+                    "Icon/hand",
+                    "Icon/palette",
+                    "Icon/camera",
+                    "Icon/magic-eye",
+                    "Icon/collapse",
+                    "Icon/timer",
+                    "Icon/more",
+                    "Icon/undo",
+                    "Icon/chevron-up",
+                    "Icon/eye",
+                    "Icon/eye-off"
+                  ]
+                },
+                "State": {
+                  "enum": [
+                    "Default",
+                    "Active"
+                  ]
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        {
+          "type": "object",
+          "title": "Practice Canvas",
+          "additionalProperties": false,
+          "required": [
+            "component"
+          ],
+          "properties": {
+            "component": {
+              "const": "Practice Canvas"
+            },
+            "props": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Optional stable id echoed in onAction events"
+                },
+                "Artwork slot": {}
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        {
+          "type": "object",
+          "title": "Progress Bar",
+          "additionalProperties": false,
+          "required": [
+            "component"
+          ],
+          "properties": {
+            "component": {
+              "const": "Progress Bar"
+            },
+            "props": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Optional stable id echoed in onAction events"
+                },
+                "Label": {
+                  "type": "string",
+                  "maxLength": 24
+                },
+                "Size": {
+                  "enum": [
+                    "M",
+                    "S"
+                  ]
+                },
+                "Value": {
+                  "enum": [
+                    "0",
+                    "25",
+                    "50",
+                    "75",
+                    "100"
+                  ]
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        {
+          "type": "object",
+          "title": "Search Bar",
+          "additionalProperties": false,
+          "required": [
+            "component"
+          ],
+          "properties": {
+            "component": {
+              "const": "Search Bar"
+            },
+            "props": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Optional stable id echoed in onAction events"
+                },
+                "Query": {
+                  "type": "string",
+                  "maxLength": 160
+                },
+                "State": {
+                  "enum": [
+                    "Empty",
+                    "Typing"
+                  ]
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        {
+          "type": "object",
+          "title": "Streak Card",
+          "additionalProperties": false,
+          "required": [
+            "component"
+          ],
+          "properties": {
+            "component": {
+              "const": "Streak Card"
+            },
+            "props": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Optional stable id echoed in onAction events"
+                },
+                "Hue": {}
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        {
+          "type": "object",
+          "title": "Tab Item",
+          "additionalProperties": false,
+          "required": [
+            "component"
+          ],
+          "properties": {
+            "component": {
+              "const": "Tab Item"
+            },
+            "props": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Optional stable id echoed in onAction events"
+                },
+                "Label": {
+                  "type": "string",
+                  "maxLength": 24
+                },
+                "State": {
+                  "enum": [
+                    "Default",
+                    "Selected"
+                  ]
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        {
+          "type": "object",
+          "title": "Tabs",
+          "additionalProperties": false,
+          "required": [
+            "component"
+          ],
+          "properties": {
+            "component": {
+              "const": "Tabs"
+            },
+            "props": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Optional stable id echoed in onAction events"
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        {
+          "type": "object",
+          "title": "Tag",
+          "additionalProperties": false,
+          "required": [
+            "component"
+          ],
+          "properties": {
+            "component": {
+              "const": "Tag"
+            },
+            "props": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Optional stable id echoed in onAction events"
+                },
+                "Label": {
+                  "type": "string",
+                  "maxLength": 24
+                },
+                "Leading icon": {
+                  "type": "boolean"
+                },
+                "Leading glyph": {
+                  "enum": [
+                    "Icon/arrow-left",
+                    "Icon/arrow-right",
+                    "Icon/close",
+                    "Icon/check",
+                    "Icon/plus",
+                    "Icon/chevron-down",
+                    "Icon/chevron-right",
+                    "Icon/search",
+                    "Icon/bell",
+                    "Icon/home",
+                    "Icon/book",
+                    "Icon/brush",
+                    "Icon/gallery",
+                    "Icon/user",
+                    "Icon/star",
+                    "Icon/lock",
+                    "Icon/sparkle",
+                    "Icon/mic",
+                    "Icon/volume",
+                    "Icon/settings",
+                    "Icon/ruler",
+                    "Icon/eraser",
+                    "Icon/hand",
+                    "Icon/palette",
+                    "Icon/camera",
+                    "Icon/magic-eye",
+                    "Icon/collapse",
+                    "Icon/timer",
+                    "Icon/more",
+                    "Icon/undo",
+                    "Icon/chevron-up",
+                    "Icon/eye",
+                    "Icon/eye-off"
+                  ]
+                },
+                "Tone": {
+                  "enum": [
+                    "Neutral",
+                    "Brand",
+                    "Violet",
+                    "Pink",
+                    "Lime",
+                    "Sky",
+                    "Peach",
+                    "Success",
+                    "Warning",
+                    "Error",
+                    "Inverse"
+                  ]
+                },
+                "Size": {
+                  "enum": [
+                    "M",
+                    "S"
+                  ]
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        {
+          "type": "object",
+          "title": "Timer",
+          "additionalProperties": false,
+          "required": [
+            "component"
+          ],
+          "properties": {
+            "component": {
+              "const": "Timer"
+            },
+            "props": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Optional stable id echoed in onAction events"
+                },
+                "Time": {
+                  "type": "string",
+                  "maxLength": 160
+                },
+                "State": {
+                  "enum": [
+                    "Running",
+                    "Low time",
+                    "Time's up"
+                  ]
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        {
+          "type": "object",
+          "title": "Toggle",
+          "additionalProperties": false,
+          "required": [
+            "component"
+          ],
+          "properties": {
+            "component": {
+              "const": "Toggle"
+            },
+            "props": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Optional stable id echoed in onAction events"
+                },
+                "Value": {
+                  "enum": [
+                    "Off",
+                    "On"
+                  ]
+                },
+                "State": {
+                  "enum": [
+                    "Default",
+                    "Disabled"
+                  ]
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        {
+          "type": "object",
+          "title": "Tool Button",
+          "additionalProperties": false,
+          "required": [
+            "component"
+          ],
+          "properties": {
+            "component": {
+              "const": "Tool Button"
+            },
+            "props": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Optional stable id echoed in onAction events"
+                },
+                "Label": {
+                  "type": "string",
+                  "maxLength": 24
+                },
+                "Icon": {
+                  "enum": [
+                    "Icon/arrow-left",
+                    "Icon/arrow-right",
+                    "Icon/close",
+                    "Icon/check",
+                    "Icon/plus",
+                    "Icon/chevron-down",
+                    "Icon/chevron-right",
+                    "Icon/search",
+                    "Icon/bell",
+                    "Icon/home",
+                    "Icon/book",
+                    "Icon/brush",
+                    "Icon/gallery",
+                    "Icon/user",
+                    "Icon/star",
+                    "Icon/lock",
+                    "Icon/sparkle",
+                    "Icon/mic",
+                    "Icon/volume",
+                    "Icon/settings",
+                    "Icon/ruler",
+                    "Icon/eraser",
+                    "Icon/hand",
+                    "Icon/palette",
+                    "Icon/camera",
+                    "Icon/magic-eye",
+                    "Icon/collapse",
+                    "Icon/timer",
+                    "Icon/more",
+                    "Icon/undo",
+                    "Icon/chevron-up",
+                    "Icon/eye",
+                    "Icon/eye-off"
+                  ]
+                },
+                "Layout": {
+                  "enum": [
+                    "Labeled",
+                    "Icon only"
+                  ]
+                },
+                "State": {
+                  "enum": [
+                    "Default",
+                    "Selected",
+                    "Disabled"
+                  ]
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        {
+          "type": "object",
+          "title": "Tool Dock",
+          "additionalProperties": false,
+          "required": [
+            "component"
+          ],
+          "properties": {
+            "component": {
+              "const": "Tool Dock"
+            },
+            "props": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Optional stable id echoed in onAction events"
+                },
+                "Mode": {
+                  "enum": [
+                    "Expanded",
+                    "Collapsed"
+                  ]
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        {
+          "type": "object",
+          "title": "Top Bar",
+          "additionalProperties": false,
+          "required": [
+            "component"
+          ],
+          "properties": {
+            "component": {
+              "const": "Top Bar"
+            },
+            "props": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Optional stable id echoed in onAction events"
+                },
+                "Title": {
+                  "type": "string",
+                  "maxLength": 160
+                },
+                "Show back": {
+                  "type": "boolean"
+                },
+                "Show action": {
+                  "type": "boolean"
+                },
+                "Type": {
+                  "enum": [
+                    "Compact",
+                    "Large title"
+                  ]
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        {
+          "type": "object",
+          "title": "Vocabulary Card",
+          "additionalProperties": false,
+          "required": [
+            "component"
+          ],
+          "properties": {
+            "component": {
+              "const": "Vocabulary Card"
+            },
+            "props": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Optional stable id echoed in onAction events"
+                },
+                "Word": {
+                  "type": "string",
+                  "maxLength": 160
+                },
+                "Part of speech": {
+                  "type": "string",
+                  "maxLength": 160
+                },
+                "Definition": {
+                  "type": "string",
+                  "maxLength": 160
+                },
+                "IPA": {
+                  "type": "string",
+                  "maxLength": 160
+                },
+                "State": {
+                  "enum": [
+                    "Default",
+                    "Saved"
+                  ]
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        }
+      ]
+    },
+    "patternNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pattern"
+      ],
+      "properties": {
+        "pattern": {
+          "enum": [
+            "CTA Zone",
+            "Section Header",
+            "Question Block",
+            "Card Grid",
+            "Auth Form",
+            "Chat Composer",
+            "Modal Overlay"
+          ]
+        },
+        "props": {
+          "type": "object"
+        },
+        "options": {
+          "type": "array",
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "properties": {
+              "Key": {
+                "type": "string",
+                "maxLength": 1
+              },
+              "Label": {
+                "type": "string",
+                "maxLength": 24
+              },
+              "State": {
+                "enum": [
+                  "Default",
+                  "Selected",
+                  "Correct",
+                  "Incorrect",
+                  "Disabled"
+                ]
+              },
+              "Correct": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "Label"
+            ]
+          }
+        },
+        "cards": {
+          "type": "array",
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "properties": {
+              "Title": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "Meta": {
+                "type": "string"
+              },
+              "State": {
+                "enum": [
+                  "In progress",
+                  "Locked",
+                  "Completed"
+                ]
+              },
+              "hue": {
+                "enum": [
+                  "violet",
+                  "pink",
+                  "lime",
+                  "sky",
+                  "peach",
+                  "cream"
+                ]
+              },
+              "Progress": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              }
+            },
+            "required": [
+              "Title"
+            ]
+          }
+        }
+      }
+    },
+    "stackNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stack",
+        "children"
+      ],
+      "properties": {
+        "stack": {
+          "enum": [
+            "vertical",
+            "horizontal",
+            "wrap"
+          ]
+        },
+        "gap": {
+          "enum": [
+            "space/0",
+            "space/1",
+            "space/2",
+            "space/3",
+            "space/4",
+            "space/5",
+            "space/6",
+            "space/8",
+            "space/10",
+            "space/12",
+            "space/16",
+            "space/0-5"
+          ]
+        },
+        "padding": {
+          "enum": [
+            "space/0",
+            "space/1",
+            "space/2",
+            "space/3",
+            "space/4",
+            "space/5",
+            "space/6",
+            "space/8",
+            "space/10",
+            "space/12",
+            "space/16",
+            "space/0-5"
+          ]
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/node"
+          }
+        }
+      }
+    },
+    "textNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text",
+        "style"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "style": {
+          "enum": [
+            "display/lg",
+            "display/md",
+            "heading/lg",
+            "heading/md",
+            "body/lg",
+            "body/md",
+            "body/md-strong",
+            "body/sm",
+            "label/lg",
+            "label/md",
+            "label/sm",
+            "caption"
+          ]
+        },
+        "color": {
+          "enum": [
+            "bg/canvas",
+            "bg/surface",
+            "bg/surface-raised",
+            "bg/sunken",
+            "bg/brand",
+            "bg/brand-subtle",
+            "bg/inverse",
+            "bg/overlay",
+            "brand/accent",
+            "text/primary",
+            "text/secondary",
+            "text/tertiary",
+            "text/disabled",
+            "text/brand",
+            "text/brand-display",
+            "text/on-brand",
+            "text/on-inverse",
+            "text/on-inverse-subtle",
+            "border/default",
+            "border/strong",
+            "border/brand",
+            "border/focus",
+            "border/selected",
+            "action/primary/bg",
+            "action/primary/bg-pressed",
+            "action/primary/fg",
+            "action/on-brand/bg",
+            "action/on-brand/bg-pressed",
+            "action/on-brand/fg",
+            "action/secondary/bg",
+            "action/secondary/bg-pressed",
+            "action/secondary/fg",
+            "action/disabled/bg",
+            "action/disabled/fg",
+            "control/track-on",
+            "control/track-off",
+            "control/thumb",
+            "selection/bg",
+            "selection/fg",
+            "feedback/success/bg",
+            "feedback/success/fg",
+            "feedback/success/border",
+            "feedback/error/bg",
+            "feedback/error/fg",
+            "feedback/error/border",
+            "feedback/warning/bg",
+            "feedback/warning/fg",
+            "reward/star",
+            "accent/violet/bg",
+            "accent/violet/strong",
+            "accent/violet/fg",
+            "accent/pink/bg",
+            "accent/pink/strong",
+            "accent/pink/fg",
+            "accent/lime/bg",
+            "accent/lime/strong",
+            "accent/lime/fg",
+            "accent/sky/bg",
+            "accent/sky/strong",
+            "accent/sky/fg",
+            "accent/peach/bg",
+            "accent/peach/strong",
+            "accent/peach/fg",
+            "accent/cream/bg",
+            "accent/cream/strong",
+            "accent/cream/fg"
+          ]
+        }
+      }
+    },
+    "placeholderNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slot"
+      ],
+      "properties": {
+        "slot": {
+          "enum": [
+            "illustration",
+            "image",
+            "mascot",
+            "artwork"
+          ]
+        },
+        "src": {
+          "type": "string"
+        },
+        "alt": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "height": {
+          "type": "number",
+          "minimum": 80,
+          "maximum": 420
+        }
+      }
+    },
+    "node": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/componentNode"
+        },
+        {
+          "$ref": "#/$defs/patternNode"
+        },
+        {
+          "$ref": "#/$defs/stackNode"
+        },
+        {
+          "$ref": "#/$defs/textNode"
+        },
+        {
+          "$ref": "#/$defs/placeholderNode"
+        }
+      ]
+    },
+    "uiTree": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "template"
+      ],
+      "properties": {
+        "template": {
+          "enum": [
+            "Tab Root",
+            "Stage Overview",
+            "Lesson",
+            "Lesson Result",
+            "Quiz",
+            "Onboarding Step - Brand",
+            "Onboarding Step - Light",
+            "Fullscreen Drawing",
+            "Chat",
+            "Settings",
+            "Status - Empty",
+            "Status - Error"
+          ],
+          "description": "Exactly one template. See design-system.md §7b \"When to use which template\"."
+        },
+        "fixed": {
+          "type": "object",
+          "description": "Prop values for fixed regions, keyed by region name (Top Bar, Progress Bar, CTA Zone, Tabs, Lesson Picker…).",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "slots": {
+          "type": "object"
+        },
+        "overlay": {
+          "type": "array",
+          "maxItems": 1,
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/patternNode"
+              },
+              {
+                "$ref": "#/$defs/componentNode"
+              }
+            ]
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "template": {
+                "const": "Tab Root"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "slots": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "Sections": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/node"
+                    },
+                    "description": "Accepts: Section Header; Card Grid; Streak Card; Chip; Search Bar; Lesson Card",
+                    "minItems": 1,
+                    "maxItems": 8
+                  }
+                },
+                "required": [
+                  "Sections"
+                ]
+              }
+            },
+            "required": [
+              "slots"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "template": {
+                "const": "Stage Overview"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "slots": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "Lessons": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/node"
+                    },
+                    "description": "Accepts: Lesson Card (Layout=Vertical)",
+                    "minItems": 1
+                  }
+                },
+                "required": [
+                  "Lessons"
+                ]
+              }
+            },
+            "required": [
+              "slots"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "template": {
+                "const": "Lesson"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "slots": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "Instruction": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/node"
+                    },
+                    "description": "Accepts: text body/lg",
+                    "minItems": 1,
+                    "maxItems": 1
+                  },
+                  "Activity": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/node"
+                    },
+                    "description": "Accepts: Practice Canvas + Tool Dock (Practice, drawing); Timer + Question Block Layout=Grid (Practice, choose); Video Player + caption (Tutorial) - COMPONENT MISSING; Tag (count) + Chip wrap Size=M (Vocabulary)",
+                    "minItems": 1,
+                    "maxItems": 3
+                  }
+                },
+                "required": [
+                  "Instruction",
+                  "Activity"
+                ]
+              }
+            },
+            "required": [
+              "slots"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "template": {
+                "const": "Lesson Result"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "slots": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "Artwork": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/node"
+                    },
+                    "description": "Accepts: image of the kid’s drawing on accent/cream/bg, radius/xl, 280–340 tall",
+                    "minItems": 1,
+                    "maxItems": 1
+                  },
+                  "Feedback": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/node"
+                    },
+                    "description": "Accepts: Chat Bubble Sender=AI",
+                    "minItems": 1,
+                    "maxItems": 1
+                  }
+                },
+                "required": [
+                  "Artwork",
+                  "Feedback"
+                ]
+              }
+            },
+            "required": [
+              "slots"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "template": {
+                "const": "Quiz"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "slots": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "Question": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/node"
+                    },
+                    "description": "Accepts: Question Block"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "template": {
+                "const": "Onboarding Step - Brand"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "slots": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "Title & Body": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/node"
+                    },
+                    "description": "Accepts: text display/lg text/on-brand; text body/lg text/on-brand"
+                  },
+                  "Illustration": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/node"
+                    },
+                    "description": "Accepts: mascot; Magic Eye plate; Chip (wrap)",
+                    "minItems": 1
+                  }
+                },
+                "required": [
+                  "Illustration"
+                ]
+              }
+            },
+            "required": [
+              "slots"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "template": {
+                "const": "Onboarding Step - Light"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "slots": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "Title & Body": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/node"
+                    },
+                    "description": "Accepts: text display/lg; text body/lg"
+                  },
+                  "Illustration": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/node"
+                    },
+                    "description": "Accepts: mascot; Chip (wrap); List Row",
+                    "minItems": 1
+                  }
+                },
+                "required": [
+                  "Illustration"
+                ]
+              }
+            },
+            "required": [
+              "slots"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "template": {
+                "const": "Fullscreen Drawing"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "slots": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "Canvas": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/node"
+                    },
+                    "description": "Accepts: artwork / dot grid / tracing guide"
+                  }
+                },
+                "required": [
+                  "Canvas"
+                ]
+              }
+            },
+            "required": [
+              "slots"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "template": {
+                "const": "Chat"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "slots": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "Messages": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/node"
+                    },
+                    "description": "Accepts: Chat Bubble"
+                  }
+                },
+                "required": [
+                  "Messages"
+                ]
+              }
+            },
+            "required": [
+              "slots"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "template": {
+                "const": "Settings"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "slots": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "Groups": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/node"
+                    },
+                    "description": "Accepts: Section Header; List Row",
+                    "minItems": 1
+                  }
+                },
+                "required": [
+                  "Groups"
+                ]
+              }
+            },
+            "required": [
+              "slots"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "template": {
+                "const": "Status - Empty"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "slots": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {}
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "template": {
+                "const": "Status - Error"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "slots": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {}
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
