@@ -1,21 +1,37 @@
 # Doooodle Design System - Rules for designers & AI generators
 
-> Version 1.6.0 (Templates are components with native Figma slots - usable by designers and AI) · Source of truth: Figma file `Nv6JODgBtGSMimdioqHIWN` (pages 🎨 Foundations, 🧩 Components).
-> Machine-readable companions: `tokens.json` (W3C DTCG), `tokens.css`, `components.json`, `templates.json` (patterns + templates).
-> If this document and Figma disagree, Figma variables/components win; update this file.
+> Version 1.7.0 · Source of truth for visuals: Figma file `Nv6JODgBtGSMimdioqHIWN`. Source of truth for everything written: this repo (`ai/`). If this document and Figma disagree, Figma wins; update this file.
+> Readable on Storybook: **Docs / Design system**. Copies elsewhere (claude.ai Project) are mirrors of this file.
 
 ---
 
-## 0. How an AI should use this system (read first)
+## 0. Who reads what (read first)
 
-1. **Start from a template in `templates.json`, then fill its slots** with components (`components.json`) and patterns. Never build a screen from scratch.
-1b. **Only compose from components and patterns listed in the JSON files.** Never invent a new component, color, size or font size. If something is missing, use the closest component and flag `"gap": "<what is missing>"` in the output.
-2. **Only reference semantic tokens** (`color/*`, `space/*`, `radius/*`, `size/*`, text styles). Never output hex, raw px, or `primitive.*`.
-3. **Pick variants by meaning, not by look.** E.g. a correct quiz answer is `Answer Option State=Correct`, never "a green button".
-4. **Run the lint checklist (§9) before returning a screen.** If a rule fails, fix it; do not return a failing screen.
-5. **Output format** for realtime generation is the template + slots tree in §8.
+| Reader | Reads | Not this file directly because… |
+|---|---|---|
+| Designers, PMs, devs | This file, `content-rules.md`, `product-context.md`, Storybook | - |
+| **Runtime AI** (generates screens in the app) | `ai/runtime/bundle.json`, compiled at build time from the `<!-- ai:runtime -->` blocks of this file and the other `ai/` sources | Sending every doc on every request costs ~23k tokens; the bundle is 4-8k |
+| **Coding AI** (Claude Code, Cursor, Figma MCP) | `CLAUDE.md` in the repo, which points here and to Storybook | Needs code rules (imports, lint), not generation rules |
+| **Code** (`validateTree`, schema, renderer) | `ai/*.json`, `ai/contracts/*.json`, `ai/screen-rules.json` | Rules that code can check are enforced, not just written |
 
----
+| File | Holds |
+|---|---|
+| `design-system.md` (this) | UI rules, tokens, anatomy, lint checklist, legacy mapping |
+| `content-rules.md` | Banana voice, copy limits, child safety, context contract |
+| `product-context.md` | What the product is and is not, navigation, glossary |
+| `screen-rules.json` | App actions + per-template intents and composition rules |
+| `tokens.json` · `components.json` · `templates.json` | Exported from Figma |
+| `contracts/*.json` | Full component contracts (Button first) |
+| `examples/*.json` | One golden example per template |
+| `ui-tree.schema.json` · `runtime/` | Generated. Never edit by hand |
+
+### Rules every generator follows
+1. **Start from one template, then fill its slots.** Never build a screen from scratch.
+2. **Only components, patterns, tokens, icons and actions that exist** in the JSON files. Never invent a component, color, size, font size or feature. If something is missing, use the closest component and write `gap: <what is missing>` in `meta.note`.
+3. **Only semantic tokens** (`color/*`, `space/*`, `radius/*`, `size/*`, text styles). Never hex, raw px, or `primitive.*`.
+4. **Pick variants by meaning, not by look.** A correct quiz answer is `Answer Option State=Correct`, never "a green button".
+5. **Every interactive element carries an app action** from `screen-rules.json`.
+6. **Output** is the template + slots tree in §8. It is checked by the schema and `validateTree()` (the §9 checklist in code); a failing screen gets one repair round, then a fallback.
 
 <!-- ai:runtime -->
 ## 1. Product & audience principles
@@ -230,7 +246,7 @@ Tokens → Components (30) → Patterns (7) → Templates (10) → Screens
 
 ## 8. Realtime generation format (template + slots)
 
-AI generators output: one template, prop values for fixed regions, and content for each slot. Nothing else. A plugin renders it by instancing the template (componentKey), appending nodes into the named SLOT nodes and checking `limitViolations` is empty.
+AI generators output: one template, prop values for fixed regions, and content for each slot, wrapped as `{ "tree": …, "meta": { "safety": "ok" } }`. Nothing else. A plugin renders it by instancing the template (componentKey), appending nodes into the named SLOT nodes and checking `limitViolations` is empty.
 
 ```json
 {
@@ -342,3 +358,18 @@ Node kinds inside slots: `pattern`, `component` (name + props exactly as in the 
 ## 11. Not yet covered (next iterations)
 
 **Video Player** (Tutorial tab), **Camera capture** pattern, dark/"night" mode values (collection is mode-ready), illustration & mascot guidelines, full 10-color palette sheet, video player (Tutorial clip), profile header & badges/achievements, streak calendar, search results, empty/404 states as a pattern, Code Connect mappings once the codebase exists.
+
+---
+
+## 12. Code & AI integration (v1.0 code)
+
+- **Repo:** https://github.com/Demi107/NEXON-design-system (public) · **Storybook:** https://demi107.github.io/NEXON-design-system/
+- **Stack:** React 18 + TypeScript + Vite library, Storybook 8, Vitest. Package `@doooodle/design-system`.
+- **Mirrors Figma 1:1:** 30 components, 7 patterns, 12 templates; every Figma SLOT is a ReactNode prop with the same name.
+- **AI contracts in `ai/`:** `design-system.md` (UI rules), `content-rules.md` (Banana voice, copy limits, child safety, context contract), `ui-tree.schema.json` (generated JSON Schema used as Claude tool `input_schema`), `templates.json`, `components.json`, `tokens.json`.
+- **Runtime flow:** backend `buildGenerationRequest(context)` → Claude API (forced `render_screen` tool, cached system prompt) → `parseGenerationResponse()` + `validateTree()` → app `<UIRenderer tree onAction>`; invalid trees fall back to a friendly Status screen; `meta.safety = escalate` triggers the parent flow.
+- **Claude knows nothing between calls:** design-system rules come from the package; product context (kid profile band, lesson, progress, moderated chat) comes from the app backend on every request.
+- **Component contracts:** `ai/contracts/<component>.json` is the single source per component (Button v1.0 first, structured after the NEXON Notion Button doc). Storybook renders it as `Components/<Name>/Contract` for humans; the Claude prompt builder includes all contracts automatically; contract rules marked `validateTree` are enforced in code (Button: one-main-cta, button-surface, button-kid-size, button-one-icon, kid-copy).
+- **Runtime bundle (token budget):** the model never reads code or full docs. `scripts/build-runtime.mjs` compiles `<!-- ai:runtime -->` blocks of the rule docs (core, ~2.1k tokens, cached) + one digest per template with only its allowed components + a per-template schema into `ai/runtime/bundle.json`. Requests are ~3.4k-7.7k tokens (was ~23k). Known screens map `screenIntent` → template; free prompts use a ~300-token router call first; failed lint gets one repair round. Rule: write for people in the source files, mark what the model needs, never hand-edit `ai/runtime/`.
+- **Product context, actions, examples (DRAFT 2026-11-30):** `ai/product-context.md` (what the product is / is not, glossary, conflicts), `ai/screen-rules.json` (32 app actions + per-template intents, composition rules, allowed actions), `ai/examples/*.json` (one golden example per template). Every interactive element must carry an allowed action (validateTree: action-required/unknown/not-allowed/params), so AI screens have no dead buttons or invented features. Open conflicts: Competition (real kid photos), social notifications, Learning with Friends.
+- **Open:** platform (code is React web; native app needs a port of components), parent escalation flow, moderation provider, age bands, locales.
