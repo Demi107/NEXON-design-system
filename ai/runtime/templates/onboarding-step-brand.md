@@ -1,6 +1,15 @@
 <!-- GENERATED -->
 ## Template: Onboarding Step - Brand
 Use: Intro / welcome steps on brand blue. Background: bg/brand.
+How to fill it:
+- Title display/lg ≤ 2 lines; body ≤ 1 sentence.
+- Illustration: mascot placeholder. CTA On Brand: 'Next' / 'Let's go!' (next_step). Skip = skip_onboarding.
+Actions (the only things buttons and cards may do here; put {"id","params"} in "action"):
+- next_step: Next onboarding step
+- skip_onboarding: Skip the intro steps
+- go_back: Previous screen
+Example (valid; adapt to the context, never copy its data):
+{"template":"Onboarding Step - Brand","fixed":{"Progress Bar":{"Value":33},"Title & Body":{"Title":"Hi! I'm Banana","Body":"I will draw with you every day."},"CTA Zone":{"Actions":"Single","Tone":"On Brand","Primary action":{"Label":"Let's go!","action":{"id":"next_step"}}}},"slots":{"Illustration":[{"slot":"mascot","alt":"Banana waving hello"}]}}
 Fixed regions (set props via "fixed"): Step bar: Icon Button On Brand + Progress Bar S + Ghost Skip · CTA Zone {"Actions":"Single","Tone":"On Brand"}
 Slots:
 - Title & Body (required): accepts text display/lg text/on-brand | text body/lg text/on-brand

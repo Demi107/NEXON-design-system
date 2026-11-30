@@ -1,6 +1,17 @@
 <!-- GENERATED -->
 ## Template: Quiz
 Use: Questions, tests (Magic Eye), vocabulary checks. Background: bg/canvas.
+How to fill it:
+- One Question Block. List: 2-4 answers; Grid: exactly 4 answers of 1-2 words.
+- Exactly one option has Correct: true. Never show the result before Check.
+- Progress label 'Question x of y' from context. CTA 'Check' (check_answer); after the last question 'Finish' (finish_quiz).
+Actions (the only things buttons and cards may do here; put {"id","params"} in "action"):
+- check_answer: Check the selected answer (Question Block reveals Correct/Incorrect)
+- next_question: Go to the next question
+- finish_quiz: Finish the quiz and show the result
+- go_back: Previous screen
+Example (valid; adapt to the context, never copy its data):
+{"template":"Quiz","fixed":{"Top Bar":{"Title":"Magic Eye test"},"Progress Bar":{"Value":50,"Label":"Question 2 of 4"},"CTA Zone":{"Actions":"Single","Tone":"Light","Primary action":{"Label":"Check","action":{"id":"check_answer"}}}},"slots":{"Question":[{"pattern":"Question Block","props":{"Layout":"List","Question":"Which plane is red?"},"options":[{"Key":"A","Label":"The big one","State":"Default","Correct":true},{"Key":"B","Label":"The small one","State":"Default"},{"Key":"C","Label":"Both of them","State":"Default"}]}]}}
 Fixed regions (set props via "fixed"): Top Bar {"Type":"Compact"} · Progress Bar {"Size":"M","Label":"Question x of y"} · CTA Zone {"Actions":"Single","Tone":"Light","Primary label":"Check → Next"}
 Slots:
 - Question (required): accepts Question Block

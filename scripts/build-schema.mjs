@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), 'utf8'));
 const templates = read('../ai/templates.json');
+const screenRules = read('../ai/screen-rules.json');
 const components = read('../ai/components.json');
 const tokens = read('../src/tokens/tokens.json');
 const version = templates.version;
@@ -28,25 +29,31 @@ const iconNames = [...readFileSync(new URL('../src/icons/paths.ts', import.meta.
 
 // Variant props become enums so the model cannot invent values.
 const propsFor = (c) => {
-  const properties = { id: { type: 'string', description: 'Optional stable id echoed in onAction events' } };
+  const properties = {};
   for (const [k, p] of Object.entries(c.props ?? {})) {
     if (k.includes('|') || k.includes('..')) continue;
     if (p.type === 'VARIANT' && p.options) properties[k] = { enum: p.options };
     else if (p.type === 'BOOLEAN') properties[k] = { type: 'boolean' };
     else if (p.type === 'TEXT') properties[k] = { type: 'string', maxLength: k === 'Label' ? 24 : 160 };
-    else if (p.type === 'INSTANCE_SWAP') properties[k] = { enum: iconNames };
+    else if (p.type === 'INSTANCE_SWAP') properties[k] = { $ref: '#/$defs/icon' };
     else properties[k] = {};
   }
   return properties;
 };
 
 const $defs = {
+  icon: { enum: iconNames },
+  action: {
+    type: 'object', additionalProperties: false, required: ['id'],
+    description: 'App action from screen-rules.json. Required on interactive elements; id params come from the context.',
+    properties: { id: { enum: Object.keys(screenRules.actions) }, params: { type: 'object', additionalProperties: { type: ['string', 'number'] } } },
+  },
   componentNode: {
     oneOf: componentNames.map((name) => {
       const c = components.components.find((x) => x.name === name);
       return {
         type: 'object', title: name, additionalProperties: false, required: ['component'],
-        properties: { component: { const: name }, props: { type: 'object', properties: c ? propsFor(c) : {}, additionalProperties: true } },
+        properties: { component: { const: name }, props: { type: 'object', properties: c ? propsFor(c) : {}, additionalProperties: true }, action: { $ref: '#/$defs/action' } },
       };
     }),
   },
@@ -55,8 +62,9 @@ const $defs = {
     properties: {
       pattern: { enum: patternNames },
       props: { type: 'object' },
+      action: { $ref: '#/$defs/action' },
       options: { type: 'array', maxItems: 4, items: { type: 'object', properties: { Key: { type: 'string', maxLength: 1 }, Label: { type: 'string', maxLength: 24 }, State: { enum: ['Default', 'Selected', 'Correct', 'Incorrect', 'Disabled'] }, Correct: { type: 'boolean' } }, required: ['Label'] } },
-      cards: { type: 'array', maxItems: 8, items: { type: 'object', properties: { Title: { type: 'string', maxLength: 40 }, Meta: { type: 'string' }, State: { enum: ['In progress', 'Locked', 'Completed'] }, hue: { enum: ['violet', 'pink', 'lime', 'sky', 'peach', 'cream'] }, Progress: { type: 'number', minimum: 0, maximum: 100 } }, required: ['Title'] } },
+      cards: { type: 'array', maxItems: 8, items: { type: 'object', properties: { Title: { type: 'string', maxLength: 40 }, Label: { type: 'string', maxLength: 16, description: 'Tag text, e.g. Stage 2' }, Meta: { type: 'string' }, State: { enum: ['In progress', 'Locked', 'Completed'] }, hue: { enum: ['violet', 'pink', 'lime', 'sky', 'peach', 'cream'] }, Progress: { type: 'number', minimum: 0, maximum: 100 }, action: { $ref: '#/$defs/action' } }, required: ['Title', 'action'] } },
     },
   },
   stackNode: {
@@ -65,7 +73,7 @@ const $defs = {
   },
   textNode: {
     type: 'object', additionalProperties: false, required: ['text', 'style'],
-    properties: { text: { type: 'string', maxLength: 160 }, style: { enum: textStyles }, color: { enum: colorTokens } },
+    properties: { text: { type: 'string', maxLength: 160 }, style: { enum: textStyles }, color: { enum: colorTokens.filter((c) => c.startsWith('text/')) } },
   },
   placeholderNode: {
     type: 'object', additionalProperties: false, required: ['slot'],

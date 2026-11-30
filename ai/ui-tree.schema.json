@@ -36,6 +36,99 @@
     }
   },
   "$defs": {
+    "icon": {
+      "enum": [
+        "Icon/arrow-left",
+        "Icon/arrow-right",
+        "Icon/close",
+        "Icon/check",
+        "Icon/plus",
+        "Icon/chevron-down",
+        "Icon/chevron-right",
+        "Icon/search",
+        "Icon/bell",
+        "Icon/home",
+        "Icon/book",
+        "Icon/brush",
+        "Icon/gallery",
+        "Icon/user",
+        "Icon/star",
+        "Icon/lock",
+        "Icon/sparkle",
+        "Icon/mic",
+        "Icon/volume",
+        "Icon/settings",
+        "Icon/ruler",
+        "Icon/eraser",
+        "Icon/hand",
+        "Icon/palette",
+        "Icon/camera",
+        "Icon/magic-eye",
+        "Icon/collapse",
+        "Icon/timer",
+        "Icon/more",
+        "Icon/undo",
+        "Icon/chevron-up",
+        "Icon/eye",
+        "Icon/eye-off"
+      ]
+    },
+    "action": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ],
+      "description": "App action from screen-rules.json. Required on interactive elements; id params come from the context.",
+      "properties": {
+        "id": {
+          "enum": [
+            "go_home",
+            "go_back",
+            "open_stage",
+            "open_lesson",
+            "open_gallery",
+            "open_artwork",
+            "open_streak",
+            "open_chat",
+            "open_tales",
+            "open_setting",
+            "start_assessment",
+            "start_free_draw",
+            "set_mood",
+            "start_practice",
+            "submit_drawing",
+            "check_answer",
+            "next_question",
+            "finish_quiz",
+            "next_lesson",
+            "save_artwork",
+            "play_word",
+            "save_word",
+            "ask_banana",
+            "toggle_magic_lens",
+            "open_camera",
+            "exit_fullscreen",
+            "next_step",
+            "skip_onboarding",
+            "set_language",
+            "set_topic",
+            "toggle_setting",
+            "log_out",
+            "retry"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "string",
+              "number"
+            ]
+          }
+        }
+      }
+    },
     "componentNode": {
       "oneOf": [
         {
@@ -52,10 +145,6 @@
             "props": {
               "type": "object",
               "properties": {
-                "id": {
-                  "type": "string",
-                  "description": "Optional stable id echoed in onAction events"
-                },
                 "Label": {
                   "type": "string",
                   "maxLength": 24
@@ -78,6 +167,9 @@
                 }
               },
               "additionalProperties": true
+            },
+            "action": {
+              "$ref": "#/$defs/action"
             }
           }
         },
@@ -95,10 +187,6 @@
             "props": {
               "type": "object",
               "properties": {
-                "id": {
-                  "type": "string",
-                  "description": "Optional stable id echoed in onAction events"
-                },
                 "Initials": {
                   "type": "string",
                   "maxLength": 160
@@ -122,6 +210,9 @@
                 }
               },
               "additionalProperties": true
+            },
+            "action": {
+              "$ref": "#/$defs/action"
             }
           }
         },
@@ -138,13 +229,11 @@
             },
             "props": {
               "type": "object",
-              "properties": {
-                "id": {
-                  "type": "string",
-                  "description": "Optional stable id echoed in onAction events"
-                }
-              },
+              "properties": {},
               "additionalProperties": true
+            },
+            "action": {
+              "$ref": "#/$defs/action"
             }
           }
         },
@@ -162,10 +251,6 @@
             "props": {
               "type": "object",
               "properties": {
-                "id": {
-                  "type": "string",
-                  "description": "Optional stable id echoed in onAction events"
-                },
                 "Label": {
                   "type": "string",
                   "maxLength": 24
@@ -177,78 +262,10 @@
                   "type": "boolean"
                 },
                 "Leading glyph": {
-                  "enum": [
-                    "Icon/arrow-left",
-                    "Icon/arrow-right",
-                    "Icon/close",
-                    "Icon/check",
-                    "Icon/plus",
-                    "Icon/chevron-down",
-                    "Icon/chevron-right",
-                    "Icon/search",
-                    "Icon/bell",
-                    "Icon/home",
-                    "Icon/book",
-                    "Icon/brush",
-                    "Icon/gallery",
-                    "Icon/user",
-                    "Icon/star",
-                    "Icon/lock",
-                    "Icon/sparkle",
-                    "Icon/mic",
-                    "Icon/volume",
-                    "Icon/settings",
-                    "Icon/ruler",
-                    "Icon/eraser",
-                    "Icon/hand",
-                    "Icon/palette",
-                    "Icon/camera",
-                    "Icon/magic-eye",
-                    "Icon/collapse",
-                    "Icon/timer",
-                    "Icon/more",
-                    "Icon/undo",
-                    "Icon/chevron-up",
-                    "Icon/eye",
-                    "Icon/eye-off"
-                  ]
+                  "$ref": "#/$defs/icon"
                 },
                 "Trailing glyph": {
-                  "enum": [
-                    "Icon/arrow-left",
-                    "Icon/arrow-right",
-                    "Icon/close",
-                    "Icon/check",
-                    "Icon/plus",
-                    "Icon/chevron-down",
-                    "Icon/chevron-right",
-                    "Icon/search",
-                    "Icon/bell",
-                    "Icon/home",
-                    "Icon/book",
-                    "Icon/brush",
-                    "Icon/gallery",
-                    "Icon/user",
-                    "Icon/star",
-                    "Icon/lock",
-                    "Icon/sparkle",
-                    "Icon/mic",
-                    "Icon/volume",
-                    "Icon/settings",
-                    "Icon/ruler",
-                    "Icon/eraser",
-                    "Icon/hand",
-                    "Icon/palette",
-                    "Icon/camera",
-                    "Icon/magic-eye",
-                    "Icon/collapse",
-                    "Icon/timer",
-                    "Icon/more",
-                    "Icon/undo",
-                    "Icon/chevron-up",
-                    "Icon/eye",
-                    "Icon/eye-off"
-                  ]
+                  "$ref": "#/$defs/icon"
                 },
                 "Variant": {
                   "enum": [
@@ -273,6 +290,9 @@
                 }
               },
               "additionalProperties": true
+            },
+            "action": {
+              "$ref": "#/$defs/action"
             }
           }
         },
@@ -290,10 +310,6 @@
             "props": {
               "type": "object",
               "properties": {
-                "id": {
-                  "type": "string",
-                  "description": "Optional stable id echoed in onAction events"
-                },
                 "Message": {
                   "type": "string",
                   "maxLength": 160
@@ -307,6 +323,9 @@
                 }
               },
               "additionalProperties": true
+            },
+            "action": {
+              "$ref": "#/$defs/action"
             }
           }
         },
@@ -324,10 +343,6 @@
             "props": {
               "type": "object",
               "properties": {
-                "id": {
-                  "type": "string",
-                  "description": "Optional stable id echoed in onAction events"
-                },
                 "Label": {
                   "type": "string",
                   "maxLength": 24
@@ -336,41 +351,7 @@
                   "type": "boolean"
                 },
                 "Leading glyph": {
-                  "enum": [
-                    "Icon/arrow-left",
-                    "Icon/arrow-right",
-                    "Icon/close",
-                    "Icon/check",
-                    "Icon/plus",
-                    "Icon/chevron-down",
-                    "Icon/chevron-right",
-                    "Icon/search",
-                    "Icon/bell",
-                    "Icon/home",
-                    "Icon/book",
-                    "Icon/brush",
-                    "Icon/gallery",
-                    "Icon/user",
-                    "Icon/star",
-                    "Icon/lock",
-                    "Icon/sparkle",
-                    "Icon/mic",
-                    "Icon/volume",
-                    "Icon/settings",
-                    "Icon/ruler",
-                    "Icon/eraser",
-                    "Icon/hand",
-                    "Icon/palette",
-                    "Icon/camera",
-                    "Icon/magic-eye",
-                    "Icon/collapse",
-                    "Icon/timer",
-                    "Icon/more",
-                    "Icon/undo",
-                    "Icon/chevron-up",
-                    "Icon/eye",
-                    "Icon/eye-off"
-                  ]
+                  "$ref": "#/$defs/icon"
                 },
                 "Size": {
                   "enum": [
@@ -387,6 +368,9 @@
                 }
               },
               "additionalProperties": true
+            },
+            "action": {
+              "$ref": "#/$defs/action"
             }
           }
         },
@@ -404,10 +388,6 @@
             "props": {
               "type": "object",
               "properties": {
-                "id": {
-                  "type": "string",
-                  "description": "Optional stable id echoed in onAction events"
-                },
                 "Paint": {},
                 "State": {
                   "enum": [
@@ -417,6 +397,9 @@
                 }
               },
               "additionalProperties": true
+            },
+            "action": {
+              "$ref": "#/$defs/action"
             }
           }
         },
@@ -434,10 +417,6 @@
             "props": {
               "type": "object",
               "properties": {
-                "id": {
-                  "type": "string",
-                  "description": "Optional stable id echoed in onAction events"
-                },
                 "Weekday": {
                   "type": "string",
                   "maxLength": 160
@@ -456,6 +435,9 @@
                 }
               },
               "additionalProperties": true
+            },
+            "action": {
+              "$ref": "#/$defs/action"
             }
           }
         },
@@ -473,10 +455,6 @@
             "props": {
               "type": "object",
               "properties": {
-                "id": {
-                  "type": "string",
-                  "description": "Optional stable id echoed in onAction events"
-                },
                 "Title": {
                   "type": "string",
                   "maxLength": 160
@@ -493,6 +471,9 @@
                 }
               },
               "additionalProperties": true
+            },
+            "action": {
+              "$ref": "#/$defs/action"
             }
           }
         },
@@ -510,10 +491,6 @@
             "props": {
               "type": "object",
               "properties": {
-                "id": {
-                  "type": "string",
-                  "description": "Optional stable id echoed in onAction events"
-                },
                 "Title": {
                   "type": "string",
                   "maxLength": 160
@@ -533,6 +510,9 @@
                 }
               },
               "additionalProperties": true
+            },
+            "action": {
+              "$ref": "#/$defs/action"
             }
           }
         },
@@ -550,46 +530,8 @@
             "props": {
               "type": "object",
               "properties": {
-                "id": {
-                  "type": "string",
-                  "description": "Optional stable id echoed in onAction events"
-                },
                 "Icon": {
-                  "enum": [
-                    "Icon/arrow-left",
-                    "Icon/arrow-right",
-                    "Icon/close",
-                    "Icon/check",
-                    "Icon/plus",
-                    "Icon/chevron-down",
-                    "Icon/chevron-right",
-                    "Icon/search",
-                    "Icon/bell",
-                    "Icon/home",
-                    "Icon/book",
-                    "Icon/brush",
-                    "Icon/gallery",
-                    "Icon/user",
-                    "Icon/star",
-                    "Icon/lock",
-                    "Icon/sparkle",
-                    "Icon/mic",
-                    "Icon/volume",
-                    "Icon/settings",
-                    "Icon/ruler",
-                    "Icon/eraser",
-                    "Icon/hand",
-                    "Icon/palette",
-                    "Icon/camera",
-                    "Icon/magic-eye",
-                    "Icon/collapse",
-                    "Icon/timer",
-                    "Icon/more",
-                    "Icon/undo",
-                    "Icon/chevron-up",
-                    "Icon/eye",
-                    "Icon/eye-off"
-                  ]
+                  "$ref": "#/$defs/icon"
                 },
                 "Variant": {
                   "enum": [
@@ -613,6 +555,9 @@
                 }
               },
               "additionalProperties": true
+            },
+            "action": {
+              "$ref": "#/$defs/action"
             }
           }
         },
@@ -630,10 +575,6 @@
             "props": {
               "type": "object",
               "properties": {
-                "id": {
-                  "type": "string",
-                  "description": "Optional stable id echoed in onAction events"
-                },
                 "Label": {
                   "type": "string",
                   "maxLength": 24
@@ -657,41 +598,7 @@
                   "type": "boolean"
                 },
                 "Trailing glyph": {
-                  "enum": [
-                    "Icon/arrow-left",
-                    "Icon/arrow-right",
-                    "Icon/close",
-                    "Icon/check",
-                    "Icon/plus",
-                    "Icon/chevron-down",
-                    "Icon/chevron-right",
-                    "Icon/search",
-                    "Icon/bell",
-                    "Icon/home",
-                    "Icon/book",
-                    "Icon/brush",
-                    "Icon/gallery",
-                    "Icon/user",
-                    "Icon/star",
-                    "Icon/lock",
-                    "Icon/sparkle",
-                    "Icon/mic",
-                    "Icon/volume",
-                    "Icon/settings",
-                    "Icon/ruler",
-                    "Icon/eraser",
-                    "Icon/hand",
-                    "Icon/palette",
-                    "Icon/camera",
-                    "Icon/magic-eye",
-                    "Icon/collapse",
-                    "Icon/timer",
-                    "Icon/more",
-                    "Icon/undo",
-                    "Icon/chevron-up",
-                    "Icon/eye",
-                    "Icon/eye-off"
-                  ]
+                  "$ref": "#/$defs/icon"
                 },
                 "State": {
                   "enum": [
@@ -704,6 +611,9 @@
                 }
               },
               "additionalProperties": true
+            },
+            "action": {
+              "$ref": "#/$defs/action"
             }
           }
         },
@@ -721,10 +631,6 @@
             "props": {
               "type": "object",
               "properties": {
-                "id": {
-                  "type": "string",
-                  "description": "Optional stable id echoed in onAction events"
-                },
                 "Title": {
                   "type": "string",
                   "maxLength": 160
@@ -748,6 +654,9 @@
                 }
               },
               "additionalProperties": true
+            },
+            "action": {
+              "$ref": "#/$defs/action"
             }
           }
         },
@@ -765,10 +674,6 @@
             "props": {
               "type": "object",
               "properties": {
-                "id": {
-                  "type": "string",
-                  "description": "Optional stable id echoed in onAction events"
-                },
                 "Title": {
                   "type": "string",
                   "maxLength": 160
@@ -785,6 +690,9 @@
                 }
               },
               "additionalProperties": true
+            },
+            "action": {
+              "$ref": "#/$defs/action"
             }
           }
         },
@@ -802,10 +710,6 @@
             "props": {
               "type": "object",
               "properties": {
-                "id": {
-                  "type": "string",
-                  "description": "Optional stable id echoed in onAction events"
-                },
                 "Label": {
                   "type": "string",
                   "maxLength": 24
@@ -814,41 +718,7 @@
                   "type": "boolean"
                 },
                 "Leading glyph": {
-                  "enum": [
-                    "Icon/arrow-left",
-                    "Icon/arrow-right",
-                    "Icon/close",
-                    "Icon/check",
-                    "Icon/plus",
-                    "Icon/chevron-down",
-                    "Icon/chevron-right",
-                    "Icon/search",
-                    "Icon/bell",
-                    "Icon/home",
-                    "Icon/book",
-                    "Icon/brush",
-                    "Icon/gallery",
-                    "Icon/user",
-                    "Icon/star",
-                    "Icon/lock",
-                    "Icon/sparkle",
-                    "Icon/mic",
-                    "Icon/volume",
-                    "Icon/settings",
-                    "Icon/ruler",
-                    "Icon/eraser",
-                    "Icon/hand",
-                    "Icon/palette",
-                    "Icon/camera",
-                    "Icon/magic-eye",
-                    "Icon/collapse",
-                    "Icon/timer",
-                    "Icon/more",
-                    "Icon/undo",
-                    "Icon/chevron-up",
-                    "Icon/eye",
-                    "Icon/eye-off"
-                  ]
+                  "$ref": "#/$defs/icon"
                 },
                 "Trailing": {
                   "enum": [
@@ -859,6 +729,9 @@
                 }
               },
               "additionalProperties": true
+            },
+            "action": {
+              "$ref": "#/$defs/action"
             }
           }
         },
@@ -876,10 +749,6 @@
             "props": {
               "type": "object",
               "properties": {
-                "id": {
-                  "type": "string",
-                  "description": "Optional stable id echoed in onAction events"
-                },
                 "Label": {
                   "type": "string",
                   "maxLength": 24
@@ -897,6 +766,9 @@
                 }
               },
               "additionalProperties": true
+            },
+            "action": {
+              "$ref": "#/$defs/action"
             }
           }
         },
@@ -914,50 +786,12 @@
             "props": {
               "type": "object",
               "properties": {
-                "id": {
-                  "type": "string",
-                  "description": "Optional stable id echoed in onAction events"
-                },
                 "Label": {
                   "type": "string",
                   "maxLength": 24
                 },
                 "Icon": {
-                  "enum": [
-                    "Icon/arrow-left",
-                    "Icon/arrow-right",
-                    "Icon/close",
-                    "Icon/check",
-                    "Icon/plus",
-                    "Icon/chevron-down",
-                    "Icon/chevron-right",
-                    "Icon/search",
-                    "Icon/bell",
-                    "Icon/home",
-                    "Icon/book",
-                    "Icon/brush",
-                    "Icon/gallery",
-                    "Icon/user",
-                    "Icon/star",
-                    "Icon/lock",
-                    "Icon/sparkle",
-                    "Icon/mic",
-                    "Icon/volume",
-                    "Icon/settings",
-                    "Icon/ruler",
-                    "Icon/eraser",
-                    "Icon/hand",
-                    "Icon/palette",
-                    "Icon/camera",
-                    "Icon/magic-eye",
-                    "Icon/collapse",
-                    "Icon/timer",
-                    "Icon/more",
-                    "Icon/undo",
-                    "Icon/chevron-up",
-                    "Icon/eye",
-                    "Icon/eye-off"
-                  ]
+                  "$ref": "#/$defs/icon"
                 },
                 "State": {
                   "enum": [
@@ -967,6 +801,9 @@
                 }
               },
               "additionalProperties": true
+            },
+            "action": {
+              "$ref": "#/$defs/action"
             }
           }
         },
@@ -984,13 +821,12 @@
             "props": {
               "type": "object",
               "properties": {
-                "id": {
-                  "type": "string",
-                  "description": "Optional stable id echoed in onAction events"
-                },
                 "Artwork slot": {}
               },
               "additionalProperties": true
+            },
+            "action": {
+              "$ref": "#/$defs/action"
             }
           }
         },
@@ -1008,10 +844,6 @@
             "props": {
               "type": "object",
               "properties": {
-                "id": {
-                  "type": "string",
-                  "description": "Optional stable id echoed in onAction events"
-                },
                 "Label": {
                   "type": "string",
                   "maxLength": 24
@@ -1033,6 +865,9 @@
                 }
               },
               "additionalProperties": true
+            },
+            "action": {
+              "$ref": "#/$defs/action"
             }
           }
         },
@@ -1050,10 +885,6 @@
             "props": {
               "type": "object",
               "properties": {
-                "id": {
-                  "type": "string",
-                  "description": "Optional stable id echoed in onAction events"
-                },
                 "Query": {
                   "type": "string",
                   "maxLength": 160
@@ -1066,6 +897,9 @@
                 }
               },
               "additionalProperties": true
+            },
+            "action": {
+              "$ref": "#/$defs/action"
             }
           }
         },
@@ -1083,13 +917,12 @@
             "props": {
               "type": "object",
               "properties": {
-                "id": {
-                  "type": "string",
-                  "description": "Optional stable id echoed in onAction events"
-                },
                 "Hue": {}
               },
               "additionalProperties": true
+            },
+            "action": {
+              "$ref": "#/$defs/action"
             }
           }
         },
@@ -1107,10 +940,6 @@
             "props": {
               "type": "object",
               "properties": {
-                "id": {
-                  "type": "string",
-                  "description": "Optional stable id echoed in onAction events"
-                },
                 "Label": {
                   "type": "string",
                   "maxLength": 24
@@ -1123,6 +952,9 @@
                 }
               },
               "additionalProperties": true
+            },
+            "action": {
+              "$ref": "#/$defs/action"
             }
           }
         },
@@ -1139,13 +971,11 @@
             },
             "props": {
               "type": "object",
-              "properties": {
-                "id": {
-                  "type": "string",
-                  "description": "Optional stable id echoed in onAction events"
-                }
-              },
+              "properties": {},
               "additionalProperties": true
+            },
+            "action": {
+              "$ref": "#/$defs/action"
             }
           }
         },
@@ -1163,10 +993,6 @@
             "props": {
               "type": "object",
               "properties": {
-                "id": {
-                  "type": "string",
-                  "description": "Optional stable id echoed in onAction events"
-                },
                 "Label": {
                   "type": "string",
                   "maxLength": 24
@@ -1175,41 +1001,7 @@
                   "type": "boolean"
                 },
                 "Leading glyph": {
-                  "enum": [
-                    "Icon/arrow-left",
-                    "Icon/arrow-right",
-                    "Icon/close",
-                    "Icon/check",
-                    "Icon/plus",
-                    "Icon/chevron-down",
-                    "Icon/chevron-right",
-                    "Icon/search",
-                    "Icon/bell",
-                    "Icon/home",
-                    "Icon/book",
-                    "Icon/brush",
-                    "Icon/gallery",
-                    "Icon/user",
-                    "Icon/star",
-                    "Icon/lock",
-                    "Icon/sparkle",
-                    "Icon/mic",
-                    "Icon/volume",
-                    "Icon/settings",
-                    "Icon/ruler",
-                    "Icon/eraser",
-                    "Icon/hand",
-                    "Icon/palette",
-                    "Icon/camera",
-                    "Icon/magic-eye",
-                    "Icon/collapse",
-                    "Icon/timer",
-                    "Icon/more",
-                    "Icon/undo",
-                    "Icon/chevron-up",
-                    "Icon/eye",
-                    "Icon/eye-off"
-                  ]
+                  "$ref": "#/$defs/icon"
                 },
                 "Tone": {
                   "enum": [
@@ -1234,6 +1026,9 @@
                 }
               },
               "additionalProperties": true
+            },
+            "action": {
+              "$ref": "#/$defs/action"
             }
           }
         },
@@ -1251,10 +1046,6 @@
             "props": {
               "type": "object",
               "properties": {
-                "id": {
-                  "type": "string",
-                  "description": "Optional stable id echoed in onAction events"
-                },
                 "Time": {
                   "type": "string",
                   "maxLength": 160
@@ -1268,6 +1059,9 @@
                 }
               },
               "additionalProperties": true
+            },
+            "action": {
+              "$ref": "#/$defs/action"
             }
           }
         },
@@ -1285,10 +1079,6 @@
             "props": {
               "type": "object",
               "properties": {
-                "id": {
-                  "type": "string",
-                  "description": "Optional stable id echoed in onAction events"
-                },
                 "Value": {
                   "enum": [
                     "Off",
@@ -1303,6 +1093,9 @@
                 }
               },
               "additionalProperties": true
+            },
+            "action": {
+              "$ref": "#/$defs/action"
             }
           }
         },
@@ -1320,50 +1113,12 @@
             "props": {
               "type": "object",
               "properties": {
-                "id": {
-                  "type": "string",
-                  "description": "Optional stable id echoed in onAction events"
-                },
                 "Label": {
                   "type": "string",
                   "maxLength": 24
                 },
                 "Icon": {
-                  "enum": [
-                    "Icon/arrow-left",
-                    "Icon/arrow-right",
-                    "Icon/close",
-                    "Icon/check",
-                    "Icon/plus",
-                    "Icon/chevron-down",
-                    "Icon/chevron-right",
-                    "Icon/search",
-                    "Icon/bell",
-                    "Icon/home",
-                    "Icon/book",
-                    "Icon/brush",
-                    "Icon/gallery",
-                    "Icon/user",
-                    "Icon/star",
-                    "Icon/lock",
-                    "Icon/sparkle",
-                    "Icon/mic",
-                    "Icon/volume",
-                    "Icon/settings",
-                    "Icon/ruler",
-                    "Icon/eraser",
-                    "Icon/hand",
-                    "Icon/palette",
-                    "Icon/camera",
-                    "Icon/magic-eye",
-                    "Icon/collapse",
-                    "Icon/timer",
-                    "Icon/more",
-                    "Icon/undo",
-                    "Icon/chevron-up",
-                    "Icon/eye",
-                    "Icon/eye-off"
-                  ]
+                  "$ref": "#/$defs/icon"
                 },
                 "Layout": {
                   "enum": [
@@ -1380,6 +1135,9 @@
                 }
               },
               "additionalProperties": true
+            },
+            "action": {
+              "$ref": "#/$defs/action"
             }
           }
         },
@@ -1397,10 +1155,6 @@
             "props": {
               "type": "object",
               "properties": {
-                "id": {
-                  "type": "string",
-                  "description": "Optional stable id echoed in onAction events"
-                },
                 "Mode": {
                   "enum": [
                     "Expanded",
@@ -1409,6 +1163,9 @@
                 }
               },
               "additionalProperties": true
+            },
+            "action": {
+              "$ref": "#/$defs/action"
             }
           }
         },
@@ -1426,10 +1183,6 @@
             "props": {
               "type": "object",
               "properties": {
-                "id": {
-                  "type": "string",
-                  "description": "Optional stable id echoed in onAction events"
-                },
                 "Title": {
                   "type": "string",
                   "maxLength": 160
@@ -1448,6 +1201,9 @@
                 }
               },
               "additionalProperties": true
+            },
+            "action": {
+              "$ref": "#/$defs/action"
             }
           }
         },
@@ -1465,10 +1221,6 @@
             "props": {
               "type": "object",
               "properties": {
-                "id": {
-                  "type": "string",
-                  "description": "Optional stable id echoed in onAction events"
-                },
                 "Word": {
                   "type": "string",
                   "maxLength": 160
@@ -1493,6 +1245,9 @@
                 }
               },
               "additionalProperties": true
+            },
+            "action": {
+              "$ref": "#/$defs/action"
             }
           }
         }
@@ -1518,6 +1273,9 @@
         },
         "props": {
           "type": "object"
+        },
+        "action": {
+          "$ref": "#/$defs/action"
         },
         "options": {
           "type": "array",
@@ -1561,6 +1319,11 @@
                 "type": "string",
                 "maxLength": 40
               },
+              "Label": {
+                "type": "string",
+                "maxLength": 16,
+                "description": "Tag text, e.g. Stage 2"
+              },
               "Meta": {
                 "type": "string"
               },
@@ -1585,10 +1348,14 @@
                 "type": "number",
                 "minimum": 0,
                 "maximum": 100
+              },
+              "action": {
+                "$ref": "#/$defs/action"
               }
             },
             "required": [
-              "Title"
+              "Title",
+              "action"
             ]
           }
         }
@@ -1679,15 +1446,6 @@
         },
         "color": {
           "enum": [
-            "bg/canvas",
-            "bg/surface",
-            "bg/surface-raised",
-            "bg/sunken",
-            "bg/brand",
-            "bg/brand-subtle",
-            "bg/inverse",
-            "bg/overlay",
-            "brand/accent",
             "text/primary",
             "text/secondary",
             "text/tertiary",
@@ -1696,55 +1454,7 @@
             "text/brand-display",
             "text/on-brand",
             "text/on-inverse",
-            "text/on-inverse-subtle",
-            "border/default",
-            "border/strong",
-            "border/brand",
-            "border/focus",
-            "border/selected",
-            "action/primary/bg",
-            "action/primary/bg-pressed",
-            "action/primary/fg",
-            "action/on-brand/bg",
-            "action/on-brand/bg-pressed",
-            "action/on-brand/fg",
-            "action/secondary/bg",
-            "action/secondary/bg-pressed",
-            "action/secondary/fg",
-            "action/disabled/bg",
-            "action/disabled/fg",
-            "control/track-on",
-            "control/track-off",
-            "control/thumb",
-            "selection/bg",
-            "selection/fg",
-            "feedback/success/bg",
-            "feedback/success/fg",
-            "feedback/success/border",
-            "feedback/error/bg",
-            "feedback/error/fg",
-            "feedback/error/border",
-            "feedback/warning/bg",
-            "feedback/warning/fg",
-            "reward/star",
-            "accent/violet/bg",
-            "accent/violet/strong",
-            "accent/violet/fg",
-            "accent/pink/bg",
-            "accent/pink/strong",
-            "accent/pink/fg",
-            "accent/lime/bg",
-            "accent/lime/strong",
-            "accent/lime/fg",
-            "accent/sky/bg",
-            "accent/sky/strong",
-            "accent/sky/fg",
-            "accent/peach/bg",
-            "accent/peach/strong",
-            "accent/peach/fg",
-            "accent/cream/bg",
-            "accent/cream/strong",
-            "accent/cream/fg"
+            "text/on-inverse-subtle"
           ]
         }
       }

@@ -11,6 +11,7 @@ const json = (p) => JSON.parse(read(p));
 const templates = json('../ai/templates.json');
 const components = json('../ai/components.json');
 const fullSchema = json('../ai/ui-tree.schema.json');
+const screenRules = json('../ai/screen-rules.json');
 const contracts = Object.fromEntries(readdirSync(url('../ai/contracts/')).filter((f) => f.endsWith('.json')).map((f) => { const c = json(`../ai/contracts/${f}`); return [c.component, c]; }));
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const tokens = (s) => Math.round(s.length / 3.6); // rough estimate; Claude tokenizer is close to this for English/markdown/JSON
@@ -19,6 +20,7 @@ const tokens = (s) => Math.round(s.length / 3.6); // rough estimate; Claude toke
 const extract = (md) => [...md.matchAll(/<!-- ai:runtime -->\n([\s\S]*?)\n<!-- \/ai:runtime -->/g)].map((m) => m[1].trim()).join('\n\n');
 const shrink = (md) => md.replace(/\*\*(.+?)\*\*/g, '$1').replace(/^## \d+[a-z]?\. /gm, '## ').replace(/^### \d+\.\d+ /gm, '### ').replace(/\n{3,}/g, '\n\n');
 const core = shrink([
+  '# Product', extract(read('../ai/product-context.md')),
   '# UI principles', extract(read('../ai/design-system.md')),
   '# Content & safety rules (MUST = hard limit)', extract(read('../ai/content-rules.md')),
 ].join('\n\n'));
@@ -90,7 +92,18 @@ function templateDigest(t) {
     const lim = s.minChildren !== undefined || s.maxChildren !== undefined ? `, ${s.minChildren ?? 0}..${s.maxChildren ?? 'n'} items` : '';
     return `- ${r.name} (${r.required ? 'required' : 'optional'}${lim}): accepts ${(r.accepts ?? []).join(' | ')}${r.rules?.length ? `. Rules: ${r.rules.join('; ')}` : ''}`;
   });
-  return [`## Template: ${t.name}`, `Use: ${t.use}. Background: ${t.background}${t.scrolls ? ', scrolls' : ''}.`, `Fixed regions (set props via "fixed"): ${fixed.join(' · ') || 'none'}`, 'Slots:', ...(slots.length ? slots : ['- none']), t.overlays?.length ? `Overlay layer (optional, "overlay"): ${t.overlays.join(' | ')}` : ''].filter(Boolean).join('\n');
+  const r = screenRules.templates[t.name] ?? { compose: [], actions: [] };
+  const actions = r.actions.map((id) => {
+    const a = screenRules.actions[id];
+    const params = Object.entries(a.params).map(([k, v]) => `${k}: ${Array.isArray(v) ? v.join('|') : v}`).join(', ');
+    return `- ${id}${params ? `(${params})` : ''}: ${a.effect}`;
+  });
+  let example = '';
+  try { example = JSON.stringify(json(`../ai/examples/${slug(t.name)}.json`)); } catch { /* no example yet */ }
+  return [`## Template: ${t.name}`, `Use: ${t.use}. Background: ${t.background}${t.scrolls ? ', scrolls' : ''}.`,
+    'How to fill it:', ...r.compose.map((c) => `- ${c}`),
+    'Actions (the only things buttons and cards may do here; put {"id","params"} in "action"):', ...actions,
+    example && `Example (valid; adapt to the context, never copy its data):\n${example}`, `Fixed regions (set props via "fixed"): ${fixed.join(' · ') || 'none'}`, 'Slots:', ...(slots.length ? slots : ['- none']), t.overlays?.length ? `Overlay layer (optional, "overlay"): ${t.overlays.join(' | ')}` : ''].filter(Boolean).join('\n');
 }
 
 /* ---------- 4. Per-template JSON Schema (only this template's slots and components) ---------- */
@@ -99,6 +112,7 @@ function templateSchema(t, allowed) {
   const allow = new Set([...allowed.components, ...allowed.patterns]);
   s.$defs.componentNode.oneOf = s.$defs.componentNode.oneOf.filter((b) => allow.has(b.properties.component.const));
   if (!s.$defs.componentNode.oneOf.length) s.$defs.componentNode = { not: {} };
+  s.$defs.action.properties.id.enum = (screenRules.templates[t.name]?.actions ?? []);
   s.$defs.patternNode.properties.pattern.enum = s.$defs.patternNode.properties.pattern.enum.filter((p) => allow.has(p));
   if (!s.$defs.patternNode.properties.pattern.enum.length) s.$defs.patternNode = { not: {} };
   const tree = s.$defs.uiTree;
@@ -115,7 +129,7 @@ function templateSchema(t, allowed) {
 
 /* ---------- 5. Assemble ---------- */
 const index = templates.templates.map((t) => `- ${t.name}: ${t.use}`).join('\n');
-const out = { version: templates.version, generatedFrom: ['ai/design-system.md', 'ai/content-rules.md', 'ai/templates.json', 'ai/components.json', 'ai/contracts/*.json', 'ai/ui-tree.schema.json'], core, index, templates: {}, components: componentDigests, patterns: patternDigests };
+const out = { version: templates.version, generatedFrom: ['ai/product-context.md', 'ai/screen-rules.json', 'ai/examples/*.json', 'ai/design-system.md', 'ai/content-rules.md', 'ai/templates.json', 'ai/components.json', 'ai/contracts/*.json', 'ai/ui-tree.schema.json'], core, index, templates: {}, components: componentDigests, patterns: patternDigests };
 const report = [];
 for (const t of templates.templates) {
   const allowed = allowedFor(t);

@@ -1,0 +1,55 @@
+{
+  "template": "Lesson",
+  "fixed": {
+    "Top Bar": {
+      "Title": "Stage 1"
+    },
+    "Progress Bar": {
+      "Value": 25
+    },
+    "Lesson Picker": {
+      "Title": "Lesson 2",
+      "Subtitle": "The Traffic Light"
+    },
+    "Tabs": {
+      "items": [
+        "Tutorial",
+        "Practice",
+        "Vocabulary"
+      ],
+      "selected": "Practice"
+    },
+    "CTA Zone": {
+      "Actions": "Single",
+      "Tone": "Light",
+      "Primary action": {
+        "Label": "Submit",
+        "action": {
+          "id": "submit_drawing"
+        }
+      }
+    }
+  },
+  "slots": {
+    "Instruction": [
+      {
+        "text": "Draw a traffic light with three round lamps.",
+        "style": "body/lg"
+      }
+    ],
+    "Activity": [
+      {
+        "component": "Practice Canvas",
+        "props": {
+          "Timer": "05:00"
+        }
+      },
+      {
+        "component": "Tool Dock",
+        "props": {
+          "Mode": "Expanded"
+        }
+      }
+    ]
+  }
+}

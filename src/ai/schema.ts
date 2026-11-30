@@ -12,8 +12,11 @@ export type TemplateName =
 
 export type Props = Record<string, unknown>;
 
-export interface PatternNode { pattern: string; props?: Props; options?: Props[]; cards?: Props[] }
-export interface ComponentNode { component: string; props?: Props }
+/** An app action from ai/screen-rules.json. Interactive nodes must carry one; ids in params come from the request context. */
+export interface ActionRef { id: string; params?: Record<string, string | number> }
+
+export interface PatternNode { pattern: string; props?: Props; options?: Props[]; cards?: (Props & { action?: ActionRef })[]; action?: ActionRef }
+export interface ComponentNode { component: string; props?: Props; action?: ActionRef }
 export interface StackNode { stack: 'vertical' | 'horizontal' | 'wrap'; gap?: `space/${SpaceToken}`; padding?: `space/${SpaceToken}`; children: UINode[] }
 export interface TextNode { text: string; style: TextStyle | `text/${string}` | string; color?: ColorToken }
 /** Illustration / photo / mascot / artwork placeholder. `src` is optional; renders a tinted plate when missing. */

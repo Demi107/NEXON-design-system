@@ -1,6 +1,16 @@
 <!-- GENERATED -->
 ## Template: Chat
 Use: Banana Chat (AI drawing buddy). Background: bg/canvas.
+How to fill it:
+- Messages: copy the conversation from context unchanged, then add one Chat Bubble Sender=AI (or AI thinking while waiting).
+- AI reply ≤ 3 short sentences, or a numbered list of ≤ 5 drawing steps of ≤ 12 words each.
+- Stay on drawing and lesson topics; redirect anything else per the safety rules.
+Actions (the only things buttons and cards may do here; put {"id","params"} in "action"):
+- open_lesson(lessonId: context id): Open a lesson (app shows a hint if it is locked)
+- start_free_draw: Open the free-draw canvas
+- go_back: Previous screen
+Example (valid; adapt to the context, never copy its data):
+{"template":"Chat","fixed":{"Top Bar":{"Title":"Banana Chat"}},"slots":{"Messages":[{"component":"Chat Bubble","props":{"Sender":"Kid","Message":"How do I draw a moon?"}},{"component":"Chat Bubble","props":{"Sender":"AI","Message":"Start with a big yellow circle. Then add a few gray spots for craters!"}}]}}
 Fixed regions (set props via "fixed"): Top Bar {"Type":"Compact","Title":"Banana Chat"} · Chat Composer
 Slots:
 - Messages (required): accepts Chat Bubble. Rules: newest at bottom; stream into Sender=AI thinking, then switch to AI

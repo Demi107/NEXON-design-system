@@ -1,0 +1,30 @@
+{
+  "template": "Onboarding Step - Brand",
+  "fixed": {
+    "Progress Bar": {
+      "Value": 33
+    },
+    "Title & Body": {
+      "Title": "Hi! I'm Banana",
+      "Body": "I will draw with you every day."
+    },
+    "CTA Zone": {
+      "Actions": "Single",
+      "Tone": "On Brand",
+      "Primary action": {
+        "Label": "Let's go!",
+        "action": {
+          "id": "next_step"
+        }
+      }
+    }
+  },
+  "slots": {
+    "Illustration": [
+      {
+        "slot": "mascot",
+        "alt": "Banana waving hello"
+      }
+    ]
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "template": "Tab Root",
+  "fixed": {
+    "Top Bar": {
+      "Title": "Hi Orion!"
+    },
+    "Bottom Nav": {
+      "active": "Home"
+    }
+  },
+  "slots": {
+    "Sections": [
+      {
+        "pattern": "Section Header",
+        "props": {
+          "Title": "How are you today?",
+          "Action": "None"
+        }
+      },
+      {
+        "stack": "wrap",
+        "gap": "space/2",
+        "children": [
+          {
+            "component": "Chip",
+            "props": {
+              "Size": "M",
+              "State": "Selected",
+              "Label": "Happy"
+            },
+            "action": {
+              "id": "set_mood",
+              "params": {
+                "mood": "happy"
+              }
+            }
+          },
+          {
+            "component": "Chip",
+            "props": {
+              "Size": "M",
+              "State": "Default",
+              "Label": "Bored"
+            },
+            "action": {
+              "id": "set_mood",
+              "params": {
+                "mood": "bored"
+              }
+            }
+          },
+          {
+            "component": "Chip",
+            "props": {
+              "Size": "M",
+              "State": "Default",
+              "Label": "Funny"
+            },
+            "action": {
+              "id": "set_mood",
+              "params": {
+                "mood": "funny"
+              }
+            }
+          },
+          {
+            "component": "Chip",
+            "props": {
+              "Size": "M",
+              "State": "Default",
+              "Label": "Confused"
+            },
+            "action": {
+              "id": "set_mood",
+              "params": {
+                "mood": "confused"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "component": "Streak Card",
+        "props": {
+          "Title": "Today",
+          "Value": "60%",
+          "Progress": 60,
+          "Body": "Two lessons left. You can do it!",
+          "Time left": "3h left",
+          "Points": 20,
+          "Hue": "accent/sky"
+        },
+        "action": {
+          "id": "open_streak"
+        }
+      },
+      {
+        "pattern": "Card Grid",
+        "props": {
+          "Title": "Your stages",
+          "Layout": "Grid"
+        },
+        "cards": [
+          {
+            "Title": "Play with shapes",
+            "Meta": "Lessons 1-10",
+            "State": "Completed",
+            "hue": "violet",
+            "action": {
+              "id": "open_stage",
+              "params": {
+                "stageId": "stage-1"
+              }
+            },
+            "Label": "Stage 1"
+          },
+          {
+            "Title": "Color logic",
+            "Meta": "Lessons 1-11",
+            "State": "In progress",
+            "hue": "pink",
+            "Progress": 40,
+            "action": {
+              "id": "open_stage",
+              "params": {
+                "stageId": "stage-2"
+              }
+            },
+            "Label": "Stage 2"
+          },
+          {
+            "Title": "Value & depth",
+            "Meta": "Lessons 1-20",
+            "State": "Locked",
+            "hue": "lime",
+            "action": {
+              "id": "open_stage",
+              "params": {
+                "stageId": "stage-3"
+              }
+            },
+            "Label": "Stage 3"
+          },
+          {
+            "Title": "Style & creativity",
+            "Meta": "Lessons 1-28",
+            "State": "Locked",
+            "hue": "sky",
+            "action": {
+              "id": "open_stage",
+              "params": {
+                "stageId": "stage-4"
+              }
+            },
+            "Label": "Stage 4"
+          }
+        ]
+      }
+    ]
+  }
+}

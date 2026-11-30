@@ -22,10 +22,11 @@ import { PracticeCanvas, Timer, ToolDock, ToolButton } from '../components/Drawi
 import { CardGrid, QuestionBlock, SectionHeader, CTAZone, ModalOverlay } from '../patterns/Patterns';
 import * as T from '../templates/Templates';
 import './UIRenderer.css';
-import { type UINode, type UITree, type Props, isComponent, isPattern, isPlaceholder, isStack, isText } from './schema';
+import { type ActionRef, type UINode, type UITree, type Props, isComponent, isPattern, isPlaceholder, isStack, isText } from './schema';
 import { validateTree, type ValidationResult } from './validate';
 
 /** Every interaction in a generated screen is reported here; the host app decides what it means. */
+/** `action` is an id from ai/screen-rules.json when the tree provides one (e.g. 'open_lesson'), with its params in `value`. */
 export interface UIAction { region: string; action: string; value?: unknown }
 export interface UIRendererProps {
   tree: UITree;
@@ -39,7 +40,7 @@ type Ctx = { emit: (region: string, action: string, value?: unknown) => void };
 const s = (v: unknown, d = '') => (v === undefined || v === null ? d : String(v));
 const n = (v: unknown, d = 0) => (v === undefined ? d : Number(v));
 const icon = (v: unknown) => (v ? (String(v).replace(/^Icon\//, '') as IconName) : undefined);
-const hue = (v: unknown) => (v ? (String(v).toLowerCase() as Hue) : undefined);
+const hue = (v: unknown) => (v ? (String(v).toLowerCase().replace(/^accent\//, '') as Hue) : undefined);
 const id = (p: Props, fallback: string) => s(p.id ?? p.Label ?? p.Title, fallback);
 
 /* ---------- component registry: Figma names + Figma props -> React ---------- */
@@ -52,7 +53,7 @@ const COMPONENTS: Record<string, Render> = {
   Tag: (p) => <Tag label={s(p.Label)} tone={(p.Tone as TagTone) ?? 'Neutral'} size={(p.Size as 'M') ?? 'M'} leadingIcon={icon(p['Leading glyph'])} />,
   'Progress Bar': (p) => <ProgressBar value={n(p.Value)} size={(p.Size as 'M') ?? 'M'} label={s(p.Label) || undefined} />,
   'List Row': (p, c) => <ListRow label={s(p.Label)} leadingIcon={icon(p['Leading glyph'])} trailing={(p.Trailing as 'Chevron') ?? 'Chevron'} checked={p.Value === 'On'} onToggle={(v) => c.emit(id(p, 'row'), 'toggle', v)} onClick={() => c.emit(id(p, 'row'), 'press')} />,
-  'Lesson Card': (p, c) => <LessonCard title={s(p.Title)} meta={s(p.Meta) || undefined} state={(p.State as 'In progress') ?? 'In progress'} layout={(p.Layout as 'Vertical') ?? 'Vertical'} hue={hue(p.hue ?? p.Hue)} progress={p.Progress === undefined ? undefined : n(p.Progress)} onClick={() => c.emit(id(p, 'lesson'), 'open')} />,
+  'Lesson Card': (p, c) => <LessonCard title={s(p.Title)} meta={s(p.Meta) || undefined} stageLabel={s(p.Label) || undefined} state={(p.State as 'In progress') ?? 'In progress'} layout={(p.Layout as 'Vertical') ?? 'Vertical'} hue={hue(p.hue ?? p.Hue)} progress={p.Progress === undefined ? undefined : n(p.Progress)} onClick={() => c.emit(id(p, 'lesson'), 'open')} />,
   'Chat Bubble': (p) => <ChatBubble sender={(p.Sender as 'Kid') ?? 'Kid'} message={s(p.Message)} />,
   Dialog: (p, c) => <Dialog type={(p.Type as 'Celebrate') ?? 'Celebrate'} title={s(p.Title)} body={s(p.Body) || undefined} primaryLabel={s(p['Primary label'], 'Continue')} onPrimary={() => c.emit('dialog', 'primary')} secondaryLabel={s(p['Secondary label']) || undefined} onSecondary={() => c.emit('dialog', 'secondary')} />,
   Toggle: (p, c) => <Toggle checked={p.Value === 'On'} disabled={p.State === 'Disabled'} label={s(p.Label, 'Toggle')} onChange={(v) => c.emit(id(p, 'toggle'), 'toggle', v)} />,
@@ -70,7 +71,7 @@ const COMPONENTS: Record<string, Render> = {
 /* ---------- patterns ---------- */
 const PATTERNS: Record<string, Render> = {
   'Section Header': (p, c) => <SectionHeader title={s(p.Title)} actionLabel={p.Action === 'See all' ? 'See all' : undefined} onAction={() => c.emit(s(p.Title), 'see-all')} />,
-  'Card Grid': (p, c, node) => <CardGrid title={s(p.Title) || undefined} layout={(p.Layout as 'Grid') ?? 'Grid'} cards={((node as { cards?: Props[] }).cards ?? []).map((k) => ({ title: s(k.Title), meta: s(k.Meta) || undefined, state: (k.State as 'In progress') ?? 'In progress', hue: hue(k.hue ?? k.Hue), progress: k.Progress === undefined ? undefined : n(k.Progress), onClick: () => c.emit(s(k.Title), 'open') }))} />,
+  'Card Grid': (p, c, node) => <CardGrid title={s(p.Title) || undefined} layout={(p.Layout as 'Grid') ?? 'Grid'} cards={((node as { cards?: Props[] }).cards ?? []).map((k) => ({ title: s(k.Title), stageLabel: s(k.Label) || undefined, meta: s(k.Meta) || undefined, state: (k.State as 'In progress') ?? 'In progress', hue: hue(k.hue ?? k.Hue), progress: k.Progress === undefined ? undefined : n(k.Progress), onClick: () => c.emit(s(k.Title), (k.action as ActionRef | undefined)?.id ?? 'open', (k.action as ActionRef | undefined)?.params) }))} />,
   'Question Block': (p, c, node) => {
     const opts = (node as { options?: Props[] }).options ?? [];
     const sel = opts.findIndex((o) => o.State === 'Selected');
@@ -96,7 +97,10 @@ function renderNode(node: UINode, ctx: Ctx, key: string): ReactNode {
   }
   const r = isPattern(node) ? PATTERNS[node.pattern] : isComponent(node) ? COMPONENTS[node.component] : undefined;
   if (!r) return null;
-  return <Fragment key={key}>{r((node as { props?: Props }).props ?? {}, ctx, node)}</Fragment>;
+  // A node's declared app action wins over the generic event (screen-rules.json).
+  const a = (node as { action?: ActionRef }).action;
+  const nodeCtx: Ctx = a ? { emit: (region, _action, value) => ctx.emit(region, a.id, a.params ?? value) } : ctx;
+  return <Fragment key={key}>{r((node as { props?: Props }).props ?? {}, nodeCtx, node)}</Fragment>;
 }
 
 const fx = (tree: UITree, region: string): Props => tree.fixed?.[region] ?? {};
@@ -113,12 +117,13 @@ export function UIRenderer({ tree, onAction, unsafe, onValidate }: UIRendererPro
   const slot = (name: string) => (tree.slots?.[name] ?? []).map((n2, i) => renderNode(n2, ctx, `${name}.${i}`));
   const overlay = tree.overlay?.length ? <>{tree.overlay.map((n2, i) => renderNode(n2, ctx, `overlay.${i}`))}</> : undefined;
   const top = fx(tree, 'Top Bar');
-  const back = () => ctx.emit('top-bar', 'back');
+  const back = () => ctx.emit('top-bar', 'go_back');
   const progress = fx(tree, 'Progress Bar');
   const cta = fx(tree, 'CTA Zone');
+  const ctaAct = (k: string, fallback: string) => () => { const a = (cta[k] as { action?: ActionRef } | undefined)?.action; ctx.emit('cta', a?.id ?? fallback, a?.params); };
   const ctaProps = {
-    primaryLabel: lbl(cta['Primary action'] as Props, 'Continue'), onPrimary: () => ctx.emit('cta', 'primary'),
-    secondaryLabel: cta.Actions === 'Double' ? lbl(cta['Secondary action'] as Props, 'Back') : undefined, onSecondary: () => ctx.emit('cta', 'secondary'),
+    primaryLabel: lbl(cta['Primary action'] as Props, 'Continue'), onPrimary: ctaAct('Primary action', 'primary'),
+    secondaryLabel: cta.Actions === 'Double' ? lbl(cta['Secondary action'] as Props, 'Back') : undefined, onSecondary: ctaAct('Secondary action', 'secondary'),
   };
 
   switch (tree.template) {
@@ -136,7 +141,7 @@ export function UIRenderer({ tree, onAction, unsafe, onValidate }: UIRendererPro
     }
     case 'Lesson Result': {
       const stats = fx(tree, 'Stats');
-      return <T.LessonResult title={s(top.Title, 'Completed works')} onBack={back} heading={s(fx(tree, 'Title').text, 'Great job!')} time={s(stats.time) || undefined} points={stats.points === undefined ? undefined : n(stats.points)} artwork={slot('Artwork')} feedback={slot('Feedback')} onSave={() => ctx.emit('cta', 'secondary')} onNext={() => ctx.emit('cta', 'primary')} />;
+      return <T.LessonResult title={s(top.Title, 'Completed works')} onBack={back} heading={s(fx(tree, 'Title').text, 'Great job!')} time={s(stats.time) || undefined} points={stats.points === undefined ? undefined : n(stats.points)} artwork={slot('Artwork')} feedback={slot('Feedback')} onSave={() => ctx.emit('cta', 'save_artwork')} onNext={() => ctx.emit('cta', 'next_lesson')} />;
     }
     case 'Quiz':
       return <T.Quiz title={s(top.Title, 'Quiz')} onBack={back} progress={n(progress.Value)} progressLabel={s(progress.Label, '')} question={slot('Question')} cta={ctaProps} />;
@@ -159,7 +164,7 @@ export function UIRenderer({ tree, onAction, unsafe, onValidate }: UIRendererPro
     case 'Status - Error': {
       const e = fx(tree, 'Empty State');
       const error = tree.template === 'Status - Error';
-      return <T.Status tone={error ? 'On Brand' : 'Light'} topBarTitle={error ? undefined : s(top.Title) || undefined} onBack={back} title={s(e.Title, error ? 'Oh no!' : 'Nothing here yet')} body={s(e.Body) || undefined} actionLabel={e['Show action'] === false ? undefined : s(e['Action label'], error ? 'Go home' : 'Try again')} onAction={() => ctx.emit('empty-state', 'action')} />;
+      return <T.Status tone={error ? 'On Brand' : 'Light'} topBarTitle={error ? undefined : s(top.Title) || undefined} onBack={back} title={s(e.Title, error ? 'Oh no!' : 'Nothing here yet')} body={s(e.Body) || undefined} actionLabel={e['Show action'] === false ? undefined : s(e['Action label'], error ? 'Go home' : 'Try again')} onAction={() => { const a = (e as { action?: ActionRef }).action; ctx.emit('empty-state', a?.id ?? 'action', a?.params); }} />;
     }
     default:
       return <T.Status title="Unknown screen" />;

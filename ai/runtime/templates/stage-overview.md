@@ -1,6 +1,15 @@
 <!-- GENERATED -->
 ## Template: Stage Overview
 Use: List of lessons inside one stage. Background: bg/canvas, scrolls.
+How to fill it:
+- Lessons slot: one Lesson Card (Layout=Vertical) per lesson of the stage from context, in order (the slot lays them out 2 per row).
+- All cards use the stage hue. State from context (Completed / In progress / Locked); Progress only for In progress.
+- Card titles are the lesson titles from context, unchanged; Meta 'Lesson n'.
+Actions (the only things buttons and cards may do here; put {"id","params"} in "action"):
+- open_lesson(lessonId: context id): Open a lesson (app shows a hint if it is locked)
+- go_back: Previous screen
+Example (valid; adapt to the context, never copy its data):
+{"template":"Stage Overview","fixed":{"Top Bar":{"Title":"Stage 1"},"Tag":{"Label":"Play with shapes","hue":"violet"},"Progress":{"done":2,"total":10}},"slots":{"Lessons":[{"component":"Lesson Card","props":{"Title":"The Fruit Garden","Meta":"Lesson 1","State":"Completed","Layout":"Vertical","hue":"violet"},"action":{"id":"open_lesson","params":{"lessonId":"1-1"}}},{"component":"Lesson Card","props":{"Title":"The Traffic Light","Meta":"Lesson 2","State":"Completed","Layout":"Vertical","hue":"violet"},"action":{"id":"open_lesson","params":{"lessonId":"1-2"}}},{"component":"Lesson Card","props":{"Title":"The Rocket","Meta":"Lesson 3","State":"In progress","Layout":"Vertical","hue":"violet","Progress":30},"action":{"id":"open_lesson","params":{"lessonId":"1-3"}}},{"component":"Lesson Card","props":{"Title":"The Castle","Meta":"Lesson 4","State":"Locked","Layout":"Vertical","hue":"violet"},"action":{"id":"open_lesson","params":{"lessonId":"1-4"}}}]}}
 Fixed regions (set props via "fixed"): Top Bar {"Type":"Compact","Title":"Stage n"} · Tag {"Tone":"stage hue","Label":"stage name"} · Progress Bar {"Size":"M","Label":"x of y lessons done"}
 Slots:
 - Lessons (required, 1..n items): accepts Lesson Card (Layout=Vertical). Rules: 2-column wrap 170.5 + 12 + 170.5; all cards use the stage hue; Locked cards stay visible, in order

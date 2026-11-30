@@ -1,6 +1,24 @@
 <!-- GENERATED -->
 ## Template: Lesson
 Use: Any lesson screen: tabs Tutorial / Practice / Vocabulary. Background: bg/canvas, scrolls.
+How to fill it:
+- Instruction: 1-2 sentences, body/lg, from lesson.goal. Emphasise the key words with text/brand only if needed.
+- Activity depends on the selected tab: Tutorial → illustration placeholder (video player is a design gap) · Practice drawing → Practice Canvas + Tool Dock · Practice choose → Timer + Question Block Grid · Vocabulary → Tag with the word count + Chip wrap of lesson.vocabulary only.
+- CTA by tab: Tutorial 'Let's practice' (start_practice) · Practice drawing 'Submit' (submit_drawing) · Practice choose 'Check' (check_answer) · Vocabulary 'Next' (next_lesson).
+- Vocabulary Card goes in the overlay layer, only for a word the kid tapped.
+Actions (the only things buttons and cards may do here; put {"id","params"} in "action"):
+- start_practice: Switch the lesson to its Practice tab
+- submit_drawing: Submit the canvas drawing for Banana's feedback
+- check_answer: Check the selected answer (Question Block reveals Correct/Incorrect)
+- next_question: Go to the next question
+- next_lesson: Open the next lesson in the stage
+- play_word(word: context vocabulary word): Play a vocabulary word aloud
+- save_word(word: context vocabulary word): Save a vocabulary word
+- ask_banana: Ask Banana for a hint about the current drawing
+- toggle_magic_lens: Turn Magic Lens on/off
+- go_back: Previous screen
+Example (valid; adapt to the context, never copy its data):
+{"template":"Lesson","fixed":{"Top Bar":{"Title":"Stage 1"},"Progress Bar":{"Value":25},"Lesson Picker":{"Title":"Lesson 2","Subtitle":"The Traffic Light"},"Tabs":{"items":["Tutorial","Practice","Vocabulary"],"selected":"Practice"},"CTA Zone":{"Actions":"Single","Tone":"Light","Primary action":{"Label":"Submit","action":{"id":"submit_drawing"}}}},"slots":{"Instruction":[{"text":"Draw a traffic light with three round lamps.","style":"body/lg"}],"Activity":[{"component":"Practice Canvas","props":{"Timer":"05:00"}},{"component":"Tool Dock","props":{"Mode":"Expanded"}}]}}
 Fixed regions (set props via "fixed"): Top Bar {"Type":"Compact"} · Progress Bar {"Size":"S"} · Lesson Picker · Tabs {"note":"hide Tab 1 when a lesson has no tutorial"} · CTA Zone {"Actions":"Single","Tone":"Light","Primary label":"Submit | Check | Let’s practice"}
 Slots:
 - Instruction (required, 1..1 items): accepts text body/lg. Rules: 1–2 sentences; key words as text/brand underlined links → Vocabulary Card

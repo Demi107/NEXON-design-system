@@ -1,0 +1,26 @@
+{
+  "template": "Chat",
+  "fixed": {
+    "Top Bar": {
+      "Title": "Banana Chat"
+    }
+  },
+  "slots": {
+    "Messages": [
+      {
+        "component": "Chat Bubble",
+        "props": {
+          "Sender": "Kid",
+          "Message": "How do I draw a moon?"
+        }
+      },
+      {
+        "component": "Chat Bubble",
+        "props": {
+          "Sender": "AI",
+          "Message": "Start with a big yellow circle. Then add a few gray spots for craters!"
+        }
+      }
+    ]
+  }
+}

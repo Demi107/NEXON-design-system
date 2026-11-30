@@ -44,7 +44,7 @@ describe('validateTree', () => {
   });
 
   it('allows only one main CTA per layer', () => {
-    const t: UITree = { template: 'Tab Root', slots: { Sections: [{ component: 'Lesson Card', props: { Title: 'a' } }] } };
+    const t: UITree = { template: 'Tab Root', slots: { Sections: [{ component: 'Lesson Card', props: { Title: 'a' }, action: { id: 'open_lesson', params: { lessonId: '1-1' } } }] } };
     expect(rules(t)).toEqual([]);
     const two: UITree = { ...examples.quizExample, slots: { Question: [...examples.quizExample.slots!.Question, { component: 'Button', props: { Label: 'Skip' } }] } };
     expect(rules(two)).toEqual(expect.arrayContaining(['one-main-cta']));
@@ -57,7 +57,7 @@ describe('validateTree', () => {
 });
 
 describe('Button contract rules', () => {
-  const brand = (extra: object = {}): UITree => ({ template: 'Onboarding Step - Brand', fixed: { 'CTA Zone': { Tone: 'On Brand', 'Primary action': { Label: 'Next' } } }, slots: { Illustration: [{ slot: 'mascot' }] }, ...extra });
+  const brand = (extra: object = {}): UITree => ({ template: 'Onboarding Step - Brand', fixed: { 'CTA Zone': { Tone: 'On Brand', 'Primary action': { Label: 'Next', action: { id: 'next_step' } } } }, slots: { Illustration: [{ slot: 'mascot' }] }, ...extra });
   it('accepts a correct brand screen', () => {
     expect(rules(brand())).toEqual([]);
   });
@@ -75,5 +75,25 @@ describe('Button contract rules', () => {
   it('kid-copy counts words', () => {
     const r = validateTree({ template: 'Tab Root', slots: { Sections: [{ component: 'Button', props: { Variant: 'Ghost', Label: 'Go to next one' } }] } });
     expect(r.issues.map((i) => i.rule)).toContain('kid-copy');
+  });
+});
+
+describe('actions (screen-rules.json)', () => {
+  const rulesOf = (t: UITree) => validateTree(t).issues.filter((i) => i.level === 'error').map((i) => i.rule);
+  it('every golden example passes with zero issues', async () => {
+    const { goldenExamples } = await import('../examples');
+    for (const [name, tree] of Object.entries(goldenExamples)) expect(validateTree(tree).issues, name).toEqual([]);
+  });
+  it('interactive elements need an action', () => {
+    expect(rulesOf({ template: 'Tab Root', slots: { Sections: [{ component: 'Lesson Card', props: { Title: 'a' } }] } })).toContain('action-required');
+    expect(rulesOf({ ...examples.quizExample, fixed: { ...examples.quizExample.fixed, 'CTA Zone': { Actions: 'Single', Tone: 'Light', 'Primary action': { Label: 'Check' } } } })).toContain('action-required');
+  });
+  it('blocks invented features and actions from other screens', () => {
+    expect(rulesOf({ template: 'Tab Root', slots: { Sections: [{ component: 'Lesson Card', props: { Title: 'a' }, action: { id: 'share_with_friends' } }] } })).toContain('action-unknown');
+    expect(rulesOf({ template: 'Tab Root', slots: { Sections: [{ component: 'Lesson Card', props: { Title: 'a' }, action: { id: 'submit_drawing' } }] } })).toContain('action-not-allowed');
+  });
+  it('checks action params', () => {
+    expect(rulesOf({ template: 'Tab Root', slots: { Sections: [{ component: 'Lesson Card', props: { Title: 'a' }, action: { id: 'open_lesson' } }] } })).toContain('action-params');
+    expect(rulesOf({ template: 'Settings', slots: { Groups: [{ component: 'List Row', props: { Label: 'X', Trailing: 'Toggle' }, action: { id: 'toggle_setting', params: { key: 'wifi' } } }] } })).toContain('action-params');
   });
 });

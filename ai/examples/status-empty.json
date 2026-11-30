@@ -1,0 +1,16 @@
+{
+  "template": "Status - Empty",
+  "fixed": {
+    "Top Bar": {
+      "Title": "Gallery"
+    },
+    "Empty State": {
+      "Title": "No drawings yet",
+      "Body": "Finish a lesson and your art shows up here.",
+      "Action label": "Start drawing",
+      "action": {
+        "id": "start_free_draw"
+      }
+    }
+  }
+}

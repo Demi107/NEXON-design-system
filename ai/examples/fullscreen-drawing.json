@@ -1,0 +1,17 @@
+{
+  "template": "Fullscreen Drawing",
+  "fixed": {
+    "Timer": {
+      "Time": "12:30",
+      "State": "Running"
+    }
+  },
+  "slots": {
+    "Canvas": [
+      {
+        "slot": "artwork",
+        "alt": "Drawing canvas"
+      }
+    ]
+  }
+}

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { useMemo, useState } from 'react';
 import { UIRenderer } from '../ai/UIRenderer';
 import { validateTree } from '../ai/validate';
-import { examples } from '../ai/examples';
+import { goldenExamples as examples } from '../ai/examples';
 import type { UITree } from '../ai/schema';
 
 /** Paste the JSON an AI returns. It is validated against ai/templates.json + components.json, then rendered. */
@@ -34,9 +34,9 @@ function Playground({ initial }: { initial: UITree }) {
 
 const meta: Meta<typeof Playground> = { title: 'AI/Playground', component: Playground, parameters: { layout: 'padded' } };
 export default meta;
-export const Home: StoryObj<typeof Playground> = { args: { initial: examples.homeExample } };
-export const Quiz: StoryObj<typeof Playground> = { args: { initial: examples.quizExample } };
-export const Lesson: StoryObj<typeof Playground> = { args: { initial: examples.lessonExample } };
+export const Home: StoryObj<typeof Playground> = { args: { initial: examples['Tab Root'] } };
+export const Quiz: StoryObj<typeof Playground> = { args: { initial: examples.Quiz } };
+export const Lesson: StoryObj<typeof Playground> = { args: { initial: examples.Lesson } };
 export const InvalidTree: StoryObj<typeof Playground> = {
   name: 'Invalid tree (lint demo)',
   args: { initial: { template: 'Chat', slots: { Messages: [{ component: 'Button', props: { Label: 'Send me a really long label now please', Variant: 'Huge' } }] } } as UITree },

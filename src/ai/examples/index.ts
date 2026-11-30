@@ -1,80 +1,40 @@
-import type { UITree } from '../schema';
+import type { UITree, TemplateName } from '../schema';
+import tabRoot from '../../../ai/examples/tab-root.json';
+import stageOverview from '../../../ai/examples/stage-overview.json';
+import lesson from '../../../ai/examples/lesson.json';
+import lessonResult from '../../../ai/examples/lesson-result.json';
+import quiz from '../../../ai/examples/quiz.json';
+import onboardingBrand from '../../../ai/examples/onboarding-step-brand.json';
+import onboardingLight from '../../../ai/examples/onboarding-step-light.json';
+import fullscreenDrawing from '../../../ai/examples/fullscreen-drawing.json';
+import chat from '../../../ai/examples/chat.json';
+import settings from '../../../ai/examples/settings.json';
+import statusEmpty from '../../../ai/examples/status-empty.json';
+import statusError from '../../../ai/examples/status-error.json';
 
-/** Valid example trees - same JSON an AI generator returns (design-system.md §8). */
-export const homeExample: UITree = {
-  template: 'Tab Root',
-  fixed: { 'Top Bar': { Title: 'Hi Orion!' }, 'Bottom Nav': { active: 'Home' } },
-  slots: {
-    Sections: [
-      { pattern: 'Section Header', props: { Title: 'How are you today?', Action: 'None' } },
-      { stack: 'wrap', gap: 'space/2', children: [
-        { component: 'Chip', props: { Size: 'M', State: 'Selected', Label: 'Happy' } },
-        { component: 'Chip', props: { Size: 'M', State: 'Default', Label: 'Bored' } },
-        { component: 'Chip', props: { Size: 'M', State: 'Default', Label: 'Sleepy' } },
-      ] },
-      { pattern: 'Card Grid', props: { Title: 'Keep drawing', Layout: 'Grid' }, cards: [
-        { Title: 'Play with shapes', State: 'In progress', Progress: 40 },
-        { Title: 'Color logic', State: 'Completed' },
-        { Title: 'Animals', State: 'Locked' },
-        { Title: 'Night sky', State: 'In progress', Progress: 10 },
-      ] },
-    ],
-  },
+/**
+ * Golden examples: one valid tree per template (ai/examples/*.json).
+ * They are the few-shot examples the model sees, and every test and story checks them.
+ */
+export const goldenExamples: Record<TemplateName, UITree> = {
+  'Tab Root': tabRoot as UITree,
+  'Stage Overview': stageOverview as UITree,
+  Lesson: lesson as UITree,
+  'Lesson Result': lessonResult as UITree,
+  Quiz: quiz as UITree,
+  'Onboarding Step - Brand': onboardingBrand as UITree,
+  'Onboarding Step - Light': onboardingLight as UITree,
+  'Fullscreen Drawing': fullscreenDrawing as UITree,
+  Chat: chat as UITree,
+  Settings: settings as UITree,
+  'Status - Empty': statusEmpty as UITree,
+  'Status - Error': statusError as UITree,
 };
 
-export const quizExample: UITree = {
-  template: 'Quiz',
-  fixed: {
-    'Top Bar': { Title: 'Magic Eye test' },
-    'Progress Bar': { Value: 50, Label: 'Question 2 of 4' },
-    'CTA Zone': { Actions: 'Single', Tone: 'Light', 'Primary action': { Label: 'Check' } },
-  },
-  slots: {
-    Question: [
-      { pattern: 'Question Block', props: { Layout: 'List', Question: 'Which plane is red?' }, options: [
-        { Key: 'A', Label: 'The big one', State: 'Selected' },
-        { Key: 'B', Label: 'The small one', State: 'Default' },
-        { Key: 'C', Label: 'Both of them', State: 'Default' },
-      ] },
-    ],
-  },
-};
-
-export const lessonExample: UITree = {
-  template: 'Lesson',
-  fixed: {
-    'Top Bar': { Title: 'Stage 1' },
-    'Progress Bar': { Value: 25 },
-    'Lesson Picker': { Title: 'Lesson 2', Subtitle: 'The Traffic Light' },
-    Tabs: { items: ['Tutorial', 'Practice', 'Vocabulary'], selected: 'Practice' },
-    'CTA Zone': { Actions: 'Single', 'Primary action': { Label: 'Submit' } },
-  },
-  slots: {
-    Instruction: [{ text: 'Draw a traffic light with three round lamps.', style: 'body/lg' }],
-    Activity: [{ component: 'Practice Canvas', props: { Timer: '05:00' } }, { component: 'Tool Dock', props: { Mode: 'Expanded' } }],
-  },
-};
-
-export const chatExample: UITree = {
-  template: 'Chat',
-  slots: {
-    Messages: [
-      { component: 'Chat Bubble', props: { Sender: 'Kid', Message: 'How do I draw a moon?' } },
-      { component: 'Chat Bubble', props: { Sender: 'AI', Message: 'Start with a big yellow circle, then add a smaller dark circle on one side!' } },
-    ],
-  },
-};
-
-export const settingsExample: UITree = {
-  template: 'Settings',
-  fixed: { Profile: { name: 'Orion', level: 'Level 3', initials: 'OR' } },
-  slots: {
-    Groups: [
-      { pattern: 'Section Header', props: { Title: 'Sound' } },
-      { component: 'List Row', props: { Label: 'Background music', Trailing: 'Toggle', Value: 'On', 'Leading glyph': 'Icon/volume' } },
-      { component: 'List Row', props: { Label: 'Language', Trailing: 'Chevron', 'Leading glyph': 'Icon/book' } },
-    ],
-  },
-};
-
+/* Short names kept for stories, tests and the AI Playground. */
+export const homeExample = goldenExamples['Tab Root'];
+export const quizExample = goldenExamples.Quiz;
+export const lessonExample = goldenExamples.Lesson;
+export const chatExample = goldenExamples.Chat;
+export const settingsExample = goldenExamples.Settings;
 export const examples = { homeExample, quizExample, lessonExample, chatExample, settingsExample };

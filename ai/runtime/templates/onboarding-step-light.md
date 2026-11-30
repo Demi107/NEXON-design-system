@@ -1,6 +1,17 @@
 <!-- GENERATED -->
 ## Template: Onboarding Step - Light
 Use: Onboarding steps that need content contrast (topic picker, language). Background: bg/canvas.
+How to fill it:
+- Topics: Chip wrap of 6-8 topics from context, each with set_topic. Language: one List Row per locale in context, each with set_language.
+- CTA 'Next' (next_step); disabled until a choice is made, and the body says so.
+Actions (the only things buttons and cards may do here; put {"id","params"} in "action"):
+- set_topic(topic: context topic): Toggle a favourite topic
+- set_language(locale: context locale code): Choose the app language
+- next_step: Next onboarding step
+- skip_onboarding: Skip the intro steps
+- go_back: Previous screen
+Example (valid; adapt to the context, never copy its data):
+{"template":"Onboarding Step - Light","fixed":{"Progress Bar":{"Value":66},"Title & Body":{"Title":"What do you love?","Body":"Pick three things to draw."},"CTA Zone":{"Actions":"Single","Tone":"Light","Primary action":{"Label":"Next","action":{"id":"next_step"}}}},"slots":{"Illustration":[{"stack":"wrap","gap":"space/2","children":[{"component":"Chip","props":{"Label":"Animals","State":"Selected"},"action":{"id":"set_topic","params":{"topic":"animals"}}},{"component":"Chip","props":{"Label":"Space","State":"Selected"},"action":{"id":"set_topic","params":{"topic":"space"}}},{"component":"Chip","props":{"Label":"Cars","State":"Default"},"action":{"id":"set_topic","params":{"topic":"cars"}}},{"component":"Chip","props":{"Label":"Robots","State":"Default"},"action":{"id":"set_topic","params":{"topic":"robots"}}},{"component":"Chip","props":{"Label":"Food","State":"Default"},"action":{"id":"set_topic","params":{"topic":"food"}}},{"component":"Chip","props":{"Label":"Castles","State":"Default"},"action":{"id":"set_topic","params":{"topic":"castles"}}}]}]}}
 Fixed regions (set props via "fixed"): Step bar · CTA Zone {"Actions":"Single","Tone":"Light"}
 Slots:
 - Title & Body (required): accepts text display/lg | text body/lg

@@ -46,6 +46,9 @@ import { Lesson, PracticeCanvas, ToolDock } from '@doooodle/design-system';
 | `src/patterns` | CTA Zone, Section Header, Question Block, Card Grid, Auth Form, Chat Composer, Modal Overlay |
 | `src/templates` | 12 screen templates. Every Figma **slot** is a `ReactNode` prop with the same name |
 | `src/ai` | `UIRenderer`, `validateTree()`, the JSON schema types and example trees |
+| `ai/product-context.md` | What Doooodle is: navigation, learning structure, glossary, what is NOT in the product (DRAFT from Figma) |
+| `ai/screen-rules.json` | Action catalog (what buttons and cards may do) + per-template intents and composition rules (DRAFT) |
+| `ai/examples/*.json` | One golden example per template: few-shot for the model, fixtures for tests and stories |
 | `ai/contracts/*.json` | Component contracts (one per component, Button first). Rendered for humans on the Storybook "Contract" page and sent to Claude in the system prompt |
 | `ai/` | Machine-readable contracts: `design-system.md` (UI rules), `content-rules.md` (Banana voice, copy, child safety), `ui-tree.schema.json` (structured output schema), `tokens.json`, `components.json`, `templates.json` |
 
@@ -115,6 +118,7 @@ const result = validateTree(tree);   // { valid, issues: [{ level, path, rule, m
 | `token-only` | Text styles, spacing and colors are tokens |
 | `icon` | Icons exist in the 33-icon set |
 | `one-main-cta` | One main CTA on the screen layer |
+| `action-required` / `action-unknown` / `action-not-allowed` / `action-params` | Every button and card does something the app supports on that screen, with the right params |
 | `overlay` | Only Modal Overlay / Dialog / Vocabulary Card in the overlay layer |
 | `kid-copy`, `kid-text-size` (warnings) | Short labels, ≥ 16px kid text |
 

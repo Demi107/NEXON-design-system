@@ -1,8 +1,9 @@
 import templatesSpec from './contracts/templates.json';
 import componentsSpec from './contracts/components.json';
+import screenRules from './contracts/screen-rules.json';
 import { tokens } from '../tokens/tokens';
 import { iconPaths } from '../icons/paths';
-import { type UINode, type UITree, type Props, isComponent, isPattern, isPlaceholder, isStack, isText, nodeName } from './schema';
+import { type ActionRef, type UINode, type UITree, type Props, isComponent, isPattern, isPlaceholder, isStack, isText, nodeName } from './schema';
 
 /** Lint for AI-generated trees. Mirrors design-system.md §9 so screens fail here before they reach a kid. */
 export interface Issue { level: 'error' | 'warning'; path: string; rule: string; message: string }
@@ -176,6 +177,7 @@ export function validateTree(tree: UITree): ValidationResult {
   });
 
   checkButtons(tree, issues);
+  checkActions(tree, issues);
 
   // One main CTA per layer: the screen layer = template's CTA Zone + any primary buttons inside slots.
   const templateHasCTA = spec.regions.some((r) => r.component === 'CTA Zone');
@@ -183,4 +185,58 @@ export function validateTree(tree: UITree): ValidationResult {
   if (screenCTAs > 1) issues.push({ level: 'error', path: 'slots', rule: 'one-main-cta', message: `Found ${screenCTAs} main CTAs on the screen layer - keep exactly one (use Secondary/Ghost for the rest)` });
 
   return { valid: !issues.some((i) => i.level === 'error'), issues };
+}
+
+/* ---------- Actions (ai/screen-rules.json): no dead buttons, no invented features ---------- */
+interface ActionSpec { kind: string; effect: string; params: Record<string, string | string[]> }
+const RULES = screenRules as unknown as { actions: Record<string, ActionSpec>; interactive: { requireAction: string[] }; templates: Record<string, { actions: string[] }> };
+export const ACTION_IDS = Object.keys(RULES.actions);
+const NEEDS_ACTION = new Set(RULES.interactive.requireAction);
+/** Templates whose CTA actions are fixed by the template itself (the renderer wires them). */
+const FIXED_CTA = new Set(['Lesson Result']);
+
+function checkAction(a: ActionRef | undefined, path: string, allowed: Set<string>, issues: Issue[], required: boolean) {
+  if (!a) {
+    if (required) issues.push({ level: 'error', path, rule: 'action-required', message: 'Interactive element needs an action from screen-rules.json (no buttons that do nothing)' });
+    return;
+  }
+  const spec = RULES.actions[a.id];
+  if (!spec) { issues.push({ level: 'error', path: `${path}.action`, rule: 'action-unknown', message: `Unknown action "${a.id}" - the app cannot do it. Use one of: ${[...allowed].join(', ')}` }); return; }
+  if (!allowed.has(a.id)) issues.push({ level: 'error', path: `${path}.action`, rule: 'action-not-allowed', message: `"${a.id}" is not available on this screen. Allowed: ${[...allowed].join(', ')}` });
+  for (const [name, type] of Object.entries(spec.params)) {
+    const v = a.params?.[name];
+    if (v === undefined || v === '') issues.push({ level: 'error', path: `${path}.action.params.${name}`, rule: 'action-params', message: `Action "${a.id}" needs param "${name}" (${Array.isArray(type) ? type.join(' | ') : type})` });
+    else if (Array.isArray(type) && !type.includes(String(v))) issues.push({ level: 'error', path: `${path}.action.params.${name}`, rule: 'action-params', message: `"${name}" must be one of ${type.join(' | ')}` });
+  }
+}
+
+function walkActions(nodes: UINode[], path: string, allowed: Set<string>, issues: Issue[]) {
+  nodes.forEach((n, i) => {
+    const p = `${path}[${i}]`;
+    if (isStack(n)) return walkActions(n.children, `${p}.children`, allowed, issues);
+    if (isComponent(n)) checkAction(n.action, p, allowed, issues, NEEDS_ACTION.has(n.component));
+    if (isPattern(n)) {
+      if (n.pattern === 'Card Grid') (n.cards ?? []).forEach((c, j) => checkAction(c.action, `${p}.cards[${j}]`, allowed, issues, true));
+      if (n.pattern === 'Section Header' && n.props?.Action === 'See all') checkAction(n.action, p, allowed, issues, true);
+      else if (n.action) checkAction(n.action, p, allowed, issues, false);
+    }
+  });
+}
+
+function checkActions(tree: UITree, issues: Issue[]) {
+  const rules = RULES.templates[tree.template];
+  if (!rules) return;
+  const allowed = new Set(rules.actions);
+  for (const [slot, nodes] of Object.entries(tree.slots ?? {})) walkActions(nodes, `slots.${slot}`, allowed, issues);
+  walkActions(tree.overlay ?? [], 'overlay', allowed, issues);
+
+  const spec = getTemplateSpec(tree.template);
+  const hasCTA = spec?.regions.some((r) => r.component === 'CTA Zone');
+  if (hasCTA && !FIXED_CTA.has(tree.template)) {
+    const cta = (tree.fixed?.['CTA Zone'] ?? {}) as Props;
+    checkAction((cta['Primary action'] as { action?: ActionRef } | undefined)?.action, 'fixed.CTA Zone.Primary action', allowed, issues, true);
+    if (cta.Actions === 'Double') checkAction((cta['Secondary action'] as { action?: ActionRef } | undefined)?.action, 'fixed.CTA Zone.Secondary action', allowed, issues, true);
+  }
+  const empty = tree.fixed?.['Empty State'] as (Props & { action?: ActionRef }) | undefined;
+  if (tree.template.startsWith('Status') && empty?.['Show action'] !== false) checkAction(empty?.action, 'fixed.Empty State', allowed, issues, true);
 }

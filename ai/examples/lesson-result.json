@@ -1,0 +1,33 @@
+{
+  "template": "Lesson Result",
+  "fixed": {
+    "Top Bar": {
+      "Title": "Completed works"
+    },
+    "Title": {
+      "text": "Great job, Orion!"
+    },
+    "Stats": {
+      "time": "04:12",
+      "points": 30
+    }
+  },
+  "slots": {
+    "Artwork": [
+      {
+        "slot": "artwork",
+        "alt": "Orion's traffic light drawing",
+        "height": 300
+      }
+    ],
+    "Feedback": [
+      {
+        "component": "Chat Bubble",
+        "props": {
+          "Sender": "AI",
+          "Message": "I see a bright red lamp at the top! Next time, try making all three circles the same size."
+        }
+      }
+    ]
+  }
+}

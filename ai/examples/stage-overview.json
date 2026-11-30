@@ -1,0 +1,85 @@
+{
+  "template": "Stage Overview",
+  "fixed": {
+    "Top Bar": {
+      "Title": "Stage 1"
+    },
+    "Tag": {
+      "Label": "Play with shapes",
+      "hue": "violet"
+    },
+    "Progress": {
+      "done": 2,
+      "total": 10
+    }
+  },
+  "slots": {
+    "Lessons": [
+      {
+        "component": "Lesson Card",
+        "props": {
+          "Title": "The Fruit Garden",
+          "Meta": "Lesson 1",
+          "State": "Completed",
+          "Layout": "Vertical",
+          "hue": "violet"
+        },
+        "action": {
+          "id": "open_lesson",
+          "params": {
+            "lessonId": "1-1"
+          }
+        }
+      },
+      {
+        "component": "Lesson Card",
+        "props": {
+          "Title": "The Traffic Light",
+          "Meta": "Lesson 2",
+          "State": "Completed",
+          "Layout": "Vertical",
+          "hue": "violet"
+        },
+        "action": {
+          "id": "open_lesson",
+          "params": {
+            "lessonId": "1-2"
+          }
+        }
+      },
+      {
+        "component": "Lesson Card",
+        "props": {
+          "Title": "The Rocket",
+          "Meta": "Lesson 3",
+          "State": "In progress",
+          "Layout": "Vertical",
+          "hue": "violet",
+          "Progress": 30
+        },
+        "action": {
+          "id": "open_lesson",
+          "params": {
+            "lessonId": "1-3"
+          }
+        }
+      },
+      {
+        "component": "Lesson Card",
+        "props": {
+          "Title": "The Castle",
+          "Meta": "Lesson 4",
+          "State": "Locked",
+          "Layout": "Vertical",
+          "hue": "violet"
+        },
+        "action": {
+          "id": "open_lesson",
+          "params": {
+            "lessonId": "1-4"
+          }
+        }
+      }
+    ]
+  }
+}

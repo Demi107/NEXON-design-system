@@ -70,4 +70,4 @@ console.log(`tokens: ${css.length} css vars, ${textClasses.length} text styles`)
 // Keep the AI contracts used by the validator in sync with /ai (the published, Figma-exported copies).
 import { copyFileSync, mkdirSync } from 'node:fs';
 mkdirSync(new URL('../src/ai/contracts/', import.meta.url), { recursive: true });
-for (const f of ['templates.json', 'components.json']) copyFileSync(new URL(`../ai/${f}`, import.meta.url), new URL(`../src/ai/contracts/${f}`, import.meta.url));
+for (const f of ['templates.json', 'components.json', 'screen-rules.json']) copyFileSync(new URL(`../ai/${f}`, import.meta.url), new URL(`../src/ai/contracts/${f}`, import.meta.url));

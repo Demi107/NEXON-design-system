@@ -1,0 +1,13 @@
+{
+  "template": "Status - Error",
+  "fixed": {
+    "Empty State": {
+      "Title": "Oops!",
+      "Body": "This page went on an adventure.",
+      "Action label": "Go home",
+      "action": {
+        "id": "go_home"
+      }
+    }
+  }
+}
