@@ -1,0 +1,93 @@
+/* Docs-page styles for component contracts. Uses system tokens so the docs look like the product. */
+.dd-doc__header { padding: 8px 0 24px; border-bottom: 1px solid var(--color-border-default); margin-bottom: 8px; font-family: Manrope, sans-serif; }
+.dd-doc__eyebrow { font: 600 12px/16px Manrope, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--color-text-brand); }
+.dd-doc__h1 { font: 600 40px/48px Manrope, sans-serif; margin: 4px 0 8px; color: var(--color-text-primary); border: 0; }
+.dd-doc__summary { font: 500 18px/28px Manrope, sans-serif; color: var(--color-text-secondary); margin: 0 0 16px; max-width: 720px; }
+.dd-doc__meta { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0; }
+.dd-doc__meta div { display: flex; flex-direction: column; gap: 2px; }
+.dd-doc__meta dt { font: 600 11px/16px Manrope, sans-serif; text-transform: uppercase; letter-spacing: .05em; color: var(--color-text-tertiary); }
+.dd-doc__meta dd { margin: 0; font: 500 14px/20px Manrope, sans-serif; color: var(--color-text-primary); }
+.dd-doc__meta a { color: var(--color-text-brand); }
+.dd-doc__applies { margin: 12px 0 0; font: 400 14px/20px Manrope, sans-serif; color: var(--color-text-secondary); }
+
+.dd-doc__section { margin: 40px 0 8px; font-family: Manrope, sans-serif; }
+.dd-doc__h2 { display: flex; align-items: center; gap: 10px; font: 600 24px/32px Manrope, sans-serif !important; color: var(--color-text-primary); border: 0 !important; margin: 0 0 8px !important; padding: 0 !important; }
+.dd-doc__num { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 999px; background: var(--color-bg-brand-subtle); color: var(--color-text-brand); font: 600 14px Manrope, sans-serif; }
+.dd-doc__h3 { font: 600 18px/26px Manrope, sans-serif; margin: 20px 0 8px; color: var(--color-text-primary); display: flex; align-items: center; gap: 8px; }
+.dd-doc__lead { font: 400 15px/24px Manrope, sans-serif; color: var(--color-text-secondary); margin: 0 0 12px; max-width: 760px; }
+.dd-doc__muted { color: var(--color-text-tertiary); }
+.dd-doc__note { color: var(--color-text-tertiary); font-size: 12px; margin-top: 2px; }
+
+.dd-doc__table-wrap { overflow-x: auto; margin: 8px 0 12px; border: 1px solid var(--color-border-default); border-radius: 16px; background: var(--color-bg-surface); }
+.dd-doc__table { width: 100%; border-collapse: collapse; font: 400 14px/20px Manrope, sans-serif; margin: 0 !important; display: table !important; }
+.dd-doc__table th { text-align: left; font: 600 12px/16px Manrope, sans-serif; text-transform: uppercase; letter-spacing: .04em; color: var(--color-text-tertiary); background: var(--color-bg-sunken) !important; padding: 10px 14px !important; border: 0 !important; border-bottom: 1px solid var(--color-border-default) !important; }
+.dd-doc__table td { padding: 12px 14px !important; border: 0 !important; border-bottom: 1px solid var(--color-border-default) !important; vertical-align: top; color: var(--color-text-primary); background: transparent !important; }
+.dd-doc__table tr:last-child td { border-bottom: 0 !important; }
+.dd-doc__table tr { background: transparent !important; border: 0 !important; }
+
+.dd-doc__code { font: 500 12.5px/18px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--color-bg-sunken); color: var(--color-text-primary); padding: 2px 6px; border-radius: 6px; white-space: nowrap; display: inline-block; margin: 1px 2px 1px 0; }
+.dd-doc__chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.dd-doc__tok { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--color-text-tertiary); }
+.dd-doc__tok em { font-style: normal; }
+
+.dd-doc__pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font: 600 12px/18px Manrope, sans-serif; background: var(--color-bg-sunken); color: var(--color-text-secondary); white-space: nowrap; }
+.dd-doc__pill--ok { background: var(--color-feedback-success-bg); color: var(--color-feedback-success-fg); }
+.dd-doc__pill--warn { background: var(--color-feedback-warning-bg); color: var(--color-feedback-warning-fg); white-space: normal; }
+.dd-doc__pill--err { background: var(--color-feedback-error-bg); color: var(--color-feedback-error-fg); }
+.dd-doc__pill--muted { background: var(--color-bg-sunken); color: var(--color-text-tertiary); white-space: normal; }
+.dd-doc__auto { display: inline-flex; align-items: center; gap: 4px; color: var(--color-feedback-success-fg); font-weight: 600; }
+
+.dd-doc__callout { display: flex; flex-direction: column; gap: 4px; padding: 16px 20px; border-radius: 16px; background: var(--color-bg-sunken); font: 400 15px/24px Manrope, sans-serif; color: var(--color-text-secondary); margin: 12px 0; }
+.dd-doc__callout strong { color: var(--color-text-primary); }
+.dd-doc__callout--brand { background: var(--color-bg-brand-subtle); }
+
+.dd-doc__anatomy { list-style: none; padding: 0; margin: 8px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.dd-doc__anatomy li { display: flex; gap: 10px; padding: 14px; border: 1px solid var(--color-border-default); border-radius: 16px; background: var(--color-bg-surface); font: 400 14px/20px Manrope, sans-serif; }
+.dd-doc__anatomy p { margin: 4px 0 0; color: var(--color-text-secondary); }
+.dd-doc__marker { flex: none; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 999px; background: var(--color-feedback-error-fg); color: #fff; font: 700 12px Manrope, sans-serif; }
+.dd-doc__opt { margin-left: 6px; font-size: 11px; color: var(--color-text-tertiary); text-transform: uppercase; letter-spacing: .04em; }
+
+.dd-doc__variant { display: grid; grid-template-columns: 280px 1fr; gap: 0; border: 1px solid var(--color-border-default); border-radius: 20px; overflow: hidden; margin: 12px 0; background: var(--color-bg-surface); }
+.dd-doc__variant-demo { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; background: var(--color-bg-canvas); border-right: 1px solid var(--color-border-default); }
+.dd-doc__variant-demo--brand { background: var(--color-bg-brand); }
+.dd-doc__variant-body { padding: 18px 22px; font: 400 14px/21px Manrope, sans-serif; color: var(--color-text-secondary); }
+.dd-doc__variant-body > p { margin: 0 0 10px; }
+.dd-doc__variant-body .dd-doc__h3 { margin-top: 0; }
+.dd-doc__dodont { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.dd-doc__dodont ul { margin: 4px 0 0; padding-left: 18px; }
+.dd-doc__label { display: inline-flex; align-items: center; gap: 4px; font: 700 12px/16px Manrope, sans-serif; text-transform: uppercase; letter-spacing: .04em; }
+.dd-doc__label--do { color: var(--color-feedback-success-fg); }
+.dd-doc__label--dont { color: var(--color-feedback-error-fg); }
+.dd-doc__surfaces { margin-top: 8px; font-size: 12px; color: var(--color-text-tertiary); }
+.dd-doc__box { padding: 14px 16px; border-radius: 16px; }
+.dd-doc__box--do { background: var(--color-feedback-success-bg); }
+.dd-doc__box--dont { background: var(--color-feedback-error-bg); }
+.dd-doc__word { padding: 4px 12px; border-radius: 999px; background: var(--color-bg-surface); font: 500 14px/20px Manrope, sans-serif; color: var(--color-text-primary); }
+.dd-doc__word--strike { text-decoration: line-through; color: var(--color-text-secondary); }
+.dd-doc__list { margin: 8px 0; padding-left: 20px; font: 400 15px/24px Manrope, sans-serif; color: var(--color-text-secondary); }
+.dd-doc__list b { color: var(--color-text-primary); }
+
+.dd-doc__raw { border: 1px solid var(--color-border-default); border-radius: 16px; overflow: hidden; margin: 8px 0; }
+.dd-doc__raw-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; background: var(--color-bg-sunken); font: 400 13px/20px Manrope, sans-serif; color: var(--color-text-secondary); flex-wrap: wrap; }
+.dd-doc__raw-actions { display: flex; gap: 8px; }
+.dd-doc__btn { font: 600 13px Manrope, sans-serif; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--color-border-strong); background: var(--color-bg-surface); color: var(--color-text-primary); cursor: pointer; }
+.dd-doc__pre { margin: 0; padding: 16px; max-height: 480px; overflow: auto; font: 12px/18px ui-monospace, Menlo, monospace; background: #1f1f1f; color: #f2f2f2; }
+
+/* Live demo frames used by the Button stories on the contract page */
+.dd-doc__stage { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; padding: 24px; border-radius: 20px; background: var(--color-bg-canvas); }
+.dd-doc__stage--brand { background: var(--color-bg-brand); }
+.dd-doc__stage-col { display: flex; flex-direction: column; gap: 8px; align-items: center; }
+.dd-doc__caption { font: 500 12px/16px Manrope, sans-serif; color: var(--color-text-tertiary); text-align: center; }
+.dd-doc__stage--brand .dd-doc__caption { color: var(--color-text-on-brand); }
+.dd-doc__spec { position: relative; }
+.dd-doc__spec-pin { position: absolute; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 999px; background: var(--color-feedback-error-fg); color: #fff; font: 700 12px Manrope, sans-serif; box-shadow: 0 0 0 2px #fff; }
+.dd-doc__phone { width: 320px; border-radius: 28px; overflow: hidden; border: 1px solid var(--color-border-default); background: var(--color-bg-canvas); }
+.dd-doc__phone--brand { background: var(--color-bg-brand); }
+.dd-doc__phone-body { height: 120px; display: grid; place-items: center; font: 500 14px Manrope, sans-serif; color: var(--color-text-tertiary); }
+.dd-doc__phone--brand .dd-doc__phone-body { color: var(--color-text-on-brand); }
+.dd-doc__verdict { display: flex; align-items: flex-start; gap: 6px; padding: 10px 14px; font: 500 13px/18px Manrope, sans-serif; border-top: 1px solid var(--color-border-default); background: var(--color-bg-surface); }
+.dd-doc__verdict--do { color: var(--color-feedback-success-fg); }
+.dd-doc__verdict--dont { color: var(--color-feedback-error-fg); }
+.dd-doc__meta dt { font-style: normal !important; }
+.dd-doc__meta dd { margin-left: 0 !important; padding: 0 !important; }
+.dd-doc__table td b { white-space: nowrap; }

@@ -46,6 +46,7 @@ import { Lesson, PracticeCanvas, ToolDock } from '@doooodle/design-system';
 | `src/patterns` | CTA Zone, Section Header, Question Block, Card Grid, Auth Form, Chat Composer, Modal Overlay |
 | `src/templates` | 12 screen templates. Every Figma **slot** is a `ReactNode` prop with the same name |
 | `src/ai` | `UIRenderer`, `validateTree()`, the JSON schema types and example trees |
+| `ai/contracts/*.json` | Component contracts (one per component, Button first). Rendered for humans on the Storybook "Contract" page and sent to Claude in the system prompt |
 | `ai/` | Machine-readable contracts: `design-system.md` (UI rules), `content-rules.md` (Banana voice, copy, child safety), `ui-tree.schema.json` (structured output schema), `tokens.json`, `components.json`, `templates.json` |
 
 ### Templates and slots (Figma ⇄ code)

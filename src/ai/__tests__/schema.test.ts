@@ -34,6 +34,7 @@ describe('prompt builder', () => {
     expect(req.tool_choice).toEqual({ type: 'tool', name: RENDER_TOOL });
     expect(req.tools[0].input_schema).toBe(schema);
     expect(req.system.some((b) => b.text.includes('AI Content Rules'))).toBe(true);
+    expect(req.system.some((b) => b.text.includes('"component":"Button"') && b.text.includes('button-surface'))).toBe(true);
     expect(req.messages[0].content).toContain('"displayName": "Orion"');
   });
   it('parses and lints a tool_use response', () => {

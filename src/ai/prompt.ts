@@ -3,6 +3,10 @@ import designSystemMd from '../../ai/design-system.md?raw';
 import contentRulesMd from '../../ai/content-rules.md?raw';
 import templatesSpec from './contracts/templates.json';
 import schema from '../../ai/ui-tree.schema.json';
+
+/** Every ai/contracts/*.json (one per component) goes into the system prompt. Add a contract file and it is picked up automatically. */
+const contractFiles = import.meta.glob('../../ai/contracts/*.json', { eager: true, import: 'default' });
+const CONTRACTS = Object.values(contractFiles);
 import type { UITree } from './schema';
 import { validateTree, type ValidationResult } from './validate';
 
@@ -42,6 +46,7 @@ export function buildGenerationRequest(context: GenerationContext) {
       { type: 'text' as const, text: ROLE },
       { type: 'text' as const, text: `<content-rules>\n${contentRulesMd}\n</content-rules>` },
       { type: 'text' as const, text: `<design-system version="${DESIGN_SYSTEM_VERSION}">\n${designSystemMd}\n</design-system>` },
+      { type: 'text' as const, text: `<component-contracts>\n${JSON.stringify(CONTRACTS)}\n</component-contracts>` },
       // Static blocks above are identical on every call: cache them.
       { type: 'text' as const, text: `<templates>\n${JSON.stringify(templatesSpec)}\n</templates>`, cache_control: { type: 'ephemeral' as const } },
     ],

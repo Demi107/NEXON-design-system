@@ -1,0 +1,82 @@
+import { Meta, Canvas, Controls } from '@storybook/blocks';
+import * as ButtonStories from './Button.stories';
+import contract from '../../ai/contracts/button.json';
+import { Button } from '../components/Button/Button';
+import { ContractHeader, Principle, NotFor, Section, AnatomyParts, Props, VariantCard, Sizes, IconConfigs, States, Layout, Content, Accessibility, Rules, Migration, Gaps, Changelog, RawJSON } from './contract/ContractView';
+
+<Meta of={ButtonStories} name="Contract" />
+
+{/* Every text on this page is read from ai/contracts/button.json, the same file AI generators and validateTree use. Edit the JSON, not this page. */}
+
+<ContractHeader c={contract} />
+
+<Section n={1} title="Overview">
+  <Principle c={contract} />
+  <NotFor c={contract} />
+</Section>
+
+<Section n={2} title="Playground" lead="Try every prop. Controls map 1:1 to the Figma properties." />
+<Canvas of={ButtonStories.Playground} />
+<Controls of={ButtonStories.Playground} />
+
+<Section n={3} title="Anatomy" />
+<Canvas of={ButtonStories.Anatomy} sourceState="none" />
+<AnatomyParts c={contract} />
+
+<Section n={4} title="Props" lead="Code prop names, the Figma property each one mirrors, and the values an AI may use.">
+  <Props c={contract} />
+</Section>
+
+<Section n={5} title="Variants" lead="Ask: if the kid could press only one button on this screen, which one? That is the main CTA: Primary on light screens, On Brand on brand-blue screens. Every other action steps down.">
+  <VariantCard v={contract.variants[0]}><Button label="Next" /></VariantCard>
+  <VariantCard v={contract.variants[1]} brand><Button variant="On Brand" label="Let's go!" /></VariantCard>
+  <VariantCard v={contract.variants[2]}><Button variant="Secondary" label="Save" /></VariantCard>
+  <VariantCard v={contract.variants[3]}><Button variant="Ghost" label="Skip" /></VariantCard>
+</Section>
+
+<Section n={6} title="Sizes" />
+<Canvas of={ButtonStories.Sizes} />
+<Sizes c={contract} />
+
+<Section n={7} title="Icon configurations" />
+<Canvas of={ButtonStories.IconConfigurations} />
+<IconConfigs c={contract} />
+
+<Section n={8} title="States" />
+<Canvas of={ButtonStories.States} sourceState="none" />
+<States c={contract} />
+
+<Section n={9} title="Layout & button groups" />
+<Canvas of={ButtonStories.Groups} sourceState="none" />
+<Layout c={contract} />
+
+<Section n={10} title="Writing labels">
+  <Content c={contract} />
+</Section>
+
+<Section n={11} title="Do & Don't" lead="Each verdict below is computed live by validateTree(), the same lint that checks AI-generated screens before a kid sees them." />
+<Canvas of={ButtonStories.DoAndDont} sourceState="none" />
+
+<Section n={12} title="Rules" lead="Machine-checkable rules. 'validateTree' rules block AI screens automatically; 'Design review' rules are checked by people.">
+  <Rules c={contract} />
+</Section>
+
+<Section n={13} title="Accessibility">
+  <Accessibility c={contract} />
+</Section>
+
+<Section n={14} title="Coming from NEXON">
+  <Migration c={contract} />
+</Section>
+
+<Section n={15} title="Gaps">
+  <Gaps c={contract} />
+</Section>
+
+<Section n={16} title="For AI: raw contract" lead="Generators and agents read this JSON directly (it ships in the package as @doooodle/design-system/ai/contracts/button.json and is part of the Claude system prompt).">
+  <RawJSON c={contract} path="ai/contracts/button.json" />
+</Section>
+
+<Section n={17} title="Changelog">
+  <Changelog c={contract} />
+</Section>

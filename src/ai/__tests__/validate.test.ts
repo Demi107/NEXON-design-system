@@ -55,3 +55,25 @@ describe('validateTree', () => {
     expect(rules({ ...examples.homeExample, overlay: [{ pattern: 'Modal Overlay', props: { Title: 'Doing great!' } }] })).toEqual([]);
   });
 });
+
+describe('Button contract rules', () => {
+  const brand = (extra: object = {}): UITree => ({ template: 'Onboarding Step - Brand', fixed: { 'CTA Zone': { Tone: 'On Brand', 'Primary action': { Label: 'Next' } } }, slots: { Illustration: [{ slot: 'mascot' }] }, ...extra });
+  it('accepts a correct brand screen', () => {
+    expect(rules(brand())).toEqual([]);
+  });
+  it('button-surface: CTA tone must match the template surface', () => {
+    expect(rules(brand({ fixed: { 'CTA Zone': { Tone: 'Light' } } }))).toContain('button-surface');
+    expect(rules({ ...examples.quizExample, fixed: { ...examples.quizExample.fixed, 'CTA Zone': { Tone: 'On Brand' } } })).toContain('button-surface');
+  });
+  it('button-kid-size and one-icon', () => {
+    const t: UITree = { template: 'Status - Empty', slots: {} };
+    const sizeIssues = validateTree({ ...t, template: 'Tab Root', slots: { Sections: [{ component: 'Button', props: { Variant: 'Primary', Size: 'M', Label: 'Go' } }] } }).issues.map((i) => i.rule);
+    expect(sizeIssues).toContain('button-kid-size');
+    const iconIssues = validateTree({ template: 'Tab Root', slots: { Sections: [{ component: 'Button', props: { Variant: 'Secondary', Label: 'Go', 'Leading glyph': 'Icon/star', 'Trailing glyph': 'Icon/arrow-right' } }] } }).issues.map((i) => i.rule);
+    expect(iconIssues).toContain('button-one-icon');
+  });
+  it('kid-copy counts words', () => {
+    const r = validateTree({ template: 'Tab Root', slots: { Sections: [{ component: 'Button', props: { Variant: 'Ghost', Label: 'Go to next one' } }] } });
+    expect(r.issues.map((i) => i.rule)).toContain('kid-copy');
+  });
+});

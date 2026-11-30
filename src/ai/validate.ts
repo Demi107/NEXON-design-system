@@ -108,8 +108,43 @@ function checkNode(node: UINode, path: string, accept: ReturnType<typeof accepte
   if (accept && !accept.names.has(name.toLowerCase()))
     issues.push({ level: 'error', path, rule: 'slot-accepts', message: `"${name}" is not accepted here (accepts: ${[...accept.names].join(', ') || 'text/placeholder only'})` });
   checkProps(kind, name, (node as { props?: Props }).props, path, issues);
-  if (isComponent(node) && ['Button', 'Chip', 'Answer Option'].includes(name) && labelOf(node).length > 24)
-    issues.push({ level: 'warning', path, rule: 'kid-copy', message: `Label "${labelOf(node)}" is long - kid labels ≤ 3 words` });
+  const label = labelOf(node);
+  if (isComponent(node) && ['Button', 'Chip', 'Answer Option'].includes(name) && (label.length > 24 || label.trim().split(/\s+/).length > 3))
+    issues.push({ level: 'warning', path, rule: 'kid-copy', message: `Label "${label}" is long - kid labels ≤ 3 words, ≤ 24 characters` });
+}
+
+/* ---------- Button contract rules (ai/contracts/button.json) ---------- */
+const BRAND_TEMPLATES = new Set(['Onboarding Step - Brand', 'Status - Error']);
+const PARENT_TEMPLATES = new Set(['Settings']);
+
+function collectButtons(nodes: UINode[], path: string, out: { node: UINode & { props?: Props }; path: string }[] = []) {
+  nodes.forEach((n, i) => {
+    const p = `${path}[${i}]`;
+    if (isStack(n)) collectButtons(n.children, `${p}.children`, out);
+    else if (isComponent(n) && n.component === 'Button') out.push({ node: n, path: p });
+  });
+  return out;
+}
+
+function checkButtons(tree: UITree, issues: Issue[]) {
+  const brand = BRAND_TEMPLATES.has(tree.template);
+  const parent = PARENT_TEMPLATES.has(tree.template);
+  const cta = tree.fixed?.['CTA Zone'];
+  if (cta?.Tone) {
+    const want = brand ? 'On Brand' : 'Light';
+    if (cta.Tone !== want) issues.push({ level: 'error', path: 'fixed.CTA Zone.Tone', rule: 'button-surface', message: `CTA Zone Tone must be "${want}" on ${brand ? 'a brand-blue' : 'a light'} template` });
+  }
+  for (const [slot, nodes] of Object.entries(tree.slots ?? {})) {
+    for (const { node, path } of collectButtons(nodes, `slots.${slot}`)) {
+      const props = node.props ?? {};
+      const variant = (props.Variant as string | undefined) ?? 'Primary';
+      if (brand && variant === 'Primary') issues.push({ level: 'error', path, rule: 'button-surface', message: 'Primary on bg/brand is blue on blue - use On Brand' });
+      if (!brand && variant === 'On Brand') issues.push({ level: 'error', path, rule: 'button-surface', message: 'On Brand is only for bg/brand surfaces - use Primary' });
+      if (!parent && ['Primary', 'On Brand'].includes(variant) && props.Size === 'M') issues.push({ level: 'error', path, rule: 'button-kid-size', message: 'Kid-facing main CTAs use Size L (56)' });
+      const glyph = (k: string) => props[`${k} icon`] === true || props[`${k} glyph`] !== undefined && props[`${k} icon`] !== false;
+      if (glyph('Leading') && glyph('Trailing')) issues.push({ level: 'warning', path, rule: 'button-one-icon', message: 'Use one icon per button (leading OR trailing)' });
+    }
+  }
 }
 
 export function validateTree(tree: UITree): ValidationResult {
@@ -139,6 +174,8 @@ export function validateTree(tree: UITree): ValidationResult {
     const name = nodeName(n);
     if (!['Modal Overlay', 'Vocabulary Card', 'Dialog'].includes(name)) issues.push({ level: 'error', path: `overlay[${i}]`, rule: 'overlay', message: `Only Modal Overlay / Dialog / Vocabulary Card go in the overlay layer (got "${name}")` });
   });
+
+  checkButtons(tree, issues);
 
   // One main CTA per layer: the screen layer = template's CTA Zone + any primary buttons inside slots.
   const templateHasCTA = spec.regions.some((r) => r.component === 'CTA Zone');

@@ -50,3 +50,11 @@
 .dd-hue-sky { --hue-bg: var(--color-accent-sky-bg); --hue-strong: var(--color-accent-sky-strong); --hue-fg: var(--color-accent-sky-fg); }
 .dd-hue-peach { --hue-bg: var(--color-accent-peach-bg); --hue-strong: var(--color-accent-peach-strong); --hue-fg: var(--color-accent-peach-fg); }
 .dd-hue-cream { --hue-bg: var(--color-accent-cream-bg); --hue-strong: var(--color-accent-cream-strong); --hue-fg: var(--color-accent-cream-fg); }
+
+/* Focus ring on brand-blue surfaces: border/focus (logo blue) is 1.43:1 on bg/brand, so switch to white (6.39:1). */
+.dd-screen--brand .dd-focus:focus-visible,
+.dd-cta-zone--on-brand .dd-focus:focus-visible,
+.dd-empty--on-brand .dd-focus:focus-visible,
+[data-surface='brand'] .dd-focus:focus-visible {
+  outline-color: var(--color-text-on-brand);
+}
