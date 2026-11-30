@@ -1,4 +1,4 @@
-import{j as e}from"./jsx-runtime-DiklIkkE.js";import{useMDXComponents as o}from"./react-ChEI-nsM.js";import{M as s,e as i}from"./index-BaqPdCvq.js";import"./index-DRjF_FHU.js";import"./iframe-ZjOmgqAy.js";import"./index--7AeRQkE.js";import"./index-D-Mha1DF.js";import"./index-Bhqu_tAV.js";const r=`# Doooodle Product Context
+import{j as e}from"./jsx-runtime-DiklIkkE.js";import{useMDXComponents as o}from"./react-ChEI-nsM.js";import{M as s,e as i}from"./index-Cvijmq_8.js";import"./index-DRjF_FHU.js";import"./iframe-BLq1Fzyt.js";import"./index--7AeRQkE.js";import"./index-D-Mha1DF.js";import"./index-Bhqu_tAV.js";const r=`# Doooodle Product Context
 
 > Version 0.1.0 · **DRAFT** drafted from the Figma screens (Page 1: Onboarding, MiniGame, Home & Main pages, Details) on 2026-11-30. Needs confirmation from product.
 > Companion to \`design-system.md\` (UI), \`content-rules.md\` (words, safety) and \`screen-rules.json\` (actions and per-screen rules).
@@ -105,5 +105,5 @@ Leaderboards or ranking kids against each other · chatting or messaging other u
 | Version | Date | Change |
 |---|---|---|
 | 0.1.0 | 2026-11-30 | First draft from Figma screens. |
-`;function a(n){return e.jsxs(e.Fragment,{children:[e.jsx(s,{title:"AI/Product context"}),`
+`;function a(n){return e.jsxs(e.Fragment,{children:[e.jsx(s,{title:"Docs/Product context"}),`
 `,e.jsx(i,{children:r})]})}function f(n={}){const{wrapper:t}={...o(),...n.components};return t?e.jsx(t,{...n,children:e.jsx(a,{...n})}):a()}export{f as default};

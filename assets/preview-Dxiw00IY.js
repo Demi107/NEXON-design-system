@@ -1,1 +1,0 @@
-const e={parameters:{layout:"centered",backgrounds:{default:"canvas",values:[{name:"canvas",value:"#FFFDF7"},{name:"brand",value:"#3454CC"},{name:"surface",value:"#FDFDFD"}]},controls:{expanded:!0},options:{storySort:{order:["Introduction","Foundations","Components","Patterns","Templates","AI","Examples"]}}}};export{e as default};
