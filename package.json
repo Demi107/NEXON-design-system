@@ -26,7 +26,7 @@
     "**/*.css"
   ],
   "scripts": {
-    "tokens": "node scripts/build-tokens.mjs && node scripts/build-schema.mjs",
+    "tokens": "node scripts/build-tokens.mjs && node scripts/build-schema.mjs && node scripts/build-runtime.mjs",
     "dev": "storybook dev -p 6006",
     "build": "npm run tokens && tsc -p tsconfig.build.json && vite build",
     "build-storybook": "storybook build",

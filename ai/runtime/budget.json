@@ -1,0 +1,91 @@
+{
+  "estimate": "chars / 3.6",
+  "core": 2101,
+  "index": 205,
+  "perTemplate": [
+    {
+      "template": "Tab Root",
+      "digest": 669,
+      "schema": 2054,
+      "components": 8,
+      "total": 4824
+    },
+    {
+      "template": "Stage Overview",
+      "digest": 498,
+      "schema": 1687,
+      "components": 4,
+      "total": 4286
+    },
+    {
+      "template": "Lesson",
+      "digest": 2111,
+      "schema": 3456,
+      "components": 16,
+      "total": 7668
+    },
+    {
+      "template": "Lesson Result",
+      "digest": 1124,
+      "schema": 1960,
+      "components": 6,
+      "total": 5185
+    },
+    {
+      "template": "Quiz",
+      "digest": 1171,
+      "schema": 2031,
+      "components": 6,
+      "total": 5303
+    },
+    {
+      "template": "Onboarding Step - Brand",
+      "digest": 1033,
+      "schema": 1986,
+      "components": 4,
+      "total": 5120
+    },
+    {
+      "template": "Onboarding Step - Light",
+      "digest": 1074,
+      "schema": 2229,
+      "components": 5,
+      "total": 5404
+    },
+    {
+      "template": "Fullscreen Drawing",
+      "digest": 285,
+      "schema": 1241,
+      "components": 4,
+      "total": 3627
+    },
+    {
+      "template": "Chat",
+      "digest": 516,
+      "schema": 2026,
+      "components": 5,
+      "total": 4643
+    },
+    {
+      "template": "Settings",
+      "digest": 298,
+      "schema": 1623,
+      "components": 4,
+      "total": 4022
+    },
+    {
+      "template": "Status - Empty",
+      "digest": 223,
+      "schema": 1247,
+      "components": 2,
+      "total": 3571
+    },
+    {
+      "template": "Status - Error",
+      "digest": 132,
+      "schema": 1125,
+      "components": 1,
+      "total": 3358
+    }
+  ]
+}

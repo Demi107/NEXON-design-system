@@ -17,6 +17,7 @@
 
 ---
 
+<!-- ai:runtime -->
 ## 1. Product & audience principles
 
 | Principle | What it means in UI |
@@ -27,6 +28,7 @@
 | **Never color alone** | Selection, correctness and status always pair color with an icon or text (matters for the Magic Eye color test too). |
 | **Playful but systematic** | Fun comes from illustrations, mascot (Banana), motion and the accent hues - not from random hex values or tilted UI. |
 | **Encourage, don't punish** | Error/incorrect copy is friendly and says how to fix ("Oops! Try counting the corners"). |
+<!-- /ai:runtime -->
 
 ---
 
@@ -171,20 +173,24 @@ Full contracts (props, variants, tokens, do/don't) live in `components.json` and
 
 ---
 
+<!-- ai:runtime -->
 ## 6. Category color rule (accent hues)
 
 - Each stage/category owns **one** hue from `violet → pink → lime → sky → peach → cream` (assign in this order, loop if > 6).
 - In a Lesson Card: card `accent/{hue}/bg`, artwork `accent/{hue}/strong`, title `accent/{hue}/fg`.
 - Matching Tag for that category uses `Tone={Hue}`.
 - Never mix two hues in one card; never use accent hues for actions or feedback.
+<!-- /ai:runtime -->
 
 ---
 
 ## 7. Content & motion
 
+<!-- ai:runtime -->
 - Voice: warm, short, second person ("You found it!"). Kid copy ≤ 12 words per sentence.
 - Buttons: verb first, ≤ 3 words ("Let's go!", "Next lesson").
 - Errors: say what happened + how to fix; never blame.
+<!-- /ai:runtime -->
 - Motion: 150–250ms for state changes; celebrations ≤ 1.2s; respect Reduce Motion (swap confetti for a static star burst).
 - Sound: celebration sound only on Correct/Complete; every sound has a visual equivalent.
 

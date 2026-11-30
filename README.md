@@ -120,12 +120,23 @@ const result = validateTree(tree);   // { valid, issues: [{ level, path, rule, m
 
 When validation fails, `UIRenderer` shows a friendly error screen instead of a broken one (pass `unsafe` to render anyway in development). Try it in Storybook under **AI / Playground**.
 
+### What the model reads (token budget)
+
+The model never reads the source code or the full docs. `npm run build` compiles them into `ai/runtime/bundle.json`:
+
+- **Core rules** (~2.1k tokens, cached): the `<!-- ai:runtime -->` blocks of `design-system.md` and `content-rules.md`.
+- **One template digest**: its regions and slots, plus only the components and patterns that template allows.
+- **One per-template schema**: the model cannot name a component the screen does not allow.
+
+Each request is about **3.4k-7.7k tokens** (it was about 23k when everything was sent). See `ai/runtime/budget.json` or Storybook **AI / Runtime budget**. Free-text prompts first go through a ~300-token router call (`buildRouterRequest`) that picks the template.
+
 ### Calling Claude from the backend
 
 ```ts
 import Anthropic from '@anthropic-ai/sdk';
 import { buildGenerationRequest, parseGenerationResponse } from '@doooodle/design-system';
 
+// screenIntent picks the template ('lesson.*' -> Lesson). For free user prompts call buildRouterRequest() first.
 const req = buildGenerationRequest({
   screenIntent: 'lesson.practice',
   kid: { displayName: 'Orion', ageBand: '6-7', locale: 'en', readingLevel: 'early' },
@@ -134,18 +145,18 @@ const req = buildGenerationRequest({
 });
 const res = await new Anthropic().messages.create({ model: process.env.CLAUDE_MODEL!, max_tokens: 4000, ...req });
 const { tree, meta, validation } = parseGenerationResponse(res);
-// validation.valid === false -> log issues, render the fallback
+// validation.valid === false -> one repair round: buildRepairRequest(req, res, validation.issues), then the fallback
 // meta.safety === 'escalate' -> run the parent notification flow (content-rules.md §4.3)
 // send `tree` to the app -> <UIRenderer tree={tree} onAction={...} />
 ```
 
-What the model receives on every call: `content-rules.md` + `design-system.md` + `templates.json` (cached system prompt), the context JSON, and `ui-tree.schema.json` as the only tool it may call. It never sees the database or past sessions; everything it needs is in the request. Run this on the server only: never ship the API key in the app.
+What the model receives on every call: the compiled core rules and one template digest (both cached), the context JSON, and that template's schema as the only tool it may call. It never sees the database or past sessions; everything it needs is in the request. Run this on the server only: never ship the API key in the app.
 
 ## Workflow
 
 1. **Change design in Figma first** (variables, components, slots).
 2. Re-export `ai/*.json` and `src/tokens/tokens.json`.
-3. `npm run build`: regenerates tokens and `ai/ui-tree.schema.json`, syncs AI contracts into `src/ai/contracts`, type-checks and builds `dist/`.
+3. `npm run build`: regenerates tokens, `ai/ui-tree.schema.json` and the runtime bundle `ai/runtime/`, syncs AI contracts into `src/ai/contracts`, type-checks and builds `dist/`.
 4. `npm test`: validator and renderer tests (all example trees must stay valid).
 
 ```bash
