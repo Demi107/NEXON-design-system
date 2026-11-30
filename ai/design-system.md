@@ -215,7 +215,7 @@ Full contracts (props, variants, tokens, do/don't) live in `components.json` and
 ## 7b. Patterns & Templates (layer above components)
 
 ```
-Tokens → Components (30) → Patterns (7) → Templates (10) → Screens
+Tokens → Components (30) → Patterns (7) → Templates (12) → Screens
 ```
 
 **Patterns** (Figma page 🧱 Patterns, real components): `CTA Zone` · `Section Header` · `Question Block` · `Card Grid` · `Auth Form` · `Chat Composer` · `Modal Overlay`. Each encodes a composition rule (e.g. CTA Zone = one main CTA + Primary/On Brand by background).
@@ -248,21 +248,57 @@ Tokens → Components (30) → Patterns (7) → Templates (10) → Screens
 
 AI generators output: one template, prop values for fixed regions, and content for each slot, wrapped as `{ "tree": …, "meta": { "safety": "ok" } }`. Nothing else. A plugin renders it by instancing the template (componentKey), appending nodes into the named SLOT nodes and checking `limitViolations` is empty.
 
+Full valid examples for all 12 templates: `ai/examples/*.json` (Storybook **AI / Screen rules & examples**). Two of them:
+
 ```json
 {
   "template": "Quiz",
   "fixed": {
-    "Top Bar": { "Title": "Magic Eye test" },
-    "Progress Bar": { "Value": "50", "Label": "Question 2 of 4" },
-    "CTA Zone": { "Actions": "Single", "Tone": "Light", "Primary action": { "Label": "Check" } }
+    "Top Bar": {
+      "Title": "Magic Eye test"
+    },
+    "Progress Bar": {
+      "Value": 50,
+      "Label": "Question 2 of 4"
+    },
+    "CTA Zone": {
+      "Actions": "Single",
+      "Tone": "Light",
+      "Primary action": {
+        "Label": "Check",
+        "action": {
+          "id": "check_answer"
+        }
+      }
+    }
   },
   "slots": {
     "Question": [
-      { "pattern": "Question Block", "props": { "Layout": "List", "Question": "Which plane is red?" },
+      {
+        "pattern": "Question Block",
+        "props": {
+          "Layout": "List",
+          "Question": "Which plane is red?"
+        },
         "options": [
-          { "Key": "A", "Label": "The big one", "State": "Default" },
-          { "Key": "B", "Label": "The small one", "State": "Default" }
-        ] }
+          {
+            "Key": "A",
+            "Label": "The big one",
+            "State": "Default",
+            "Correct": true
+          },
+          {
+            "Key": "B",
+            "Label": "The small one",
+            "State": "Default"
+          },
+          {
+            "Key": "C",
+            "Label": "Both of them",
+            "State": "Default"
+          }
+        ]
+      }
     ]
   }
 }
@@ -271,16 +307,85 @@ AI generators output: one template, prop values for fixed regions, and content f
 ```json
 {
   "template": "Tab Root",
-  "fixed": { "Top Bar": { "Title": "Hi Orion!" }, "Bottom Nav": { "active": "Home" } },
+  "fixed": {
+    "Top Bar": {
+      "Title": "Hi Orion!"
+    },
+    "Bottom Nav": {
+      "active": "Home"
+    }
+  },
   "slots": {
     "Sections": [
-      { "pattern": "Section Header", "props": { "Title": "How are you today?", "Action": "None" } },
-      { "stack": "wrap", "gap": "space/2", "children": [
-        { "component": "Chip", "props": { "Size": "M", "State": "Selected", "Label": "Happy" } },
-        { "component": "Chip", "props": { "Size": "M", "State": "Default", "Label": "Bored" } } ] },
-      { "pattern": "Card Grid", "props": { "Layout": "Grid" }, "cards": [
-        { "Title": "Play with shapes", "State": "In progress", "hue": "violet" },
-        { "Title": "Color logic", "State": "Completed", "hue": "pink" } ] }
+      {
+        "pattern": "Section Header",
+        "props": {
+          "Title": "How are you today?",
+          "Action": "None"
+        }
+      },
+      {
+        "stack": "wrap",
+        "gap": "space/2",
+        "children": [
+          {
+            "component": "Chip",
+            "props": {
+              "Size": "M",
+              "State": "Selected",
+              "Label": "Happy"
+            },
+            "action": {
+              "id": "set_mood",
+              "params": {
+                "mood": "happy"
+              }
+            }
+          },
+          {
+            "component": "Chip",
+            "props": {
+              "Size": "M",
+              "State": "Default",
+              "Label": "Bored"
+            },
+            "action": {
+              "id": "set_mood",
+              "params": {
+                "mood": "bored"
+              }
+            }
+          },
+          {
+            "component": "Chip",
+            "props": {
+              "Size": "M",
+              "State": "Default",
+              "Label": "Funny"
+            },
+            "action": {
+              "id": "set_mood",
+              "params": {
+                "mood": "funny"
+              }
+            }
+          },
+          {
+            "component": "Chip",
+            "props": {
+              "Size": "M",
+              "State": "Default",
+              "Label": "Confused"
+            },
+            "action": {
+              "id": "set_mood",
+              "params": {
+                "mood": "confused"
+              }
+            }
+          }
+        ]
+      }
     ]
   }
 }
@@ -370,6 +475,6 @@ Node kinds inside slots: `pattern`, `component` (name + props exactly as in the 
 - **Runtime flow:** backend `buildGenerationRequest(context)` → Claude API (forced `render_screen` tool, cached system prompt) → `parseGenerationResponse()` + `validateTree()` → app `<UIRenderer tree onAction>`; invalid trees fall back to a friendly Status screen; `meta.safety = escalate` triggers the parent flow.
 - **Claude knows nothing between calls:** design-system rules come from the package; product context (kid profile band, lesson, progress, moderated chat) comes from the app backend on every request.
 - **Component contracts:** `ai/contracts/<component>.json` is the single source per component (Button v1.0 first, structured after the NEXON Notion Button doc). Storybook renders it as `Components/<Name>/Contract` for humans; the Claude prompt builder includes all contracts automatically; contract rules marked `validateTree` are enforced in code (Button: one-main-cta, button-surface, button-kid-size, button-one-icon, kid-copy).
-- **Runtime bundle (token budget):** the model never reads code or full docs. `scripts/build-runtime.mjs` compiles `<!-- ai:runtime -->` blocks of the rule docs (core, ~2.1k tokens, cached) + one digest per template with only its allowed components + a per-template schema into `ai/runtime/bundle.json`. Requests are ~3.4k-7.7k tokens (was ~23k). Known screens map `screenIntent` → template; free prompts use a ~300-token router call first; failed lint gets one repair round. Rule: write for people in the source files, mark what the model needs, never hand-edit `ai/runtime/`.
+- **Runtime bundle (token budget):** the model never reads code or full docs. `scripts/build-runtime.mjs` compiles `<!-- ai:runtime -->` blocks of the rule docs (core incl. product context, ~3k tokens, cached) + one digest per template with only its allowed components + a per-template schema into `ai/runtime/bundle.json`. Requests are ~4.3k-8.4k tokens (was ~23k). Known screens map `screenIntent` → template; free prompts use a ~300-token router call first; failed lint gets one repair round. Rule: write for people in the source files, mark what the model needs, never hand-edit `ai/runtime/`.
 - **Product context, actions, examples (DRAFT 2026-11-30):** `ai/product-context.md` (what the product is / is not, glossary, conflicts), `ai/screen-rules.json` (32 app actions + per-template intents, composition rules, allowed actions), `ai/examples/*.json` (one golden example per template). Every interactive element must carry an allowed action (validateTree: action-required/unknown/not-allowed/params), so AI screens have no dead buttons or invented features. Open conflicts: Competition (real kid photos), social notifications, Learning with Friends.
 - **Open:** platform (code is React web; native app needs a port of components), parent escalation flow, moderation provider, age bands, locales.
