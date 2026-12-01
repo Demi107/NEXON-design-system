@@ -3,6 +3,7 @@ import componentsSpec from './contracts/components.json';
 import screenRules from './contracts/screen-rules.json';
 import { tokens } from '../tokens/tokens';
 import { iconPaths } from '../icons/paths';
+import { checkSemantics, type LintContext } from './semantic';
 import { type ActionRef, type UINode, type UITree, type Props, isComponent, isPattern, isPlaceholder, isStack, isText, nodeName } from './schema';
 
 /** Lint for AI-generated trees. Mirrors design-system.md §9 so screens fail here before they reach a kid. */
@@ -148,7 +149,8 @@ function checkButtons(tree: UITree, issues: Issue[]) {
   }
 }
 
-export function validateTree(tree: UITree): ValidationResult {
+/** Structure + design rules + meaning. Pass the request context to also check ids and facts against it. */
+export function validateTree(tree: UITree, ctx?: LintContext): ValidationResult {
   const issues: Issue[] = [];
   const spec = getTemplateSpec(tree.template);
   if (!spec) return { valid: false, issues: [{ level: 'error', path: 'template', rule: 'unknown-template', message: `Unknown template "${tree.template}". Use one of: ${TEMPLATE_NAMES.join(', ')}` }] };
@@ -178,6 +180,7 @@ export function validateTree(tree: UITree): ValidationResult {
 
   checkButtons(tree, issues);
   checkActions(tree, issues);
+  issues.push(...checkSemantics(tree, ctx));
 
   // One main CTA per layer: the screen layer = template's CTA Zone + any primary buttons inside slots.
   const templateHasCTA = spec.regions.some((r) => r.component === 'CTA Zone');

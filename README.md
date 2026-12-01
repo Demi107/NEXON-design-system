@@ -119,6 +119,12 @@ const result = validateTree(tree);   // { valid, issues: [{ level, path, rule, m
 | `icon` | Icons exist in the 33-icon set |
 | `one-main-cta` | One main CTA on the screen layer |
 | `action-required` / `action-unknown` / `action-not-allowed` / `action-params` | Every button and card does something the app supports on that screen, with the right params |
+| `quiz-one-correct` / `question-grid` | Every question has exactly one right answer; Grid has 4 answers, List 2-4 |
+| `tab-activity` / `tab-cta` | Lesson Activity and main button match the selected tab |
+| `context-ref` / `context-fact` (with context) | Ids, words, points, time and titles come from the request context, never invented |
+| `copy-length` / `copy-link` / `copy-personal-info` (+ warnings) | `checkContent`: kid copy limits, no links or personal info |
+
+Guardrails around the model: `checkInput(prompt)` before the call (escalate / redirect / ok), `lintScreen(tree, context)` after it (all rules above). `ai/examples/context.json` is the context the golden examples are checked against.
 | `overlay` | Only Modal Overlay / Dialog / Vocabulary Card in the overlay layer |
 | `kid-copy`, `kid-text-size` (warnings) | Short labels, ≥ 16px kid text |
 

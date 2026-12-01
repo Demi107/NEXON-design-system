@@ -1,6 +1,8 @@
 import runtime from '../../ai/runtime/bundle.json';
 import type { TemplateName, UITree } from './schema';
-import { validateTree, type Issue, type ValidationResult } from './validate';
+import { type Issue, type ValidationResult } from './validate';
+import { lintScreen } from './lint';
+import type { LintContext } from './semantic';
 
 /**
  * Builds Claude Messages API requests for realtime UI generation. Run on your BACKEND (never ship an API key to the app).
@@ -40,6 +42,10 @@ export interface GenerationContext {
   lesson?: { stage?: number; stageName?: string; hue?: string; lessonId?: string; title?: string; goal?: string; vocabulary?: string[] };
   progress?: { done?: number; total?: number; points?: number };
   conversation?: { sender: 'Kid' | 'AI'; message: string }[];
+  /** Facts of a finished lesson (Lesson Result). */
+  result?: { points?: number; time?: string };
+  /** Ids that exist (stages, lessons, artworks, topics, locales). Actions may only point at these; lintScreen checks it. */
+  known?: LintContext['known'];
   extra?: Record<string, unknown>;
 }
 export interface GenerationMeta { safety: 'ok' | 'redirected' | 'escalate'; note?: string }
@@ -116,11 +122,11 @@ export function parseRouterResponse(res: MessageLike): TemplateName {
   return t && t in RT.templates ? (t as TemplateName) : 'Status - Empty';
 }
 
-/** Pulls the tree out of a response and lints it. `validation.valid === false` → repair once, then show the fallback. */
-export function parseGenerationResponse(res: MessageLike): { tree: UITree | null; meta: GenerationMeta; validation: ValidationResult } {
+/** Pulls the tree out of a response and lints it (design, meaning, words; with `context`, also ids and facts). `validation.valid === false` → repair once, then show the fallback. */
+export function parseGenerationResponse(res: MessageLike, context?: GenerationContext): { tree: UITree | null; meta: GenerationMeta; validation: ValidationResult } {
   const input = (toolUse(res, RENDER_TOOL)?.input ?? {}) as { tree?: UITree; meta?: GenerationMeta };
   if (!input.tree) return { tree: null, meta: input.meta ?? { safety: 'ok' }, validation: { valid: false, issues: [{ level: 'error', path: 'tree', rule: 'missing', message: 'Model did not return a tree' }] } };
-  return { tree: input.tree, meta: input.meta ?? { safety: 'ok' }, validation: validateTree(input.tree) };
+  return { tree: input.tree, meta: input.meta ?? { safety: 'ok' }, validation: lintScreen(input.tree, context) };
 }
 
 /** One repair round: sends the lint issues back as the tool result. Costs only the issues + the (cached) prompt. */

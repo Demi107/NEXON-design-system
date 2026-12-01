@@ -1687,7 +1687,7 @@
                     "items": {
                       "$ref": "#/$defs/node"
                     },
-                    "description": "Accepts: image of the kid’s drawing on accent/cream/bg, radius/xl, 280–340 tall",
+                    "description": "Accepts: image of the kid’s drawing on accent/cream/bg, radius/xl, 280-340 tall",
                     "minItems": 1,
                     "maxItems": 1
                   },

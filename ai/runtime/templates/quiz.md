@@ -26,7 +26,7 @@ Rules: Exactly one per non-tab-root screen, pinned bottom · Tone follows backgr
 ### Question Block (pattern)
 Props: Layout: List|Grid · Question: "text"
 Exposed: Option A, Option B, Option C, Option D
-Rules: List: 2–4 answers; Grid: exactly 4 very short answers · State flow Default→Selected→Correct/Incorrect, others Disabled
+Rules: List: 2-4 answers; Grid: exactly 4 very short answers · State flow Default→Selected→Correct/Incorrect, others Disabled
 
 ### Answer Option
 Answer row in quizzes/tests with result feedback.

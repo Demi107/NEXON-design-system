@@ -21,7 +21,7 @@ Example (valid; adapt to the context, never copy its data):
 {"template":"Lesson","fixed":{"Top Bar":{"Title":"Stage 1"},"Progress Bar":{"Value":25},"Lesson Picker":{"Title":"Lesson 2","Subtitle":"The Traffic Light"},"Tabs":{"items":["Tutorial","Practice","Vocabulary"],"selected":"Practice"},"CTA Zone":{"Actions":"Single","Tone":"Light","Primary action":{"Label":"Submit","action":{"id":"submit_drawing"}}}},"slots":{"Instruction":[{"text":"Draw a traffic light with three round lamps.","style":"body/lg"}],"Activity":[{"component":"Practice Canvas","props":{"Timer":"05:00"}},{"component":"Tool Dock","props":{"Mode":"Expanded"}}]}}
 Fixed regions (set props via "fixed"): Top Bar {"Type":"Compact"} · Progress Bar {"Size":"S"} · Lesson Picker · Tabs {"note":"hide Tab 1 when a lesson has no tutorial"} · CTA Zone {"Actions":"Single","Tone":"Light","Primary label":"Submit | Check | Let’s practice"}
 Slots:
-- Instruction (required, 1..1 items): accepts text body/lg. Rules: 1–2 sentences; key words as text/brand underlined links → Vocabulary Card
+- Instruction (required, 1..1 items): accepts text body/lg. Rules: 1-2 sentences; key words as text/brand underlined links → Vocabulary Card
 - Activity (required, 1..3 items): accepts Practice Canvas + Tool Dock (Practice, drawing) | Timer + Question Block Layout=Grid (Practice, choose) | Video Player + caption (Tutorial) - COMPONENT MISSING | Tag (count) + Chip wrap Size=M (Vocabulary). Rules: exactly one activity type, decided by the selected Tab
 Overlay layer (optional, "overlay"): Vocabulary Card (absolute, under the tapped word) | Modal Overlay Celebrate | Confirm (absolute 0,0; screen height fixed 852)
 
@@ -40,7 +40,7 @@ Rules: Top layer of the screen, absolute 0,0; screen height fixed 852 · Tap-out
 ### Question Block (pattern)
 Props: Layout: List|Grid · Question: "text"
 Exposed: Option A, Option B, Option C, Option D
-Rules: List: 2–4 answers; Grid: exactly 4 very short answers · State flow Default→Selected→Correct/Incorrect, others Disabled
+Rules: List: 2-4 answers; Grid: exactly 4 very short answers · State flow Default→Selected→Correct/Incorrect, others Disabled
 
 ### Answer Option
 Answer row in quizzes/tests with result feedback.
@@ -91,7 +91,7 @@ Don't: 4px hairlines · M without a % or 'x of y' text
 ### Tabs
 Switch views within one screen (Tutorial / Practice / Vocabulary).
 Props: 
-Use: 2–4 equal segments, one-word labels
+Use: 2-4 equal segments, one-word labels
 Don't: Filtering lists (use Chip) · App-level navigation (use Bottom Nav)
 
 ### Tag

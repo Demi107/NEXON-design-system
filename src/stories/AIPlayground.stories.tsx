@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { useMemo, useState } from 'react';
 import { UIRenderer } from '../ai/UIRenderer';
-import { validateTree } from '../ai/validate';
+import { lintScreen } from '../ai/lint';
 import { goldenExamples as examples } from '../ai/examples';
 import type { UITree } from '../ai/schema';
 
@@ -10,7 +10,7 @@ function Playground({ initial }: { initial: UITree }) {
   const [src, setSrc] = useState(JSON.stringify(initial, null, 2));
   const [log, setLog] = useState<string[]>([]);
   const parsed = useMemo(() => { try { return { tree: JSON.parse(src) as UITree }; } catch (e) { return { error: (e as Error).message }; } }, [src]);
-  const result = parsed.tree ? validateTree(parsed.tree) : null;
+  const result = parsed.tree ? lintScreen(parsed.tree) : null;
   return (
     <div style={{ display: 'grid', gridTemplateColumns: 'minmax(320px, 1fr) 395px', gap: 24, alignItems: 'start', font: '14px Manrope' }}>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>

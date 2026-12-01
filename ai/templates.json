@@ -82,7 +82,7 @@
         "Option D"
       ],
       "rules": [
-        "List: 2–4 answers; Grid: exactly 4 very short answers",
+        "List: 2-4 answers; Grid: exactly 4 very short answers",
         "State flow Default→Selected→Correct/Incorrect, others Disabled"
       ]
     },
@@ -205,7 +205,7 @@
             "Lesson Card"
           ],
           "rules": [
-            "1–4 sections, gap space/6",
+            "1-4 sections, gap space/6",
             "add 100px bottom padding under Bottom Nav"
           ],
           "figmaSlotProperty": "Sections#5039:0",
@@ -325,7 +325,7 @@
             "text body/lg"
           ],
           "rules": [
-            "1–2 sentences",
+            "1-2 sentences",
             "key words as text/brand underlined links → Vocabulary Card"
           ],
           "figmaSlotProperty": "Instruction#5039:2",
@@ -395,7 +395,7 @@
           "kind": "slot",
           "required": true,
           "accepts": [
-            "image of the kid’s drawing on accent/cream/bg, radius/xl, 280–340 tall"
+            "image of the kid’s drawing on accent/cream/bg, radius/xl, 280-340 tall"
           ],
           "figmaSlotProperty": "Artwork#5039:4",
           "slotSettings": {
@@ -415,7 +415,7 @@
             "Chat Bubble Sender=AI"
           ],
           "rules": [
-            "1–2 encouraging sentences + 1 concrete tip"
+            "1-2 encouraging sentences + 1 concrete tip"
           ],
           "figmaSlotProperty": "Feedback#5039:5",
           "slotSettings": {
@@ -700,7 +700,7 @@
             "List Row"
           ],
           "rules": [
-            "1–6 rows per group",
+            "1-6 rows per group",
             "destructive rows last"
           ],
           "figmaSlotProperty": "Groups#5039:10",

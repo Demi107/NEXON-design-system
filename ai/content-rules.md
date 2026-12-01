@@ -1,6 +1,6 @@
 # Doooodle AI Content Rules
 
-> Version 1.0.0 · Companion to `design-system.md` (UI rules) · Audience: kids 4-10 (primary), parents (settings, account).
+> Version 1.1.0 · Companion to `design-system.md` (UI rules) · Audience: kids 4-10 (primary), parents (settings, account).
 > `design-system.md` decides **which UI** the AI may build. This file decides **what the AI may say and do** inside that UI.
 > Rules marked **MUST** are hard limits: the backend rejects or rewrites output that breaks them. **SHOULD** rules are defaults the AI follows unless the product context says otherwise.
 
@@ -138,11 +138,14 @@ The AI returns **only** a UI tree that validates against `ui-tree.schema.json`, 
 
 | Layer | Where | Catches |
 |---|---|---|
-| 1. Structured output | Claude API `tools` with `ui-tree.schema.json` as `input_schema` | Wrong shape, unknown template/component/slot names, bad enum values |
-| 2. `validateTree()` | Backend and app (`@doooodle/design-system`) | Slot accepts/min/max, one main CTA per layer, token-only styles, icons |
-| 3. Content checks | Backend (product team) | Sentence/label length, banned words, URLs, personal info patterns, `safety` flag handling |
-| 4. Fallback UI | `<UIRenderer>` | Shows a friendly `Status` screen instead of a broken one |
-| 5. Human review | Product team | Sample generated screens weekly; update this file and bump its version |
+| 0. Input check | Backend, `checkInput(prompt)` before any model call (step 2) | Possible harm → `escalate`; off-topic and personal info → `redirect` without calling the model. Rule-based first pass: add a moderation service in front of it for production |
+| 1. Structured output | Claude API `tools` with the template's schema as `input_schema` | Wrong shape, unknown template/component/slot names, bad enum values |
+| 2. Design + meaning lint | `validateTree(tree, context)` in backend and app | Slot accepts/min/max, one main CTA, tokens, icons, actions; exactly one correct answer, Activity and CTA match the selected tab; with context: ids exist, facts (points, time, progress, lesson title) match |
+| 3. Copy lint | `checkContent(tree, context)` | Sentence length by reading level, links, personal info (errors); "!" count, words to avoid, ALL CAPS, emoji (warnings). Kid-typed messages are never judged |
+| 4. Fallback UI | `<UIRenderer>` runs `lintScreen` (2 + 3) | Shows a friendly `Status` screen instead of a broken one |
+| 5. Human review | Product team | What code cannot judge: tone, whether a hint is helpful, whether the marked answer is really right. Sample generated screens weekly; update this file and bump its version |
+
+`lintScreen(tree, context)` runs layers 2 and 3 together; `parseGenerationResponse(res, context)` calls it. Without `context`, the context rules are skipped, never guessed.
 
 ---
 

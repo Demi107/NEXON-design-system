@@ -13,7 +13,7 @@ Example (valid; adapt to the context, never copy its data):
 {"template":"Settings","fixed":{"Top Bar":{"Title":"Settings"},"Profile":{"name":"Orion","level":"Lv. 2","initials":"OR"}},"slots":{"Groups":[{"pattern":"Section Header","props":{"Title":"Vision support","Action":"None"}},{"component":"List Row","props":{"Label":"Magic Lens mode","Trailing":"Toggle","Value":"On","Leading glyph":"Icon/magic-eye"},"action":{"id":"toggle_setting","params":{"key":"magic_lens"}}},{"pattern":"Section Header","props":{"Title":"General","Action":"None"}},{"component":"List Row","props":{"Label":"Language","Trailing":"Chevron","Leading glyph":"Icon/book"},"action":{"id":"open_setting","params":{"key":"language"}}},{"component":"List Row","props":{"Label":"Background music","Trailing":"Toggle","Value":"On","Leading glyph":"Icon/volume"},"action":{"id":"toggle_setting","params":{"key":"music"}}},{"component":"List Row","props":{"Label":"Log out","Trailing":"None"},"action":{"id":"log_out"}}]}}
 Fixed regions (set props via "fixed"): Top Bar {"Type":"Compact"} · Profile row: Avatar L + name + Tag
 Slots:
-- Groups (required, 1..n items): accepts Section Header | List Row. Rules: 1–6 rows per group; destructive rows last
+- Groups (required, 1..n items): accepts Section Header | List Row. Rules: 1-6 rows per group; destructive rows last
 
 # Components you may use on this screen
 

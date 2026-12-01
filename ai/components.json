@@ -8,7 +8,7 @@
     "screenMargin": "space/5 (20)",
     "minTouchTarget": 48
   },
-  "audience": "Kids 4–10 (primary) and parents (settings, account)",
+  "audience": "Kids 4-10 (primary) and parents (settings, account)",
   "icons": {
     "style": "24px grid, 2px round stroke",
     "names": [
@@ -572,7 +572,7 @@
         }
       },
       "use": [
-        "2–4 equal segments, one-word labels"
+        "2-4 equal segments, one-word labels"
       ],
       "dont": [
         "Filtering lists (use Chip)",
@@ -829,7 +829,7 @@
         },
         "Meta": {
           "type": "TEXT",
-          "default": "Lesson 1–10"
+          "default": "Lesson 1-10"
         },
         "Layout": {
           "type": "VARIANT",
@@ -1266,7 +1266,7 @@
           "default": "tracing guide image"
         }
       },
-      "layout": "Width 353, height 360–480; top: Timer + Magic Lens; bottom-right: Undo + Ask Banana.",
+      "layout": "Width 353, height 360-480; top: Timer + Magic Lens; bottom-right: Undo + Ask Banana.",
       "ai_note": "Ask Banana opens the Chat Bubble sheet with drawing hints.",
       "tokens": [
         "accent/cream/bg",

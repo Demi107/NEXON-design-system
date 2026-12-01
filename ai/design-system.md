@@ -98,7 +98,7 @@ The drawing palette lives in its own `Paint` collection: `paint/red · orange ·
 - Screen side margin: `space/5` (20). Content width = 353.
 - Between stacked controls / cards: `space/3` (12).
 - Between sections: `space/6` (24).
-- Inside cards: `space/3`–`space/4`.
+- Inside cards: `space/3` to `space/4`.
 
 ### 2.3 Radius
 `none 0 · xs 4 · sm 8 · md 12 · lg 16 · xl 24 · 2xl 32 · full 999`
@@ -207,7 +207,7 @@ Full contracts (props, variants, tokens, do/don't) live in `components.json` and
 - Buttons: verb first, ≤ 3 words ("Let's go!", "Next lesson").
 - Errors: say what happened + how to fix; never blame.
 <!-- /ai:runtime -->
-- Motion: 150–250ms for state changes; celebrations ≤ 1.2s; respect Reduce Motion (swap confetti for a static star burst).
+- Motion: 150-250ms for state changes; celebrations ≤ 1.2s; respect Reduce Motion (swap confetti for a static star burst).
 - Sound: celebration sound only on Correct/Complete; every sound has a visual equivalent.
 
 ---
@@ -477,4 +477,5 @@ Node kinds inside slots: `pattern`, `component` (name + props exactly as in the 
 - **Component contracts:** `ai/contracts/<component>.json` is the single source per component (Button v1.0 first, structured after the NEXON Notion Button doc). Storybook renders it as `Components/<Name>/Contract` for humans; the Claude prompt builder includes all contracts automatically; contract rules marked `validateTree` are enforced in code (Button: one-main-cta, button-surface, button-kid-size, button-one-icon, kid-copy).
 - **Runtime bundle (token budget):** the model never reads code or full docs. `scripts/build-runtime.mjs` compiles `<!-- ai:runtime -->` blocks of the rule docs (core incl. product context, ~3k tokens, cached) + one digest per template with only its allowed components + a per-template schema into `ai/runtime/bundle.json`. Requests are ~4.3k-8.4k tokens (was ~23k). Known screens map `screenIntent` → template; free prompts use a ~300-token router call first; failed lint gets one repair round. Rule: write for people in the source files, mark what the model needs, never hand-edit `ai/runtime/`.
 - **Product context, actions, examples (DRAFT 2026-11-30):** `ai/product-context.md` (what the product is / is not, glossary, conflicts), `ai/screen-rules.json` (32 app actions + per-template intents, composition rules, allowed actions), `ai/examples/*.json` (one golden example per template). Every interactive element must carry an allowed action (validateTree: action-required/unknown/not-allowed/params), so AI screens have no dead buttons or invented features. Open conflicts: Competition (real kid photos), social notifications, Learning with Friends.
+- **Guardrails (v1.1):** `checkInput(prompt)` before the model (escalate / redirect / ok); `lintScreen(tree, context)` after it = `validateTree` (design + meaning: one correct answer, tab matches activity and CTA, ids and facts from context) + `checkContent` (sentence length by reading level, no links or personal info). Rules that need judgement (tone, helpful hints, correct facts) stay with weekly human review.
 - **Open:** platform (code is React web; native app needs a port of components), parent escalation flow, moderation provider, age bands, locales.

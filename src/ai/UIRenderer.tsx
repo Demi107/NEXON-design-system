@@ -23,7 +23,9 @@ import { CardGrid, QuestionBlock, SectionHeader, CTAZone, ModalOverlay } from '.
 import * as T from '../templates/Templates';
 import './UIRenderer.css';
 import { type ActionRef, type UINode, type UITree, type Props, isComponent, isPattern, isPlaceholder, isStack, isText } from './schema';
-import { validateTree, type ValidationResult } from './validate';
+import { type ValidationResult } from './validate';
+import { lintScreen } from './lint';
+import type { LintContext } from './semantic';
 
 /** Every interaction in a generated screen is reported here; the host app decides what it means. */
 /** `action` is an id from ai/screen-rules.json when the tree provides one (e.g. 'open_lesson'), with its params in `value`. */
@@ -34,6 +36,8 @@ export interface UIRendererProps {
   /** Render even when validation fails (dev only). Default: show a friendly error state instead. */
   unsafe?: boolean;
   onValidate?: (r: ValidationResult) => void;
+  /** Request context, so ids and facts are checked too. */
+  context?: LintContext;
 }
 
 type Ctx = { emit: (region: string, action: string, value?: unknown) => void };
@@ -107,8 +111,8 @@ const fx = (tree: UITree, region: string): Props => tree.fixed?.[region] ?? {};
 const lbl = (p: Props | undefined, d: string) => s((p as Props | undefined)?.Label, d);
 
 /** Renders template + slots JSON into the real React templates. Same contract as the Figma plugin path. */
-export function UIRenderer({ tree, onAction, unsafe, onValidate }: UIRendererProps) {
-  const result = validateTree(tree);
+export function UIRenderer({ tree, onAction, unsafe, onValidate, context }: UIRendererProps) {
+  const result = lintScreen(tree, context);
   onValidate?.(result);
   const ctx: Ctx = { emit: (region, action, value) => onAction?.({ region, action, value }) };
   if (!result.valid && !unsafe)
