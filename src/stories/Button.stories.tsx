@@ -36,6 +36,7 @@ export const Playground: S = {
 
 /** Anatomy: pins mark container, leading icon, label, trailing icon. */
 export const Anatomy: S = {
+  parameters: { controls: { disable: true } },
   render: () => (
     <div className="dd-doc__stage" style={{ justifyContent: 'center', padding: 40 }}>
       <div className="dd-doc__spec">
@@ -57,6 +58,7 @@ const Demo = ({ children, brand, caption }: { children: React.ReactNode; brand?:
 );
 
 export const Variants: S = {
+  parameters: { controls: { disable: true } },
   render: () => (
     <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
       <Demo caption="Primary · light surfaces"><Button label="Next" /></Demo>
@@ -68,6 +70,7 @@ export const Variants: S = {
 };
 
 export const Sizes: S = {
+  parameters: { controls: { disable: true } },
   render: () => (
     <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', alignItems: 'flex-end' }}>
       <Demo caption="L · 56 · label/lg"><Button label="Next lesson" size="L" /></Demo>
@@ -77,6 +80,7 @@ export const Sizes: S = {
 };
 
 export const IconConfigurations: S = {
+  parameters: { controls: { disable: true } },
   render: () => (
     <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
       <Demo caption="None (default)"><Button label="Check" /></Demo>
@@ -88,6 +92,7 @@ export const IconConfigurations: S = {
 
 /** Pressed and Focus are shown with their tokens applied statically (touch-down and :focus-visible in real use). */
 export const States: S = {
+  parameters: { controls: { disable: true } },
   render: () => {
     const pressed = (v: string) => ({ background: `var(--color-${v})` });
     return (
@@ -110,6 +115,7 @@ export const States: S = {
 };
 
 export const Groups: S = {
+  parameters: { controls: { disable: true } },
   render: () => (
     <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', alignItems: 'flex-start' }}>
       <div className="dd-doc__stage-col"><div className="dd-doc__phone"><div className="dd-doc__phone-body">Lesson result</div><CTAZone primaryLabel="Next lesson" secondaryLabel="Save" /></div><div className="dd-doc__caption">CTA Zone · Secondary left, Primary right</div></div>
@@ -143,6 +149,7 @@ function Verdict({ tree, rule, expectPass }: { tree: UITree; rule: string; expec
 }
 
 export const DoAndDont: S = {
+  parameters: { controls: { disable: true } },
   name: "Do & Don't (live lint)",
   render: () => (
     <div style={{ display: 'grid', gap: 24 }}>

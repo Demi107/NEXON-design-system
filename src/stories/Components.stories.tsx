@@ -23,7 +23,7 @@ import { VocabularyCard } from '../components/VocabularyCard/VocabularyCard';
 import { Avatar } from '../components/Avatar/Avatar';
 import { EmptyState } from '../components/EmptyState/EmptyState';
 
-const meta: Meta = { title: 'Components', parameters: { layout: 'padded' } };
+const meta: Meta = { title: 'Components/All variants', parameters: { layout: 'padded', controls: { disable: true } } };
 export default meta;
 type S = StoryObj;
 const Row = ({ children, wrap = true }: { children: React.ReactNode; wrap?: boolean }) => <div style={{ display: 'flex', gap: 12, flexWrap: wrap ? 'wrap' : 'nowrap', alignItems: 'center' }}>{children}</div>;

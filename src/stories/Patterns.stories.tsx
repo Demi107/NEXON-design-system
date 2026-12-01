@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { useState } from 'react';
 import { CTAZone, SectionHeader, QuestionBlock, CardGrid, AuthForm, ChatComposer, ModalOverlay } from '../patterns/Patterns';
 
-const meta: Meta = { title: 'Patterns', parameters: { layout: 'padded' } };
+const meta: Meta = { title: 'Patterns/All patterns', parameters: { layout: 'padded', controls: { disable: true } } };
 export default meta;
 type S = StoryObj;
 const Frame = ({ children, h }: { children: React.ReactNode; h?: number }) => <div style={{ width: 393, minHeight: h, position: 'relative', background: 'var(--color-bg-canvas)', border: '1px solid var(--color-border-default)', borderRadius: 24, overflow: 'hidden' }}>{children}</div>;

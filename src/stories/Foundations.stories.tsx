@@ -3,7 +3,7 @@ import { tokens } from '../tokens/tokens';
 import { Icon } from '../icons/Icon';
 import { iconPaths, type IconName } from '../icons/paths';
 
-const meta: Meta = { title: 'Foundations', parameters: { layout: 'padded' } };
+const meta: Meta = { title: 'Foundations', parameters: { layout: 'padded', controls: { disable: true }, actions: { disable: true } } };
 export default meta;
 
 const grid = { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))', gap: 12 } as const;
