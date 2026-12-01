@@ -67,13 +67,13 @@ describe('Button contract rules', () => {
   });
   it('button-kid-size and one-icon', () => {
     const t: UITree = { template: 'Status - Empty', slots: {} };
-    const sizeIssues = validateTree({ ...t, template: 'Tab Root', slots: { Sections: [{ component: 'Button', props: { Variant: 'Primary', Size: 'M', Label: 'Go' } }] } }).issues.map((i) => i.rule);
+    const sizeIssues = validateTree({ ...t, template: 'Tab Root', slots: { Sections: [{ component: 'Button', props: { Type: 'Primary', Size: 'M', Label: 'Go' } }] } }).issues.map((i) => i.rule);
     expect(sizeIssues).toContain('button-kid-size');
-    const iconIssues = validateTree({ template: 'Tab Root', slots: { Sections: [{ component: 'Button', props: { Variant: 'Secondary', Label: 'Go', 'Leading glyph': 'Icon/star', 'Trailing glyph': 'Icon/arrow-right' } }] } }).issues.map((i) => i.rule);
+    const iconIssues = validateTree({ template: 'Tab Root', slots: { Sections: [{ component: 'Button', props: { Type: 'Secondary', Label: 'Go', 'Leading glyph': 'Icon/star', 'Trailing glyph': 'Icon/arrow-right' } }] } }).issues.map((i) => i.rule);
     expect(iconIssues).toContain('button-one-icon');
   });
   it('kid-copy counts words', () => {
-    const r = validateTree({ template: 'Tab Root', slots: { Sections: [{ component: 'Button', props: { Variant: 'Ghost', Label: 'Go to next one' } }] } });
+    const r = validateTree({ template: 'Tab Root', slots: { Sections: [{ component: 'Button', props: { Type: 'Tertiary', Label: 'Go to next one' } }] } });
     expect(r.issues.map((i) => i.rule)).toContain('kid-copy');
   });
 });
@@ -95,5 +95,26 @@ describe('actions (screen-rules.json)', () => {
   it('checks action params', () => {
     expect(rulesOf({ template: 'Tab Root', slots: { Sections: [{ component: 'Lesson Card', props: { Title: 'a' }, action: { id: 'open_lesson' } }] } })).toContain('action-params');
     expect(rulesOf({ template: 'Settings', slots: { Groups: [{ component: 'List Row', props: { Label: 'X', Trailing: 'Toggle' }, action: { id: 'toggle_setting', params: { key: 'wifi' } } }] } })).toContain('action-params');
+  });
+});
+
+describe('Button v2 (Type x Appearance)', () => {
+  const rules = (template: string, props: Record<string, unknown>) => validateTree({ template: template as never, slots: template === 'Tab Root' ? { Sections: [{ component: 'Button', props }] } : { Illustration: [{ slot: 'mascot' }] } as never }).issues.map((i) => i.rule);
+  it('Inverse only on bg/brand', () => {
+    expect(rules('Tab Root', { Type: 'Secondary', Appearance: 'Inverse', Label: 'Leave' })).toContain('button-surface');
+    expect(rules('Tab Root', { Type: 'Tertiary', Appearance: 'Default', Label: 'Skip' })).not.toContain('button-surface');
+  });
+  it('Social only in parent/auth areas, Default only', () => {
+    expect(rules('Tab Root', { Type: 'Social', Label: 'Continue with Apple', 'Leading glyph': 'Logo/Apple' })).toContain('button-social');
+    expect(rules('Tab Root', { Type: 'Social', Label: 'Continue with Apple', 'Leading glyph': 'Logo/Apple' })).not.toContain('icon');
+  });
+  it('Logo glyphs are not icons for other props', () => {
+    expect(rules('Tab Root', { Type: 'Tertiary', Label: 'Skip', 'Trailing glyph': 'Logo/Apple' })).toContain('icon');
+  });
+  it('runtime states are not for the AI', () => {
+    expect(rules('Tab Root', { Type: 'Tertiary', Label: 'Skip', State: 'Loading' })).toContain('button-runtime-state');
+  });
+  it('old Variant values are rejected', () => {
+    expect(rules('Tab Root', { Type: 'Ghost', Label: 'Skip' })).toContain('variant-value');
   });
 });

@@ -50,8 +50,8 @@ const id = (p: Props, fallback: string) => s(p.id ?? p.Label ?? p.Title, fallbac
 /* ---------- component registry: Figma names + Figma props -> React ---------- */
 type Render = (p: Props, ctx: Ctx, node: UINode) => ReactElement;
 const COMPONENTS: Record<string, Render> = {
-  Button: (p, c) => <Button label={s(p.Label)} variant={(p.Variant as 'Primary') ?? 'Primary'} size={(p.Size as 'L') ?? 'L'} leadingIcon={icon(p['Leading glyph'])} trailingIcon={icon(p['Trailing glyph'])} fullWidth={Boolean(p['Full width'])} onClick={() => c.emit(id(p, 'button'), 'press')} />,
-  'Icon Button': (p, c) => <IconButton icon={icon(p.Icon) ?? 'arrow-left'} label={s(p.Label, s(p.Icon))} variant={(p.Variant as 'Primary') ?? 'On Brand'} size={(p.Size as 'M') ?? 'M'} onClick={() => c.emit(id(p, s(p.Icon)), 'press')} />,
+  Button: (p, c) => <Button label={s(p.Label)} variant={(p.Type as 'Primary') ?? 'Primary'} appearance={(p.Appearance as 'Default') ?? 'Default'} size={(p.Size as 'L') ?? 'L'} provider={/google/i.test(s(p['Leading glyph'])) ? 'google' : 'apple'} leadingIcon={icon(p['Leading glyph'])} trailingIcon={icon(p['Trailing glyph'])} disabled={p.State === 'Disabled'} fullWidth={Boolean(p['Full width'])} onClick={() => c.emit(id(p, 'button'), 'press')} />,
+  'Icon Button': (p, c) => <IconButton icon={icon(p.Icon) ?? 'arrow-left'} label={s(p.Label, s(p.Icon))} variant={(p.Type as 'Primary') ?? 'Primary'} appearance={(p.Appearance as 'Default') ?? 'Default'} size={(p.Size as 'M') ?? 'M'} disabled={p.State === 'Disabled'} onClick={() => c.emit(id(p, s(p.Icon)), 'press')} />,
   Chip: (p, c) => <Chip label={s(p.Label)} size={(p.Size as 'M') ?? 'L'} selected={p.State === 'Selected'} leadingIcon={p['Leading icon'] === false ? undefined : icon(p['Leading glyph'])} onClick={() => c.emit(id(p, 'chip'), 'toggle')} />,
   'Answer Option': (p, c) => <AnswerOption label={s(p.Label)} answerKey={s(p.Key, 'A')} state={(p.State as 'Default') ?? 'Default'} onClick={() => c.emit(id(p, 'answer'), 'select', p.Key)} />,
   Tag: (p) => <Tag label={s(p.Label)} tone={(p.Tone as TagTone) ?? 'Neutral'} size={(p.Size as 'M') ?? 'M'} leadingIcon={icon(p['Leading glyph'])} />,

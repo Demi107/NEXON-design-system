@@ -326,7 +326,7 @@
       ],
       "compose": [
         "Title display/lg ≤ 2 lines; body ≤ 1 sentence.",
-        "Illustration: mascot placeholder. CTA On Brand: 'Next' / 'Let's go!' (next_step). Skip = skip_onboarding."
+        "Illustration: mascot placeholder. CTA Zone Tone On Brand (Primary Inverse): 'Next' / 'Let's go!' (next_step). Skip = skip_onboarding."
       ],
       "actions": [
         "next_step",

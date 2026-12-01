@@ -27,11 +27,11 @@ import { ContractHeader, Principle, NotFor, Section, AnatomyParts, Props, Varian
   <Props c={contract} />
 </Section>
 
-<Section n={5} title="Variants" lead="Ask: if the kid could press only one button on this screen, which one? That is the main CTA: Primary on light screens, On Brand on brand-blue screens. Every other action steps down.">
-  <VariantCard v={contract.variants[0]}><Button label="Next" /></VariantCard>
-  <VariantCard v={contract.variants[1]} brand><Button variant="On Brand" label="Let's go!" /></VariantCard>
-  <VariantCard v={contract.variants[2]}><Button variant="Secondary" label="Save" /></VariantCard>
-  <VariantCard v={contract.variants[3]}><Button variant="Ghost" label="Skip" /></VariantCard>
+<Section n={5} title="Types & appearance" lead="Ask: if the kid could press only one button on this screen, which one? That is Primary. Every other action steps down to Secondary or Tertiary. Appearance follows the background: Default on light, Inverse on brand blue.">
+  <VariantCard v={contract.variants[0]}><Button label="Next" /><span className="dd-doc__inverse"><Button appearance="Inverse" label="Let's go!" /></span></VariantCard>
+  <VariantCard v={contract.variants[1]}><Button variant="Secondary" label="Leave" /><span className="dd-doc__inverse"><Button variant="Secondary" appearance="Inverse" label="Leave" /></span></VariantCard>
+  <VariantCard v={contract.variants[2]}><Button variant="Tertiary" label="Skip" /><span className="dd-doc__inverse"><Button variant="Tertiary" appearance="Inverse" label="Skip" /></span></VariantCard>
+  <VariantCard v={contract.variants[3]}><Button variant="Social" provider="apple" size="M" label="Continue with Apple" /><Button variant="Social" provider="google" size="M" label="Continue with Google" /></VariantCard>
 </Section>
 
 <Section n={6} title="Sizes" />

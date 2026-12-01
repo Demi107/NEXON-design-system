@@ -33,8 +33,23 @@ export const tokens = {
     "action/secondary/bg": "var(--color-action-secondary-bg)",
     "action/secondary/bg-pressed": "var(--color-action-secondary-bg-pressed)",
     "action/secondary/fg": "var(--color-action-secondary-fg)",
+    "action/secondary/border": "var(--color-action-secondary-border)",
     "action/disabled/bg": "var(--color-action-disabled-bg)",
     "action/disabled/fg": "var(--color-action-disabled-fg)",
+    "action/tertiary/bg": "var(--color-action-tertiary-bg)",
+    "action/tertiary/bg-pressed": "var(--color-action-tertiary-bg-pressed)",
+    "action/tertiary/fg": "var(--color-action-tertiary-fg)",
+    "action/secondary-inverse/bg": "var(--color-action-secondary-inverse-bg)",
+    "action/secondary-inverse/bg-pressed": "var(--color-action-secondary-inverse-bg-pressed)",
+    "action/secondary-inverse/fg": "var(--color-action-secondary-inverse-fg)",
+    "action/tertiary-inverse/bg-pressed": "var(--color-action-tertiary-inverse-bg-pressed)",
+    "action/tertiary-inverse/fg": "var(--color-action-tertiary-inverse-fg)",
+    "action/overlay/bg": "var(--color-action-overlay-bg)",
+    "action/overlay/bg-pressed": "var(--color-action-overlay-bg-pressed)",
+    "action/overlay/fg": "var(--color-action-overlay-fg)",
+    "action/tool/bg": "var(--color-action-tool-bg)",
+    "action/tool/bg-selected": "var(--color-action-tool-bg-selected)",
+    "action/tool/fg": "var(--color-action-tool-fg)",
     "control/track-on": "var(--color-control-track-on)",
     "control/track-off": "var(--color-control-track-off)",
     "control/thumb": "var(--color-control-thumb)",
@@ -137,7 +152,7 @@ export const tokens = {
   }
 } as const;
 
-export type ColorToken = 'bg/canvas' | 'bg/surface' | 'bg/surface-raised' | 'bg/sunken' | 'bg/brand' | 'bg/brand-subtle' | 'bg/inverse' | 'bg/overlay' | 'brand/accent' | 'text/primary' | 'text/secondary' | 'text/tertiary' | 'text/disabled' | 'text/brand' | 'text/brand-display' | 'text/on-brand' | 'text/on-inverse' | 'text/on-inverse-subtle' | 'border/default' | 'border/strong' | 'border/brand' | 'border/focus' | 'border/selected' | 'action/primary/bg' | 'action/primary/bg-pressed' | 'action/primary/fg' | 'action/on-brand/bg' | 'action/on-brand/bg-pressed' | 'action/on-brand/fg' | 'action/secondary/bg' | 'action/secondary/bg-pressed' | 'action/secondary/fg' | 'action/disabled/bg' | 'action/disabled/fg' | 'control/track-on' | 'control/track-off' | 'control/thumb' | 'selection/bg' | 'selection/fg' | 'feedback/success/bg' | 'feedback/success/fg' | 'feedback/success/border' | 'feedback/error/bg' | 'feedback/error/fg' | 'feedback/error/border' | 'feedback/warning/bg' | 'feedback/warning/fg' | 'reward/star' | 'accent/violet/bg' | 'accent/violet/strong' | 'accent/violet/fg' | 'accent/pink/bg' | 'accent/pink/strong' | 'accent/pink/fg' | 'accent/lime/bg' | 'accent/lime/strong' | 'accent/lime/fg' | 'accent/sky/bg' | 'accent/sky/strong' | 'accent/sky/fg' | 'accent/peach/bg' | 'accent/peach/strong' | 'accent/peach/fg' | 'accent/cream/bg' | 'accent/cream/strong' | 'accent/cream/fg';
+export type ColorToken = 'bg/canvas' | 'bg/surface' | 'bg/surface-raised' | 'bg/sunken' | 'bg/brand' | 'bg/brand-subtle' | 'bg/inverse' | 'bg/overlay' | 'brand/accent' | 'text/primary' | 'text/secondary' | 'text/tertiary' | 'text/disabled' | 'text/brand' | 'text/brand-display' | 'text/on-brand' | 'text/on-inverse' | 'text/on-inverse-subtle' | 'border/default' | 'border/strong' | 'border/brand' | 'border/focus' | 'border/selected' | 'action/primary/bg' | 'action/primary/bg-pressed' | 'action/primary/fg' | 'action/on-brand/bg' | 'action/on-brand/bg-pressed' | 'action/on-brand/fg' | 'action/secondary/bg' | 'action/secondary/bg-pressed' | 'action/secondary/fg' | 'action/secondary/border' | 'action/disabled/bg' | 'action/disabled/fg' | 'action/tertiary/bg' | 'action/tertiary/bg-pressed' | 'action/tertiary/fg' | 'action/secondary-inverse/bg' | 'action/secondary-inverse/bg-pressed' | 'action/secondary-inverse/fg' | 'action/tertiary-inverse/bg-pressed' | 'action/tertiary-inverse/fg' | 'action/overlay/bg' | 'action/overlay/bg-pressed' | 'action/overlay/fg' | 'action/tool/bg' | 'action/tool/bg-selected' | 'action/tool/fg' | 'control/track-on' | 'control/track-off' | 'control/thumb' | 'selection/bg' | 'selection/fg' | 'feedback/success/bg' | 'feedback/success/fg' | 'feedback/success/border' | 'feedback/error/bg' | 'feedback/error/fg' | 'feedback/error/border' | 'feedback/warning/bg' | 'feedback/warning/fg' | 'reward/star' | 'accent/violet/bg' | 'accent/violet/strong' | 'accent/violet/fg' | 'accent/pink/bg' | 'accent/pink/strong' | 'accent/pink/fg' | 'accent/lime/bg' | 'accent/lime/strong' | 'accent/lime/fg' | 'accent/sky/bg' | 'accent/sky/strong' | 'accent/sky/fg' | 'accent/peach/bg' | 'accent/peach/strong' | 'accent/peach/fg' | 'accent/cream/bg' | 'accent/cream/strong' | 'accent/cream/fg';
 export type PaintToken = 'red' | 'orange' | 'yellow' | 'green' | 'blue' | 'purple' | 'pink' | 'brown' | 'black' | 'white';
 export type SpaceToken = '0' | '1' | '2' | '3' | '4' | '5' | '6' | '8' | '10' | '12' | '16' | '0-5';
 export type RadiusToken = 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'full';

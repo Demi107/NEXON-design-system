@@ -49,9 +49,10 @@ function acceptedNames(accepts: string[]): { names: Set<string>; text: boolean; 
 
 function checkProps(kind: 'component' | 'pattern', name: string, props: Props | undefined, path: string, issues: Issue[]) {
   if (!props) return;
+  const extra = (k: string) => (COMPONENTS.find((c) => c.name === name)?.props?.[k] as { alsoAccepts?: string[] } | undefined)?.alsoAccepts ?? [];
   for (const k of ['Icon', 'Leading glyph', 'Trailing glyph']) {
     const v = props[k];
-    if (v !== undefined && !(String(v).replace(/^Icon\//, '') in iconPaths))
+    if (v !== undefined && !(String(v).replace(/^Icon\//, '') in iconPaths) && !extra(k).includes(String(v)))
       issues.push({ level: 'error', path: `${path}.props.${k}`, rule: 'icon', message: `Unknown icon "${String(v)}" - use one of the 33 icons in components.json` });
   }
   if (kind !== 'component') return;
@@ -69,11 +70,11 @@ function labelOf(n: UINode): string {
   return String(p.Label ?? p.Title ?? '');
 }
 
-/** Counts main CTAs: Button Variant=Primary|On Brand, CTA Zone Primary action. */
+/** Counts main CTAs: Button Type=Primary (any Appearance), CTA Zone Primary action. */
 function countMainCTAs(nodes: UINode[]): number {
   let n = 0;
   for (const node of nodes) {
-    if (isComponent(node) && node.component === 'Button' && ['Primary', 'On Brand', undefined].includes(node.props?.Variant as string | undefined)) n++;
+    if (isComponent(node) && node.component === 'Button' && ['Primary', undefined].includes(node.props?.Type as string | undefined)) n++;
     if (isPattern(node) && node.pattern === 'CTA Zone') n++;
     if (isStack(node)) n += countMainCTAs(node.children);
   }
@@ -118,6 +119,7 @@ function checkNode(node: UINode, path: string, accept: ReturnType<typeof accepte
 /* ---------- Button contract rules (ai/contracts/button.json) ---------- */
 const BRAND_TEMPLATES = new Set(['Onboarding Step - Brand', 'Status - Error']);
 const PARENT_TEMPLATES = new Set(['Settings']);
+const AUTH_TEMPLATES = new Set(['Onboarding Step - Light']);
 
 function collectButtons(nodes: UINode[], path: string, out: { node: UINode & { props?: Props }; path: string }[] = []) {
   nodes.forEach((n, i) => {
@@ -139,10 +141,17 @@ function checkButtons(tree: UITree, issues: Issue[]) {
   for (const [slot, nodes] of Object.entries(tree.slots ?? {})) {
     for (const { node, path } of collectButtons(nodes, `slots.${slot}`)) {
       const props = node.props ?? {};
-      const variant = (props.Variant as string | undefined) ?? 'Primary';
-      if (brand && variant === 'Primary') issues.push({ level: 'error', path, rule: 'button-surface', message: 'Primary on bg/brand is blue on blue - use On Brand' });
-      if (!brand && variant === 'On Brand') issues.push({ level: 'error', path, rule: 'button-surface', message: 'On Brand is only for bg/brand surfaces - use Primary' });
-      if (!parent && ['Primary', 'On Brand'].includes(variant) && props.Size === 'M') issues.push({ level: 'error', path, rule: 'button-kid-size', message: 'Kid-facing main CTAs use Size L (56)' });
+      const type = (props.Type as string | undefined) ?? 'Primary';
+      const appearance = (props.Appearance as string | undefined) ?? 'Default';
+      if (type === 'Social') {
+        if (!parent && !AUTH_TEMPLATES.has(tree.template)) issues.push({ level: 'error', path, rule: 'button-social', message: 'Social sign-in buttons belong to parent areas (Auth Form, Settings) only' });
+        if (appearance === 'Inverse') issues.push({ level: 'error', path, rule: 'button-social', message: 'Social has Appearance Default only' });
+      } else {
+        if (brand && appearance === 'Default') issues.push({ level: 'error', path, rule: 'button-surface', message: `${type} Default on bg/brand is blue on blue - use Appearance Inverse` });
+        if (!brand && appearance === 'Inverse') issues.push({ level: 'error', path, rule: 'button-surface', message: 'Appearance Inverse is only for bg/brand surfaces - use Default' });
+      }
+      if (!parent && type === 'Primary' && props.Size === 'M') issues.push({ level: 'error', path, rule: 'button-kid-size', message: 'Kid-facing main CTAs use Size L (56)' });
+      if (props.State === 'Pressed' || props.State === 'Loading') issues.push({ level: 'warning', path, rule: 'button-runtime-state', message: `State ${String(props.State)} is set by the app at runtime - output Default or Disabled` });
       const glyph = (k: string) => props[`${k} icon`] === true || props[`${k} glyph`] !== undefined && props[`${k} icon`] !== false;
       if (glyph('Leading') && glyph('Trailing')) issues.push({ level: 'warning', path, rule: 'button-one-icon', message: 'Use one icon per button (leading OR trailing)' });
     }
@@ -185,7 +194,7 @@ export function validateTree(tree: UITree, ctx?: LintContext): ValidationResult 
   // One main CTA per layer: the screen layer = template's CTA Zone + any primary buttons inside slots.
   const templateHasCTA = spec.regions.some((r) => r.component === 'CTA Zone');
   const screenCTAs = (templateHasCTA ? 1 : 0) + countMainCTAs(Object.values(slots).flat());
-  if (screenCTAs > 1) issues.push({ level: 'error', path: 'slots', rule: 'one-main-cta', message: `Found ${screenCTAs} main CTAs on the screen layer - keep exactly one (use Secondary/Ghost for the rest)` });
+  if (screenCTAs > 1) issues.push({ level: 'error', path: 'slots', rule: 'one-main-cta', message: `Found ${screenCTAs} main CTAs on the screen layer - keep exactly one (use Secondary/Tertiary for the rest)` });
 
   return { valid: !issues.some((i) => i.level === 'error'), issues };
 }

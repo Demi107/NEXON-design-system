@@ -34,14 +34,16 @@ export const ButtonVariants: S = {
     <Col>
       <Button label="Primary - action blue" />
       <Button label="Secondary" variant="Secondary" />
-      <Button label="Ghost" variant="Ghost" />
+      <Button label="Tertiary" variant="Tertiary" />
+      <Button label="Continue with Apple" variant="Social" provider="apple" />
+      <Button label="Loading" loading />
       <Button label="Disabled" disabled />
-      <div style={{ background: 'var(--color-bg-brand)', padding: 16, borderRadius: 16 }}><Button label="On Brand - only on blue" variant="On Brand" fullWidth /></div>
+      <div style={{ background: 'var(--color-bg-brand)', padding: 16, borderRadius: 16 }}><Button label="Primary Inverse - only on blue" variant="Primary" appearance="Inverse" fullWidth /></div>
     </Col>
   ),
 };
 
-export const IconButtons: S = { render: () => <Row>{(['Primary', 'On Brand', 'Secondary', 'Ghost'] as const).map((v) => <IconButton key={v} icon="arrow-left" label={v} variant={v} />)}<IconButton icon="brush" label="Create" variant="Primary" size="L" /></Row> };
+export const IconButtons: S = { render: () => <Row>{(['Primary', 'Secondary', 'Tertiary'] as const).map((v) => <IconButton key={v} icon="arrow-left" label={v} variant={v} appearance="Default" />)}<IconButton icon="arrow-left" label="Back" /><IconButton icon="brush" label="Create" variant="Primary" size="L" /></Row> };
 
 export const Inputs: S = {
   render: function R() {

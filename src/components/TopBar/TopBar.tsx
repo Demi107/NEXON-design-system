@@ -19,9 +19,9 @@ export function TopBar({ title, type = 'Compact', onBack, showBack = true, actio
   const compact = type === 'Compact';
   return (
     <header className={cx('dd-top-bar', `dd-top-bar--${mod(type)}`, onBrand && 'dd-top-bar--on-brand', className)}>
-      {compact && showBack && <IconButton icon="arrow-left" label="Go back" variant="On Brand" onClick={onBack} />}
+      {compact && showBack && <IconButton icon="arrow-left" label="Go back" variant="Primary" appearance="Inverse" onClick={onBack} />}
       <h1 className={cx('dd-top-bar__title', compact ? 'dd-text-heading-lg' : 'dd-text-display-md')}>{title}</h1>
-      {action && <IconButton icon={action.icon} label={action.label} variant="Ghost" onClick={action.onClick} />}
+      {action && <IconButton icon={action.icon} label={action.label} variant="Tertiary" onClick={action.onClick} />}
     </header>
   );
 }

@@ -1,6 +1,6 @@
 {
   "estimate": "chars / 3.6",
-  "core": 2968,
+  "core": 2971,
   "index": 205,
   "perTemplate": [
     {
@@ -8,84 +8,84 @@
       "digest": 1475,
       "schema": 1850,
       "components": 8,
-      "total": 6293
+      "total": 6296
     },
     {
       "template": "Stage Overview",
       "digest": 933,
       "schema": 1432,
       "components": 4,
-      "total": 5333
+      "total": 5336
     },
     {
       "template": "Lesson",
-      "digest": 2656,
-      "schema": 2777,
+      "digest": 2757,
+      "schema": 2806,
       "components": 16,
-      "total": 8401
+      "total": 8534
     },
     {
       "template": "Lesson Result",
-      "digest": 1401,
-      "schema": 1641,
+      "digest": 1502,
+      "schema": 1669,
       "components": 6,
-      "total": 6010
+      "total": 6142
     },
     {
       "template": "Quiz",
-      "digest": 1499,
-      "schema": 1702,
+      "digest": 1600,
+      "schema": 1730,
       "components": 6,
-      "total": 6169
+      "total": 6301
     },
     {
       "template": "Onboarding Step - Brand",
-      "digest": 1248,
-      "schema": 1554,
+      "digest": 1366,
+      "schema": 1582,
       "components": 4,
-      "total": 5770
+      "total": 5919
     },
     {
       "template": "Onboarding Step - Light",
-      "digest": 1541,
-      "schema": 1664,
+      "digest": 1643,
+      "schema": 1693,
       "components": 5,
-      "total": 6173
+      "total": 6307
     },
     {
       "template": "Fullscreen Drawing",
       "digest": 458,
       "schema": 1151,
       "components": 4,
-      "total": 4577
+      "total": 4580
     },
     {
       "template": "Chat",
-      "digest": 775,
-      "schema": 1694,
+      "digest": 879,
+      "schema": 1723,
       "components": 5,
-      "total": 5437
+      "total": 5573
     },
     {
       "template": "Settings",
       "digest": 718,
       "schema": 1448,
       "components": 4,
-      "total": 5134
+      "total": 5137
     },
     {
       "template": "Status - Empty",
       "digest": 422,
       "schema": 1156,
       "components": 2,
-      "total": 4546
+      "total": 4549
     },
     {
       "template": "Status - Error",
       "digest": 255,
       "schema": 1036,
       "components": 1,
-      "total": 4259
+      "total": 4262
     }
   ]
 }

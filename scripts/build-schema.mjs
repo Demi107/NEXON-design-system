@@ -35,7 +35,7 @@ const propsFor = (c) => {
     if (p.type === 'VARIANT' && p.options) properties[k] = { enum: p.options };
     else if (p.type === 'BOOLEAN') properties[k] = { type: 'boolean' };
     else if (p.type === 'TEXT') properties[k] = { type: 'string', maxLength: k === 'Label' ? 24 : 160 };
-    else if (p.type === 'INSTANCE_SWAP') properties[k] = { $ref: '#/$defs/icon' };
+    else if (p.type === 'INSTANCE_SWAP') properties[k] = p.alsoAccepts ? { anyOf: [{ $ref: '#/$defs/icon' }, { enum: p.alsoAccepts }] } : { $ref: '#/$defs/icon' };
     else properties[k] = {};
   }
   return properties;

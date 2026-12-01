@@ -42,7 +42,7 @@ import { Lesson, PracticeCanvas, ToolDock } from '@doooodle/design-system';
 | `src/tokens/tokens.json` | W3C DTCG tokens exported from Figma variables (Primitives → Semantic → Components, plus Paint) |
 | `scripts/build-tokens.mjs` | Generates `tokens.css` (CSS variables + `.dd-text-*` classes) and `tokens.ts` (typed token names) |
 | `src/icons` | 33 icons on a 24px grid, 2px round stroke |
-| `src/components` | 30 components; props use the Figma variant names (`variant="On Brand"`, `size="L"`) |
+| `src/components` | 30 components; props mirror the Figma properties (`variant="Primary"` = Figma Type, `appearance="Inverse"`, `size="L"`) |
 | `src/patterns` | CTA Zone, Section Header, Question Block, Card Grid, Auth Form, Chat Composer, Modal Overlay |
 | `src/templates` | 12 screen templates. Every Figma **slot** is a `ReactNode` prop with the same name |
 | `src/ai` | `UIRenderer`, `validateTree()`, the JSON schema types and example trees |
@@ -72,7 +72,7 @@ import { Lesson, PracticeCanvas, ToolDock } from '@doooodle/design-system';
 ## Rules that code enforces
 
 - **Tokens only.** CSS uses `var(--color-*)`, `var(--space-*)`, `var(--radius-*)` and `.dd-text-*`; no raw hex or px in components.
-- **Brand blue roles.** `action/primary/bg` (#3454CC, white text 6.39:1) for buttons. Logo blue #4169FF only for logo, illustration and titles ≥ 24px. On a brand-blue background buttons switch to **On Brand** (black).
+- **Brand blue roles.** `action/primary/bg` (#3454CC, white text 6.39:1) for buttons. Logo blue #4169FF only for logo, illustration and titles ≥ 24px. On a brand-blue background buttons switch to **Appearance=Inverse** (black Primary, white Secondary).
 - **Kid-first.** Touch targets ≥ 48px (56 for the kid CTA), kid text ≥ 16px (instructions 20px), 14px minimum anywhere.
 - **One main CTA per layer.** Screen layer and overlay layer each get one.
 - **Never color alone.** Selected / correct / incorrect states always add an icon or text.
@@ -115,6 +115,7 @@ const result = validateTree(tree);   // { valid, issues: [{ level, path, rule, m
 | `slot-required` / `slot-min` / `slot-max` | Figma `slotSettings` (min/max children) |
 | `slot-accepts` | Each slot only takes what its `accepts` list allows |
 | `variant-value` | Variant props use valid options (`Size: "XL"` fails) |
+| `button-surface` · `button-social` · `button-runtime-state` | Appearance follows the background; Social only in parent sign-in; AI outputs State Default or Disabled only |
 | `token-only` | Text styles, spacing and colors are tokens |
 | `icon` | Icons exist in the 33-icon set |
 | `one-main-cta` | One main CTA on the screen layer |

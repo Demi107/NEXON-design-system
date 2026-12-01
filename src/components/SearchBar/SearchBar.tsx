@@ -20,9 +20,9 @@ export function SearchBar({ value, onChange, placeholder = 'Search everything', 
       <label className="dd-search__field">
         <Icon name="search" color="text/secondary" />
         <input className="dd-text-body-md dd-search__input" value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} aria-label={placeholder} />
-        {typing && <IconButton icon="close" label="Clear search" variant="Ghost" onClick={() => onChange('')} />}
+        {typing && <IconButton icon="close" label="Clear search" variant="Tertiary" onClick={() => onChange('')} />}
       </label>
-      {typing && onCancel && <Button variant="Ghost" size="M" label="Cancel" onClick={onCancel} />}
+      {typing && onCancel && <Button variant="Tertiary" size="M" label="Cancel" onClick={onCancel} />}
     </div>
   );
 }

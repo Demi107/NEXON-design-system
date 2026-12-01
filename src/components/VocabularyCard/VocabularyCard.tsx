@@ -21,7 +21,7 @@ export function VocabularyCard({ word, partOfSpeech, definition, accent = 'UK', 
     <div role="dialog" aria-label={`Word: ${word}`} className="dd-vocab">
       <div className="dd-vocab__header">
         <h3 className="dd-text-heading-lg dd-vocab__word">{word}</h3>
-        {onMore && <IconButton icon="more" label="More" variant="Ghost" onClick={onMore} />}
+        {onMore && <IconButton icon="more" label="More" variant="Tertiary" onClick={onMore} />}
       </div>
       {partOfSpeech && <span className="dd-text-body-sm dd-vocab__pos">{partOfSpeech}</span>}
       <p className="dd-text-body-md dd-vocab__def">{definition}</p>

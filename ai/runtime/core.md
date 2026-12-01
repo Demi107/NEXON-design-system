@@ -57,7 +57,7 @@ Leaderboards or ranking kids against each other · chatting or messaging other u
 |---|---|
 | Big & forgiving | Every tappable thing ≥ 48×48 (kid primary CTA = 56). No 28px buttons, no 24px back arrows. |
 | Readable before cute | Kid-facing text ≥ 16px; instructions default to `body/lg` (20px). 10px is banned; 12px `caption` is parent-only. |
-| One clear next step | Exactly one main CTA per screen, in the bottom CTA zone: `Button Variant=Primary` (brand blue) on light screens, `Variant=On Brand` (black) when the background is brand blue. |
+| One clear next step | Exactly one main CTA per screen, in the bottom CTA zone: `Button Type=Primary` (brand blue) on light screens, `Type=Primary, Appearance=Inverse` (black) when the background is brand blue. |
 | Never color alone | Selection, correctness and status always pair color with an icon or text (matters for the Magic Eye color test too). |
 | Playful but systematic | Fun comes from illustrations, mascot (Banana), motion and the accent hues - not from random hex values or tilted UI. |
 | Encourage, don't punish | Error/incorrect copy is friendly and says how to fix ("Oops! Try counting the corners"). |

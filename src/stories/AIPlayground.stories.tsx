@@ -39,5 +39,5 @@ export const Quiz: StoryObj<typeof Playground> = { args: { initial: examples.Qui
 export const Lesson: StoryObj<typeof Playground> = { args: { initial: examples.Lesson } };
 export const InvalidTree: StoryObj<typeof Playground> = {
   name: 'Invalid tree (lint demo)',
-  args: { initial: { template: 'Chat', slots: { Messages: [{ component: 'Button', props: { Label: 'Send me a really long label now please', Variant: 'Huge' } }] } } as UITree },
+  args: { initial: { template: 'Chat', slots: { Messages: [{ component: 'Button', props: { Label: 'Send me a really long label now please', Type: 'Huge' } }] } } as UITree },
 };

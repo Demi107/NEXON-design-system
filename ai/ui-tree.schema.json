@@ -262,17 +262,33 @@
                   "type": "boolean"
                 },
                 "Leading glyph": {
-                  "$ref": "#/$defs/icon"
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/icon"
+                    },
+                    {
+                      "enum": [
+                        "Logo/Apple",
+                        "Logo/Google"
+                      ]
+                    }
+                  ]
                 },
                 "Trailing glyph": {
                   "$ref": "#/$defs/icon"
                 },
-                "Variant": {
+                "Type": {
                   "enum": [
                     "Primary",
-                    "On Brand",
                     "Secondary",
-                    "Ghost"
+                    "Tertiary",
+                    "Social"
+                  ]
+                },
+                "Appearance": {
+                  "enum": [
+                    "Default",
+                    "Inverse"
                   ]
                 },
                 "Size": {
@@ -285,7 +301,8 @@
                   "enum": [
                     "Default",
                     "Pressed",
-                    "Disabled"
+                    "Disabled",
+                    "Loading"
                   ]
                 }
               },
@@ -533,12 +550,22 @@
                 "Icon": {
                   "$ref": "#/$defs/icon"
                 },
-                "Variant": {
+                "Label": {
+                  "type": "string",
+                  "maxLength": 24
+                },
+                "Type": {
                   "enum": [
                     "Primary",
-                    "On Brand",
                     "Secondary",
-                    "Ghost"
+                    "Tertiary",
+                    "Overlay"
+                  ]
+                },
+                "Appearance": {
+                  "enum": [
+                    "Default",
+                    "Inverse"
                   ]
                 },
                 "Size": {
@@ -550,7 +577,9 @@
                 "State": {
                   "enum": [
                     "Default",
-                    "Disabled"
+                    "Pressed",
+                    "Disabled",
+                    "Loading"
                   ]
                 }
               },

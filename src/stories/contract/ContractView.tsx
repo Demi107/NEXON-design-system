@@ -134,7 +134,7 @@ export const States = ({ c }: { c: Contract }) => (
   <>
     <Table head={['State', 'Figma', 'Behavior']} rows={c.states.map((s) => [<b key="n">{s.name}</b>, <Code key="f">{s.figma}</Code>, s.behavior])} />
     <h3 className="dd-doc__h3">Tokens per state</h3>
-    <Table head={['Variant', ...Object.keys(Object.values(c.stateTokens)[0])]} rows={Object.entries(c.stateTokens).map(([v, st]) => [<b key="v">{v}</b>, ...Object.values(st).map((t, i) => <div key={i}>{tokens(t)}</div>)])} />
+    <Table head={['Type', ...Object.keys(Object.values(c.stateTokens)[0])]} rows={Object.entries(c.stateTokens).map(([v, st]) => [<b key="v">{v}</b>, ...Object.values(st).map((t, i) => <div key={i}>{tokens(t)}</div>)])} />
   </>
 );
 
@@ -181,7 +181,7 @@ export const Migration = ({ c }: { c: Contract }) => c.migrationFromNexon ? (
   </>
 ) : null;
 
-export const Gaps = ({ c }: { c: Contract }) => <Table head={['Gap', 'Need', 'Proposal']} rows={c.gaps.map((g) => [<b key="i">{g.item}</b>, g.need, g.proposal])} />;
+export const Gaps = ({ c }: { c: Contract }) => c.gaps.length === 0 ? <p>No open gaps.</p> : <Table head={['Gap', 'Need', 'Proposal']} rows={c.gaps.map((g) => [<b key="i">{g.item}</b>, g.need, g.proposal])} />;
 export const Changelog = ({ c }: { c: Contract }) => <Table head={['Version', 'Date', 'Changes']} rows={c.changelog.map((l) => [<Code key="v">{l.version}</Code>, l.date, l.changes])} />;
 
 export function RawJSON({ c, path }: { c: Contract; path: string }) {

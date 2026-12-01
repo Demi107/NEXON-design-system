@@ -135,9 +135,9 @@ export function OnboardingStep({ tone = 'Brand', progress, title, body, illustra
   return (
     <Screen bg={brand ? 'brand' : 'canvas'} className={brand ? 'dd-on-brand' : undefined}>
       <div className="dd-step-bar">
-        <IconButton icon="arrow-left" label="Go back" variant="On Brand" onClick={onBack} />
+        <IconButton icon="arrow-left" label="Go back" variant="Primary" appearance="Inverse" onClick={onBack} />
         <ProgressBar size="S" value={progress} label="Onboarding progress" />
-        {onSkip && <Button variant="Ghost" size="M" label="Skip" onClick={onSkip} className="dd-step-bar__skip" />}
+        {onSkip && <Button variant="Tertiary" size="M" label="Skip" onClick={onSkip} className="dd-step-bar__skip" />}
       </div>
       <Content gap={4}>
         <h1 className="dd-text-display-lg dd-step-title">{title}</h1>

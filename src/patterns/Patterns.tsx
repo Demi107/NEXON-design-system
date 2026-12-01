@@ -17,15 +17,18 @@ export interface CTAZoneProps {
   /** Double = Secondary (left) + main (right), equal widths. */
   secondaryLabel?: string;
   onSecondary?: () => void;
-  /** Light = Primary blue on canvas; On Brand = black On Brand button on bg/brand. */
+  /** Light = Primary blue on canvas; On Brand = Primary Inverse (black) + Secondary Inverse (white) on bg/brand. */
   tone?: 'Light' | 'On Brand';
+  /** State=Loading on the main CTA (e.g. submitting a drawing). */
+  primaryLoading?: boolean;
 }
 /** Pinned bottom action area - exactly one per non-tab-root screen. */
-export function CTAZone({ primaryLabel, onPrimary, primaryDisabled, secondaryLabel, onSecondary, tone = 'Light' }: CTAZoneProps) {
+export function CTAZone({ primaryLabel, onPrimary, primaryDisabled, primaryLoading, secondaryLabel, onSecondary, tone = 'Light' }: CTAZoneProps) {
+  const appearance = tone === 'On Brand' ? 'Inverse' : 'Default';
   return (
     <div className={cx('dd-cta-zone', `dd-cta-zone--${mod(tone)}`)}>
-      {secondaryLabel && <Button variant="Secondary" label={secondaryLabel} onClick={onSecondary} fullWidth />}
-      <Button variant={tone === 'On Brand' ? 'On Brand' : 'Primary'} label={primaryLabel} onClick={onPrimary} disabled={primaryDisabled} fullWidth />
+      {secondaryLabel && <Button variant="Secondary" appearance={appearance} label={secondaryLabel} onClick={onSecondary} fullWidth />}
+      <Button variant="Primary" appearance={appearance} label={primaryLabel} onClick={onPrimary} disabled={primaryDisabled} loading={primaryLoading} fullWidth />
     </div>
   );
 }
@@ -36,7 +39,7 @@ export function SectionHeader({ title, actionLabel, onAction }: SectionHeaderPro
   return (
     <div className="dd-section-header">
       <h2 className="dd-text-heading-md">{title}</h2>
-      {actionLabel && <Button variant="Ghost" size="M" label={actionLabel} onClick={onAction} />}
+      {actionLabel && <Button variant="Tertiary" size="M" label={actionLabel} onClick={onAction} />}
     </div>
   );
 }
@@ -120,15 +123,15 @@ export function AuthForm({ type = 'Sign up', onSubmit, onSwitch, onForgot, onApp
         <Input label="Parent’s email" type="email" placeholder="name@email.com" value={v.email} error={errors.email} onChange={(e) => setV({ ...v, email: e.target.value })} />
         <Input label="Password" type={show ? 'text' : 'password'} placeholder={up ? 'At least 8 characters' : 'Your password'} value={v.password} error={errors.password}
           trailingIcon={show ? 'eye' : 'eye-off'} trailingIconLabel={show ? 'Hide password' : 'Show password'} onTrailingIconClick={() => setShow(!show)} onChange={(e) => setV({ ...v, password: e.target.value })} />
-        {!up && <div className="dd-auth__forgot"><Button variant="Ghost" size="M" label="Forgot password?" onClick={onForgot} /></div>}
+        {!up && <div className="dd-auth__forgot"><Button variant="Tertiary" size="M" label="Forgot password?" onClick={onForgot} /></div>}
       </div>
       <Button type="submit" label={up ? 'Sign up' : 'Sign in'} fullWidth />
       <div className="dd-auth__sso">
         <span className="dd-text-body-sm">Or continue with</span>
-        <Button variant="Secondary" size="M" label="Continue with Apple" fullWidth onClick={onApple} />
-        <Button variant="Secondary" size="M" label="Continue with Google" fullWidth onClick={onGoogle} />
+        <Button variant="Social" provider="apple" size="M" label="Continue with Apple" fullWidth onClick={onApple} />
+        <Button variant="Social" provider="google" size="M" label="Continue with Google" fullWidth onClick={onGoogle} />
       </div>
-      <Button variant="Ghost" size="M" label={up ? 'Already have an account? Sign in' : 'New here? Sign up'} onClick={onSwitch} />
+      <Button variant="Tertiary" size="M" label={up ? 'Already have an account? Sign in' : 'New here? Sign up'} onClick={onSwitch} />
     </form>
   );
 }
@@ -141,7 +144,7 @@ export function ChatComposer({ onSend, onVoice, onAttach, placeholder = 'Ask Ban
   const typing = text.trim().length > 0;
   return (
     <form className="dd-composer" onSubmit={(e) => { e.preventDefault(); if (typing) { onSend?.(text.trim()); setText(''); } }}>
-      <IconButton icon="plus" label="Attach a drawing" variant="Ghost" onClick={onAttach} />
+      <IconButton icon="plus" label="Attach a drawing" variant="Tertiary" onClick={onAttach} />
       <input className="dd-text-body-md dd-composer__input" value={text} placeholder={placeholder} aria-label={placeholder} onChange={(e) => setText(e.target.value)} />
       {typing ? <IconButton type="submit" icon="arrow-right" label="Send" variant="Primary" /> : <IconButton icon="mic" label="Talk to Banana" variant="Primary" onClick={onVoice} />}
     </form>

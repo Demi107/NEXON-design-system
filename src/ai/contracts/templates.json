@@ -37,7 +37,7 @@
       ],
       "rules": [
         "Exactly one per non-tab-root screen, pinned bottom",
-        "Tone follows background: Light→Primary blue, On Brand→black button",
+        "Tone follows background: Light→Primary blue, On Brand→Primary Inverse (black)",
         "Double only for a real alternative"
       ]
     },
@@ -492,7 +492,7 @@
       "regions": [
         {
           "kind": "fixed",
-          "component": "Step bar: Icon Button On Brand + Progress Bar S + Ghost Skip"
+          "component": "Step bar: Icon Button Primary Inverse + Progress Bar S + Tertiary Inverse Skip"
         },
         {
           "name": "Title & Body",

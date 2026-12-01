@@ -91,3 +91,6 @@
 .dd-doc__meta dt { font-style: normal !important; }
 .dd-doc__meta dd { margin-left: 0 !important; padding: 0 !important; }
 .dd-doc__table td b { white-space: nowrap; }
+
+.dd-doc__inverse { display: inline-flex; padding: var(--space-3); border-radius: var(--radius-lg); background: var(--color-bg-brand); }
+.dd-doc__variant-demo { flex-wrap: wrap; gap: var(--space-3); }

@@ -1,6 +1,6 @@
 # Doooodle Design System - Rules for designers & AI generators
 
-> Version 1.7.0 · Source of truth for visuals: Figma file `Nv6JODgBtGSMimdioqHIWN`. Source of truth for everything written: this repo (`ai/`). If this document and Figma disagree, Figma wins; update this file.
+> Version 1.8.0 · Source of truth for visuals: Figma file `Nv6JODgBtGSMimdioqHIWN`. Source of truth for everything written: this repo (`ai/`). If this document and Figma disagree, Figma wins; update this file.
 > Readable on Storybook: **Docs / Design system**. Copies elsewhere (claude.ai Project) are mirrors of this file.
 
 ---
@@ -40,7 +40,7 @@
 |---|---|
 | **Big & forgiving** | Every tappable thing ≥ 48×48 (kid primary CTA = 56). No 28px buttons, no 24px back arrows. |
 | **Readable before cute** | Kid-facing text ≥ 16px; instructions default to `body/lg` (20px). 10px is banned; 12px `caption` is parent-only. |
-| **One clear next step** | Exactly one main CTA per screen, in the bottom CTA zone: `Button Variant=Primary` (brand blue) on light screens, `Variant=On Brand` (black) when the background is brand blue. |
+| **One clear next step** | Exactly one main CTA per screen, in the bottom CTA zone: `Button Type=Primary` (brand blue) on light screens, `Type=Primary, Appearance=Inverse` (black) when the background is brand blue. |
 | **Never color alone** | Selection, correctness and status always pair color with an icon or text (matters for the Magic Eye color test too). |
 | **Playful but systematic** | Fun comes from illustrations, mascot (Banana), motion and the accent hues - not from random hex values or tilted UI. |
 | **Encourage, don't punish** | Error/incorrect copy is friendly and says how to fix ("Oops! Try counting the corners"). |
@@ -66,7 +66,7 @@ Figma collections: `Primitives` (77) · `Color` (66, mode Light) · `Spacing` (1
 |---|---|---|
 | `bg/*` | canvas, surface, surface-raised, sunken, brand, brand-subtle, inverse, overlay | Screen = `bg/canvas` (warm paper). Cards/inputs = `bg/surface`. Dialogs = `bg/surface-raised`. Brand hero screens = `bg/brand` (blue/600, white text passes AA at all sizes). |
 | `text/*` | primary, secondary, tertiary, disabled, brand, brand-display, on-brand, on-inverse, on-inverse-subtle | `text/brand` for links/body; `text/brand-display` (blue/500) **only ≥ 24px**. |
-| `action/*` | primary (blue/600 → pressed blue/700), on-brand (neutral/900 → 800), secondary, disabled | Buttons only. **Primary = brand blue** (matches the logo). **On-brand = black**, used only when the button sits on `bg/brand`, so it never disappears blue-on-blue. |
+| `action/*` | primary (blue/600 → pressed blue/700), on-brand (neutral/900 → 800, = Primary Inverse), secondary (white + blue/500 border), secondary-inverse, tertiary (blue/50), tertiary-inverse, overlay (60% dark), tool (pink/100 → selected pink/300), disabled | Buttons only. **Primary = brand blue** (matches the logo). **Inverse appearance** (black Primary, white Secondary, white-text Tertiary) only on `bg/brand`, so nothing disappears blue-on-blue. |
 | `selection/*`, `border/selected` | pink | Selected Chip / Answer Option. |
 | `feedback/*` | success, error, warning (bg, fg, border) | Correct/incorrect, banners, input errors. |
 | `accent/{violet,pink,lime,sky,peach,cream}/{bg,strong,fg}` | category hues | Lesson cards, category tags, illustration backdrops. One hue per category. |
@@ -147,7 +147,7 @@ Rules: no font sizes outside this table; no Plus Jakarta Sans; max line length ~
 Screen types:
 - **Tab root** (Home, Lessons, Gallery, Me): Top Bar `Large title` + Bottom Nav.
 - **Inner / flow** (lesson, settings detail): Top Bar `Compact` (back) + CTA zone, no Bottom Nav.
-- **Brand / onboarding**: `bg/brand` background, text `text/on-brand`, back = `Icon Button On Brand`, CTA = `Button On Brand` (black). Never put a Primary (blue) button on a blue background.
+- **Brand / onboarding**: `bg/brand` background, text `text/on-brand`, back = `Icon Button Primary Inverse`, CTA = `Button Primary Inverse` (black), other buttons `Appearance=Inverse`. Never put an `Appearance=Default` button on a blue background.
 - **Lesson practice**: Top Bar Compact → Progress Bar S → Lesson Picker → Tabs → instruction (`body/lg`) → Practice Canvas → Tool Dock Expanded → Button Primary L "Submit". Gap space/5. Screen scrolls; CTA stays reachable.
 - **Fullscreen drawing**: no Top Bar/Nav; full-bleed canvas with floating Tool Buttons (Icon only) for Timer/Magic Lens/Undo/Ask Banana/Camera, and Tool Dock Collapsed bottom-left.
 
@@ -160,6 +160,9 @@ Is it tappable?
 ├─ No → text style | Tag (status/category) | Progress Bar
 └─ Yes
    ├─ Performs an action? → Button (text) | Icon Button (icon-only, familiar action)
+   │    ├─ Emphasis → Type: Primary (one per layer) | Secondary | Tertiary | Social (parent sign-in)
+   │    └─ Background → Appearance: Default (light) | Inverse (bg/brand)
+   ├─ Acts directly on the drawing (tool, mode, undo)? → Tool Button
    ├─ Chooses among options?
    │    ├─ Quiz/test answer with right/wrong → Answer Option
    │    ├─ Short options, topics, emotions, filters → Chip
@@ -218,7 +221,7 @@ Full contracts (props, variants, tokens, do/don't) live in `components.json` and
 Tokens → Components (30) → Patterns (7) → Templates (12) → Screens
 ```
 
-**Patterns** (Figma page 🧱 Patterns, real components): `CTA Zone` · `Section Header` · `Question Block` · `Card Grid` · `Auth Form` · `Chat Composer` · `Modal Overlay`. Each encodes a composition rule (e.g. CTA Zone = one main CTA + Primary/On Brand by background).
+**Patterns** (Figma page 🧱 Patterns, real components): `CTA Zone` · `Section Header` · `Question Block` · `Card Grid` · `Auth Form` · `Chat Composer` · `Modal Overlay`. Each encodes a composition rule (e.g. CTA Zone = one main CTA + Appearance Default/Inverse by background).
 
 **Templates** (Figma page 📐 Templates, components with native slots): `Tab Root` · `Stage Overview` · `Lesson` · `Lesson Result` · `Quiz` · `Onboarding Step - Brand` · `Onboarding Step - Light` · `Fullscreen Drawing` · `Chat` · `Settings` · `Status - Empty` · `Status - Error`.
 - **Fixed regions** are exposed nested instances (Top Bar, CTA Zone, Tabs, Bottom Nav, Composer…) - edit them from the instance panel.
@@ -409,8 +412,8 @@ Node kinds inside slots: `pattern`, `component` (name + props exactly as in the 
 - [ ] Screen is an INSTANCE of one template in `templates.json` (not a detached copy); every fixed region kept; slot contents are in that slot's `accepts`; all slots report `limitViolations: []`.
 - [ ] Only components/patterns from the JSON contracts; no detached instances.
 - [ ] No raw hex / px; all fills, strokes, gaps, paddings, radii bound to tokens.
-- [ ] Exactly one main CTA **per layer** (screen layer, and each overlay layer such as Dialog or Vocabulary Card): `Primary` on light backgrounds, `On Brand` on `bg/brand` (0 allowed on tab roots).
-- [ ] No blue-on-blue: `Primary` never on `bg/brand`; `On Brand` never on light backgrounds.
+- [ ] Exactly one main CTA **per layer** (screen layer, and each overlay layer such as Dialog or Vocabulary Card): `Type=Primary`, `Appearance` Default on light backgrounds and Inverse on `bg/brand` (0 allowed on tab roots).
+- [ ] No blue-on-blue: `Appearance=Default` buttons never on `bg/brand`; `Appearance=Inverse` never on light backgrounds (exception: Icon Button Primary Inverse is the brand back/next button on light screens).
 - [ ] Every tappable element ≥ 48×48; kid-facing primary CTA uses Size L.
 - [ ] No text < 16px for kid-facing content; `caption` only in parent areas.
 - [ ] Every text/background pair is a documented token pair (§2.1) → AA guaranteed.
@@ -425,7 +428,7 @@ Node kinds inside slots: `pattern`, `component` (name + props exactly as in the 
 
 | Legacy (in current screens) | Use now |
 |---|---|
-| Primary Button, Secondary Button, Button, Small Button (28px), Couple Button | **Button** (Variant × Size L/M × State) |
+| Primary Button, Secondary Button, Button, Small Button (28px), Couple Button | **Button** (Type × Appearance × Size L/M × State) |
 | arrow-circle-left/right (≈28px) | **Icon Button** M |
 | Input Field, Input field, .Input, .Label, Search box field | **Input** |
 | Topic tag, Chip/Emotion Day, Gategory, Tab (as filter) | **Chip** |
@@ -477,5 +480,6 @@ Node kinds inside slots: `pattern`, `component` (name + props exactly as in the 
 - **Component contracts:** `ai/contracts/<component>.json` is the single source per component (Button v1.0 first, structured after the NEXON Notion Button doc). Storybook renders it as `Components/<Name>/Contract` for humans; the Claude prompt builder includes all contracts automatically; contract rules marked `validateTree` are enforced in code (Button: one-main-cta, button-surface, button-kid-size, button-one-icon, kid-copy).
 - **Runtime bundle (token budget):** the model never reads code or full docs. `scripts/build-runtime.mjs` compiles `<!-- ai:runtime -->` blocks of the rule docs (core incl. product context, ~3k tokens, cached) + one digest per template with only its allowed components + a per-template schema into `ai/runtime/bundle.json`. Requests are ~4.3k-8.4k tokens (was ~23k). Known screens map `screenIntent` → template; free prompts use a ~300-token router call first; failed lint gets one repair round. Rule: write for people in the source files, mark what the model needs, never hand-edit `ai/runtime/`.
 - **Product context, actions, examples (DRAFT 2026-11-30):** `ai/product-context.md` (what the product is / is not, glossary, conflicts), `ai/screen-rules.json` (32 app actions + per-template intents, composition rules, allowed actions), `ai/examples/*.json` (one golden example per template). Every interactive element must carry an allowed action (validateTree: action-required/unknown/not-allowed/params), so AI screens have no dead buttons or invented features. Open conflicts: Competition (real kid photos), social notifications, Learning with Friends.
+- **Button v2 (2026-12-01):** Figma spec "Components - buttons". Button = Type (Primary, Secondary, Tertiary, Social) × Appearance (Default, Inverse) × Size (L, M) × State (Default, Pressed, Disabled, Loading); Icon Button keeps its own component with the same names plus Type=Overlay (32/40 plate in a 48/56 tap area); Tool Button stays separate (acts on the drawing, pink `action/tool/*`). On Brand → Primary Inverse, Ghost → Tertiary. Contract `ai/contracts/button.json` v2.0.0; lint rules button-surface (by Appearance), button-social, button-runtime-state.
 - **Guardrails (v1.1):** `checkInput(prompt)` before the model (escalate / redirect / ok); `lintScreen(tree, context)` after it = `validateTree` (design + meaning: one correct answer, tab matches activity and CTA, ids and facts from context) + `checkContent` (sentence length by reading level, no links or personal info). Rules that need judgement (tone, helpful hints, correct facts) stay with weekly human review.
 - **Open:** platform (code is React web; native app needs a port of components), parent escalation flow, moderation provider, age bands, locales.

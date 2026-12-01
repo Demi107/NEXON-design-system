@@ -12,9 +12,12 @@ const meta: Meta<typeof Button> = {
   title: 'Components/Button',
   component: Button,
   parameters: { layout: 'padded' },
-  args: { label: 'Next lesson', variant: 'Primary', size: 'L' },
+  args: { label: 'Next lesson', variant: 'Primary', appearance: 'Default', size: 'L', provider: 'apple', loading: false },
   argTypes: {
-    variant: { control: 'inline-radio', options: ['Primary', 'On Brand', 'Secondary', 'Ghost'], description: 'Primary = action blue on light surfaces. On Brand = black, only on bg/brand.' },
+    variant: { name: 'Type (variant)', control: 'inline-radio', options: ['Primary', 'Secondary', 'Tertiary', 'Social'], description: 'Figma Type. Primary = the one main CTA · Secondary = outline alternative · Tertiary = low emphasis · Social = Apple/Google sign-in (parent Auth Form)' },
+    appearance: { control: 'inline-radio', options: ['Default', 'Inverse'], description: 'Default on light · Inverse only on bg/brand (the stage turns blue)' },
+    provider: { control: 'inline-radio', options: ['apple', 'google'], description: 'Social only', if: { arg: 'variant', eq: 'Social' } },
+    loading: { control: 'boolean', description: 'State=Loading: spinner, width kept, taps blocked' },
     size: { control: 'inline-radio', options: ['L', 'M'], description: 'L 56 (kid-facing, every main CTA) · M 48 (parent areas)' },
     label: { control: 'text', description: 'Verb first, ≤ 3 words' },
     leadingIcon: { control: 'select', options: [undefined, 'arrow-left', 'camera', 'star', 'sparkle', 'plus'] },
@@ -28,7 +31,7 @@ type S = StoryObj<typeof Button>;
 
 export const Playground: S = {
   render: (args) => (
-    <div className={`dd-doc__stage ${args.variant === 'On Brand' ? 'dd-doc__stage--brand' : ''}`} style={{ width: 393 }}>
+    <div className={`dd-doc__stage ${args.appearance === 'Inverse' && args.variant !== 'Social' ? 'dd-doc__stage--brand' : ''}`} style={{ width: 393 }}>
       <Button {...args} />
     </div>
   ),
@@ -61,10 +64,14 @@ export const Variants: S = {
   parameters: { controls: { disable: true } },
   render: () => (
     <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
-      <Demo caption="Primary · light surfaces"><Button label="Next" /></Demo>
-      <Demo brand caption="On Brand · bg/brand only"><Button variant="On Brand" label="Let's go!" /></Demo>
-      <Demo caption="Secondary"><Button variant="Secondary" label="Save" /></Demo>
-      <Demo caption="Ghost"><Button variant="Ghost" label="Skip" /></Demo>
+      <Demo caption="Primary"><Button label="Next" /></Demo>
+      <Demo brand caption="Primary · Inverse (bg/brand only)"><Button appearance="Inverse" label="Let's go!" /></Demo>
+      <Demo caption="Secondary"><Button variant="Secondary" label="Leave" /></Demo>
+      <Demo brand caption="Secondary · Inverse"><Button variant="Secondary" appearance="Inverse" label="Leave" /></Demo>
+      <Demo caption="Tertiary"><Button variant="Tertiary" label="Skip" /></Demo>
+      <Demo brand caption="Tertiary · Inverse"><Button variant="Tertiary" appearance="Inverse" label="Skip" /></Demo>
+      <Demo caption="Social · parent Auth Form"><Button variant="Social" provider="apple" label="Continue with Apple" size="M" /></Demo>
+      <Demo caption="Social · Google"><Button variant="Social" provider="google" label="Continue with Google" size="M" /></Demo>
     </div>
   ),
 };
@@ -84,7 +91,7 @@ export const IconConfigurations: S = {
   render: () => (
     <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
       <Demo caption="None (default)"><Button label="Check" /></Demo>
-      <Demo caption="Leading · provider / verb"><Button variant="Secondary" label="Take a photo" leadingIcon="camera" /></Demo>
+      <Demo caption="Leading · reinforces the verb"><Button variant="Secondary" label="Take a photo" leadingIcon="camera" /></Demo>
       <Demo caption="Trailing · next step"><Button label="Next" trailingIcon="arrow-right" /></Demo>
     </div>
   ),
@@ -96,16 +103,17 @@ export const States: S = {
   render: () => {
     const pressed = (v: string) => ({ background: `var(--color-${v})` });
     return (
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, auto)', gap: 16, justifyContent: 'start' }}>
-        {(['Primary', 'On Brand', 'Secondary', 'Ghost'] as const).map((v) => {
-          const brand = v === 'On Brand';
-          const pt = { Primary: 'action-primary-bg-pressed', 'On Brand': 'action-on-brand-bg-pressed', Secondary: 'action-secondary-bg-pressed', Ghost: 'bg-brand-subtle' }[v];
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, auto)', gap: 16, justifyContent: 'start' }}>
+        {([['Primary', 'Default'], ['Primary', 'Inverse'], ['Secondary', 'Default'], ['Secondary', 'Inverse'], ['Tertiary', 'Default'], ['Tertiary', 'Inverse']] as const).map(([v, a]) => {
+          const brand = a === 'Inverse';
+          const pt = { Primary: brand ? 'action-on-brand-bg-pressed' : 'action-primary-bg-pressed', Secondary: brand ? 'action-secondary-inverse-bg-pressed' : 'action-secondary-bg-pressed', Tertiary: brand ? 'action-tertiary-inverse-bg-pressed' : 'action-tertiary-bg-pressed' }[v];
           return (
-            <div key={v} style={{ display: 'contents' }}>
-              <Demo brand={brand} caption={`${v} · Default`}><Button variant={v} label="Next" /></Demo>
-              <Demo brand={brand} caption="Pressed"><Button variant={v} label="Next" style={pressed(pt)} /></Demo>
-              <Demo brand={brand} caption="Focus (keyboard)"><Button variant={v} label="Next" style={{ outline: `2px solid var(--color-${brand ? 'text-on-brand' : 'border-focus'})`, outlineOffset: 2 }} /></Demo>
-              <Demo brand={brand} caption="Disabled"><Button variant={v} label="Next" disabled /></Demo>
+            <div key={v + a} style={{ display: 'contents' }}>
+              <Demo brand={brand} caption={`${v} · ${a}`}><Button variant={v} appearance={a} label="Next" /></Demo>
+              <Demo brand={brand} caption="Pressed"><Button variant={v} appearance={a} label="Next" style={pressed(pt)} /></Demo>
+              <Demo brand={brand} caption="Focus (keyboard)"><Button variant={v} appearance={a} label="Next" style={{ outline: `2px solid var(--color-${brand ? 'text-on-brand' : 'border-focus'})`, outlineOffset: 2 }} /></Demo>
+              <Demo brand={brand} caption="Disabled"><Button variant={v} appearance={a} label="Next" disabled /></Demo>
+              <Demo brand={brand} caption="Loading"><Button variant={v} appearance={a} label="Next" loading /></Demo>
             </div>
           );
         })}
@@ -119,7 +127,7 @@ export const Groups: S = {
   render: () => (
     <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', alignItems: 'flex-start' }}>
       <div className="dd-doc__stage-col"><div className="dd-doc__phone"><div className="dd-doc__phone-body">Lesson result</div><CTAZone primaryLabel="Next lesson" secondaryLabel="Save" /></div><div className="dd-doc__caption">CTA Zone · Secondary left, Primary right</div></div>
-      <div className="dd-doc__stage-col"><div className="dd-doc__phone dd-doc__phone--brand"><div className="dd-doc__phone-body">Onboarding</div><CTAZone tone="On Brand" primaryLabel="Let's go!" /></div><div className="dd-doc__caption">Brand screen · On Brand</div></div>
+      <div className="dd-doc__stage-col"><div className="dd-doc__phone dd-doc__phone--brand"><div className="dd-doc__phone-body">Onboarding</div><CTAZone tone="On Brand" primaryLabel="Let's go!" /></div><div className="dd-doc__caption">Brand screen · Primary Inverse</div></div>
     </div>
   ),
 };
@@ -128,13 +136,13 @@ export const Groups: S = {
 interface Case { title: string; rule: string; good: UITree; bad: UITree; goodView: React.ReactNode; badView: React.ReactNode; brandGood?: boolean; brandBad?: boolean }
 const brandStep = (tone: 'Light' | 'On Brand'): UITree => ({ template: 'Onboarding Step - Brand', fixed: { 'CTA Zone': { Tone: tone, 'Primary action': { Label: "Let's go!" } } }, slots: { Illustration: [{ slot: 'mascot' }] } });
 const quiz = (tone: 'Light' | 'On Brand', extra: UINode[] = []): UITree => ({ ...examples.quizExample, fixed: { ...examples.quizExample.fixed, 'CTA Zone': { Tone: tone, 'Primary action': { Label: 'Check' } } }, slots: { Question: [...examples.quizExample.slots!.Question, ...extra] } });
-const section = (label: string): UITree => ({ template: 'Tab Root', slots: { Sections: [{ component: 'Button', props: { Variant: 'Ghost', Label: label } }] } });
+const section = (label: string): UITree => ({ template: 'Tab Root', slots: { Sections: [{ component: 'Button', props: { Type: 'Tertiary', Label: label } }] } });
 
 const CASES: Case[] = [
   { title: 'Light screen', rule: 'button-surface', good: quiz('Light'), bad: quiz('On Brand'), goodView: <CTAZone primaryLabel="Check" />, badView: <CTAZone tone="On Brand" primaryLabel="Check" /> },
   { title: 'Brand screen', rule: 'button-surface', good: brandStep('On Brand'), bad: brandStep('Light'), goodView: <CTAZone tone="On Brand" primaryLabel="Let's go!" />, badView: <CTAZone primaryLabel="Let's go!" />, brandGood: true, brandBad: true },
-  { title: 'One main CTA', rule: 'one-main-cta', good: quiz('Light'), bad: quiz('Light', [{ component: 'Button', props: { Variant: 'Primary', Label: 'Skip' } }]), goodView: <><div style={{ padding: '0 20px' }}><Button variant="Ghost" label="Skip" /></div><CTAZone primaryLabel="Check" /></>, badView: <><div style={{ padding: '0 20px' }}><Button label="Skip" fullWidth /></div><CTAZone primaryLabel="Check" /></> },
-  { title: 'Label length', rule: 'kid-copy', good: section('See all'), bad: section('Go to the next lesson now'), goodView: <div style={{ padding: 20 }}><Button variant="Ghost" label="See all" /></div>, badView: <div style={{ padding: 20 }}><Button variant="Ghost" label="Go to the next lesson now" /></div> },
+  { title: 'One main CTA', rule: 'one-main-cta', good: quiz('Light'), bad: quiz('Light', [{ component: 'Button', props: { Type: 'Primary', Label: 'Skip' } }]), goodView: <><div style={{ padding: '0 20px' }}><Button variant="Tertiary" label="Skip" /></div><CTAZone primaryLabel="Check" /></>, badView: <><div style={{ padding: '0 20px' }}><Button label="Skip" fullWidth /></div><CTAZone primaryLabel="Check" /></> },
+  { title: 'Label length', rule: 'kid-copy', good: section('See all'), bad: section('Go to the next lesson now'), goodView: <div style={{ padding: 20 }}><Button variant="Tertiary" label="See all" /></div>, badView: <div style={{ padding: 20 }}><Button variant="Tertiary" label="Go to the next lesson now" /></div> },
 ];
 
 function Verdict({ tree, rule, expectPass }: { tree: UITree; rule: string; expectPass: boolean }) {

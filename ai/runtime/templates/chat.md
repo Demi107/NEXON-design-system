@@ -28,10 +28,10 @@ Use: Kid: right, pink · AI: left with avatar + name · AI thinking: streaming p
 Don't: Raw markdown · Bubbles wider than 75%
 
 ### Icon Button
-Circular icon-only action.
-Props: Icon: Icon/<name> · Variant: Primary|On Brand|Secondary|Ghost (=Primary) · Size: L|M (=L) · State: Default|Disabled (=Default)
-Use: Primary (blue) L: Create FAB / main icon action · On Brand (black) M: back/next & Top Bar back; any icon action on bg/brand · Secondary: drawing tools (camera, zoom) · Ghost: bell/search in Top Bar
-Don't: Icon-only for unfamiliar actions · Sizes below 48 · Primary on bg/brand
+Circular icon-only action (familiar icons only).
+Props: Icon: Icon/<name> · Label: text · Type: Primary|Secondary|Tertiary|Overlay (=Primary) · Appearance: Default|Inverse (=Default) · Size: L|M (=L) · State: Default|Pressed|Disabled|Loading (=Default)
+Use: Primary Default L: Create FAB / main icon action · Primary Inverse (black) M: back/next and Top Bar back - the brand navigation style, allowed on light screens and on bg/brand · Secondary: outline icon action on light screens · Tertiary: soft low-emphasis actions (share, more, close, clear search) · Overlay: on photos/artwork (download, expand) - dark plate inside a 48px tap area
+Don't: Icon-only for unfamiliar actions (use Button with a label) · Sizes below 48 · Primary Default on bg/brand · Canvas tools (use Tool Button) · Overlay on plain backgrounds
 
 ### Input
 Single-line text entry with persistent label.

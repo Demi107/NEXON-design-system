@@ -22,7 +22,7 @@ export function EmptyState({ tone = 'Light', title, body, illustration, actionLa
       <div className="dd-empty__art">{illustration ?? <Icon name="search" size={56} />}</div>
       <h2 className="dd-text-heading-lg dd-empty__title">{title}</h2>
       {body && <p className="dd-text-body-md dd-empty__body">{body}</p>}
-      {actionLabel && <Button variant={onBrand ? 'On Brand' : 'Primary'} label={actionLabel} onClick={onAction} fullWidth />}
+      {actionLabel && <Button appearance={onBrand ? 'Inverse' : 'Default'} label={actionLabel} onClick={onAction} fullWidth />}
     </div>
   );
 }

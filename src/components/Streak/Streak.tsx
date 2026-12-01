@@ -42,7 +42,7 @@ export function StreakCard({ title, value, progress, body, timeLeft, points, hue
         {timeLeft && <Tag tone="Violet" label={timeLeft} />}
         {points !== undefined && <Tag tone="Warning" label={String(points)} leadingIcon="star" />}
         <span className="dd-streak__spacer" />
-        {onGo && <IconButton icon="arrow-right" label={`Open ${title}`} variant="On Brand" onClick={onGo} />}
+        {onGo && <IconButton icon="arrow-right" label={`Open ${title}`} variant="Primary" appearance="Inverse" onClick={onGo} />}
       </div>
     </section>
   );
