@@ -49,7 +49,7 @@ import { Lesson, PracticeCanvas, ToolDock } from '@doooodle/design-system';
 | `ai/product-context.md` | What Doooodle is: navigation, learning structure, glossary, what is NOT in the product (DRAFT from Figma) |
 | `ai/screen-rules.json` | Action catalog (what buttons and cards may do) + per-template intents and composition rules (DRAFT) |
 | `ai/examples/*.json` | One golden example per template: few-shot for the model, fixtures for tests and stories |
-| `ai/contracts/*.json` | Component contracts, one per component (30). Rendered for humans in Storybook (**Contracts**); only each contract's short `ai` block goes into the runtime prompt |
+| `ai/contracts/*.json` | Component contracts, one per component (30). Rendered for humans in Storybook (Components/<Name>/Contract); only each contract's short `ai` block goes into the runtime prompt |
 | `ai/` | Machine-readable contracts: `design-system.md` (UI rules), `content-rules.md` (Banana voice, copy, child safety), `ui-tree.schema.json` (structured output schema), `tokens.json`, `components.json`, `templates.json` |
 
 ### Templates and slots (Figma ⇄ code)
