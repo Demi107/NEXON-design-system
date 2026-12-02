@@ -1,4 +1,4 @@
-import{j as e}from"./jsx-runtime-DiklIkkE.js";import{useMDXComponents as s}from"./react-ChEI-nsM.js";import{M as o,e as r}from"./index-BPhmJDkr.js";import"./index-DRjF_FHU.js";import"./iframe-B4Hxd64u.js";import"./index--7AeRQkE.js";import"./index-D-Mha1DF.js";import"./index-Bhqu_tAV.js";const i=`# Doooodle AI Content Rules
+import{j as e}from"./jsx-runtime-DiklIkkE.js";import{useMDXComponents as s}from"./react-ChEI-nsM.js";import{M as o,e as r}from"./index-BRy61t8P.js";import"./index-DRjF_FHU.js";import"./iframe-ChZvfI88.js";import"./index--7AeRQkE.js";import"./index-D-Mha1DF.js";import"./index-Bhqu_tAV.js";const i=`# Doooodle AI Content Rules
 
 > Version 1.1.0 · Companion to \`design-system.md\` (UI rules) · Audience: kids 4-10 (primary), parents (settings, account).
 > \`design-system.md\` decides **which UI** the AI may build. This file decides **what the AI may say and do** inside that UI.

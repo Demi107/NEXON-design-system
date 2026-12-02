@@ -1,4 +1,4 @@
-import{j as e}from"./jsx-runtime-DiklIkkE.js";import{useMDXComponents as o}from"./react-ChEI-nsM.js";import{M as s,e as i}from"./index-BPhmJDkr.js";import"./index-DRjF_FHU.js";import"./iframe-B4Hxd64u.js";import"./index--7AeRQkE.js";import"./index-D-Mha1DF.js";import"./index-Bhqu_tAV.js";const r=`# Doooodle Product Context
+import{j as e}from"./jsx-runtime-DiklIkkE.js";import{useMDXComponents as o}from"./react-ChEI-nsM.js";import{M as s,e as i}from"./index-BRy61t8P.js";import"./index-DRjF_FHU.js";import"./iframe-ChZvfI88.js";import"./index--7AeRQkE.js";import"./index-D-Mha1DF.js";import"./index-Bhqu_tAV.js";const r=`# Doooodle Product Context
 
 > Version 0.1.0 · **DRAFT** drafted from the Figma screens (Page 1: Onboarding, MiniGame, Home & Main pages, Details) on 2026-11-30. Needs confirmation from product.
 > Companion to \`design-system.md\` (UI), \`content-rules.md\` (words, safety) and \`screen-rules.json\` (actions and per-screen rules).
