@@ -38,35 +38,38 @@ Rules: Title ≤ 3 words · Gap to content space/3; between sections space/6
 ### Bottom Nav
 App navigation on tab-root screens.
 Props: 
-Use: Home, Lessons, Create (FAB), Gallery, Me
-Don't: Showing during lessons, practice or fullscreen drawing · Icon-only items
+Use: Tab Root fixed region: set active.
+Rules: active ∈ Home|Lessons|Gallery|Me.
 
 ### Chip
 Selectable pill for single/multi choice among short options.
 Props: Label: text · Leading icon: bool · Leading glyph: Icon/<name> · Size: L|M (=L) · State: Default|Selected|Disabled (=Default)
-Use: Emotion check-in · Favourite topics · Filters / categories
-Don't: Navigation or actions · Non-interactive labels (use Tag) · Random colors per chip
+Use: Short choices: moods, topics, filters. Wrap stack, one Size per group; set_mood / set_topic when the choice is saved.
+Avoid: Actions (Button), labels nobody taps (Tag), quiz answers (Answer Option).
+Rules: Selected shows a check, max 3 words.
 
 ### Lesson Card
 Entry point to a stage or lesson.
 Props: Title: text · Meta: text · Layout: Vertical|Horizontal (=Vertical) · State: In progress|Locked|Completed (=In progress)
-Use: Vertical: 2-col grid (170 wide) · Horizontal: list rows
-Don't: Mixing hues inside one card · Opacity on locked text
+Use: Stage Overview Lessons slot; stages via Card Grid.
+Avoid: Invented lessons; mixed hues in one stage.
+Rules: Stage hue for all its lessons. · Ids, titles, progress from context.
 
 ### Search Bar
 Search in Gallery, Lessons, chat history.
 Props: Query: text · State: Empty|Typing (=Empty)
-Use: Empty: placeholder · Typing: focus ring + Clear (48px) + Cancel
-Don't: 16px clear icons · Placeholder as the only instruction for kids
+Use: Tab Root sections (Gallery, Lessons).
 
 ### Streak Card
 Daily goal / streak summary.
 Props: Hue: text
-Use: Stack vertically gap space/3 · One hue per goal type (Today=sky, Practice=pink, Vocabulary=lime)
-Don't: Points without star icon · Body > 2 lines
+Use: Tab Root sections (daily goal).
+Avoid: Invented points; nagging copy.
+Rules: Numbers from context; points with star.
 
 ### Top Bar
 Screen header.
 Props: Title: text · Show back: bool · Show action: bool · Type: Compact|Large title (=Compact)
-Use: Compact: inner screens (back + title) · Large title: tab-root screens
-Don't: Pairing with another header component · Titles >1 line
+Use: Fixed region: set Title (and Type).
+Avoid: Long titles.
+Rules: Title ≤ 3 words; names from context only.

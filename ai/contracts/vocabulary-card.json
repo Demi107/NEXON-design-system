@@ -1,0 +1,267 @@
+{
+  "$contract": "doooodle.component-contract/1",
+  "component": "Vocabulary Card",
+  "status": "In review",
+  "version": "1.0.0",
+  "updated": "2026-12-02",
+  "figma": {
+    "file": "Nv6JODgBtGSMimdioqHIWN",
+    "componentSet": "Vocabulary Card",
+    "nodeId": "5026:638",
+    "componentKey": "94298f35174f12de77bffaeac32fe24b07724fd8",
+    "variantCount": 2,
+    "boundTokens": [
+      "accent/pink/bg",
+      "accent/pink/fg",
+      "action/primary/bg",
+      "action/secondary/bg",
+      "action/secondary/border",
+      "action/tertiary/bg",
+      "radius/full",
+      "radius/xl",
+      "size/control-md",
+      "space/0",
+      "space/2",
+      "space/4",
+      "space/6",
+      "text/primary",
+      "text/secondary"
+    ]
+  },
+  "code": {
+    "import": "import { VocabularyCard } from '@doooodle/design-system'",
+    "export": "VocabularyCard",
+    "source": "src/components/VocabularyCard/VocabularyCard.tsx"
+  },
+  "appliesTo": "Doooodle iOS app (393 × 852), kids 4-10 and parent areas. Light mode.",
+  "overview": {
+    "summary": "Word card that pops over a lesson when a kid taps a highlighted word.",
+    "principle": "One word, one kid-level definition (≤ 15 words), one card at a time.",
+    "whyItMatters": "Short definitions and audio help early readers learn lesson words in place.",
+    "useWhen": [
+      "Tapped vocabulary word in an instruction."
+    ],
+    "notFor": [
+      {
+        "need": "Confirmations",
+        "use": "Dialog"
+      }
+    ]
+  },
+  "anatomy": [
+    {
+      "part": "Word",
+      "required": true,
+      "description": "heading/lg.",
+      "tokens": [
+        "text/primary"
+      ]
+    },
+    {
+      "part": "Part of speech",
+      "required": false,
+      "description": "body/sm.",
+      "tokens": [
+        "text/secondary"
+      ]
+    },
+    {
+      "part": "Definition",
+      "required": true,
+      "description": "body/md, ≤ 15 words.",
+      "tokens": [
+        "text/primary"
+      ]
+    },
+    {
+      "part": "Pronunciation",
+      "required": false,
+      "description": "Accent + IPA + Play Icon Button.",
+      "tokens": []
+    },
+    {
+      "part": "Save",
+      "required": true,
+      "description": "Primary 'Save word' / Secondary 'Saved'.",
+      "tokens": [
+        "action/*"
+      ]
+    }
+  ],
+  "props": {
+    "word": {
+      "figma": "Word",
+      "type": "string",
+      "required": true
+    },
+    "partOfSpeech": {
+      "figma": "Part of speech",
+      "type": "string"
+    },
+    "definition": {
+      "figma": "Definition",
+      "type": "string",
+      "required": true
+    },
+    "ipa": {
+      "figma": "IPA",
+      "type": "string"
+    },
+    "saved": {
+      "figma": "State=Saved",
+      "type": "boolean"
+    }
+  },
+  "figmaProps": {
+    "Word": {
+      "type": "TEXT"
+    },
+    "Part of speech": {
+      "type": "TEXT"
+    },
+    "Definition": {
+      "type": "TEXT"
+    },
+    "IPA": {
+      "type": "TEXT"
+    },
+    "State": {
+      "type": "VARIANT",
+      "options": [
+        "Default",
+        "Saved"
+      ]
+    }
+  },
+  "variantAxis": "State",
+  "variants": [
+    {
+      "name": "Default",
+      "figma": "State=Default",
+      "description": "Primary 'Save word'.",
+      "useWhen": [],
+      "avoid": []
+    },
+    {
+      "name": "Saved",
+      "figma": "State=Saved",
+      "description": "Secondary 'Saved' + check.",
+      "useWhen": [],
+      "avoid": []
+    }
+  ],
+  "states": [],
+  "tokens": [
+    {
+      "role": "Card",
+      "tokens": "bg/surface · elevation/2 · radius/xl · space/4"
+    },
+    {
+      "role": "Accent",
+      "tokens": "accent/pink/bg · accent/pink/fg"
+    }
+  ],
+  "layout": [
+    "Width 280, anchored below the tapped word (flips above).",
+    "Overlay layer."
+  ],
+  "content": {
+    "rules": [
+      "Definition ≤ 15 kid-level words.",
+      "Word must be in the lesson vocabulary."
+    ],
+    "do": [
+      "circle - a round shape with no corners"
+    ],
+    "dont": [
+      "A circle is a plane figure bounded by one curved line"
+    ]
+  },
+  "accessibility": {
+    "role": "dialog (non-modal)",
+    "contrast": [
+      {
+        "pair": "text/primary on bg/surface",
+        "ratio": 16.2,
+        "result": "AAA"
+      }
+    ],
+    "rules": [
+      "Tap targets ≥ 48×48 (kid-facing controls 56).",
+      "Play reads the word; Escape closes."
+    ]
+  },
+  "rules": [
+    {
+      "id": "overlay",
+      "severity": "error",
+      "rule": "Vocabulary Card lives in the overlay layer.",
+      "enforcedBy": "validateTree"
+    },
+    {
+      "id": "context-ref",
+      "severity": "error",
+      "rule": "Word is in lesson.vocabulary.",
+      "enforcedBy": "validateTree"
+    },
+    {
+      "id": "vocab-length",
+      "severity": "error",
+      "rule": "Definition ≤ 15 words.",
+      "enforcedBy": "Design review"
+    }
+  ],
+  "examples": {
+    "do": [
+      {
+        "caption": "Lesson: card in the overlay layer for 'circle'",
+        "example": "Lesson",
+        "path": "overlay",
+        "replace": [
+          {
+            "component": "Vocabulary Card",
+            "props": {
+              "Word": "circle",
+              "Definition": "A round shape with no corners."
+            }
+          }
+        ]
+      }
+    ],
+    "dont": [
+      {
+        "caption": "Card placed in a slot",
+        "example": "Lesson",
+        "path": "slots.Activity[0]",
+        "replace": {
+          "component": "Vocabulary Card",
+          "props": {
+            "Word": "circle"
+          }
+        },
+        "expect": "slot-accepts"
+      }
+    ]
+  },
+  "ai": {
+    "use": "Overlay layer, words from lesson vocabulary.",
+    "avoid": "Slots; words not in the lesson.",
+    "rules": [
+      "Definition ≤ 15 kid words."
+    ]
+  },
+  "migration": {
+    "replaces": [
+      "Vocabulary popup",
+      "Vocabulary popup-Medium"
+    ]
+  },
+  "gaps": [],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-02",
+      "changes": "First contract, written from the Figma component, its description, the React code and design-system.md. Examples point into the golden examples; dont examples are checked by lintScreen in CI."
+    }
+  ]
+}

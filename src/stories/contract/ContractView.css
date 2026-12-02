@@ -94,3 +94,14 @@
 
 .dd-doc__inverse { display: inline-flex; padding: var(--space-3); border-radius: var(--radius-lg); background: var(--color-bg-brand); }
 .dd-doc__variant-demo { flex-wrap: wrap; gap: var(--space-3); }
+
+/* Contract v1 pages: examples */
+.dd-doc__example { border: 1px solid var(--color-border-default); border-radius: 16px; padding: 16px; margin: 12px 0; background: var(--color-bg-surface); }
+.dd-doc__example-body { display: flex; gap: 20px; align-items: flex-start; margin-top: 12px; }
+.dd-doc__example-phone { flex: none; width: 197px; height: 426px; overflow: hidden; border-radius: 24px; border: 1px solid var(--color-border-default); background: var(--color-bg-canvas); }
+.dd-doc__example-scale { width: 393px; transform: scale(0.5); transform-origin: top left; }
+.dd-doc__example-code { flex: 1; min-width: 0; margin-top: 8px; }
+.dd-doc__example-code .dd-doc__pre { max-height: 300px; overflow: auto; }
+.dd-doc__verdict { margin-top: 10px; padding: 10px 12px; border-radius: 12px; font: 400 14px/20px Manrope, sans-serif; }
+.dd-doc__verdict--caught { background: var(--color-feedback-success-bg); color: var(--color-feedback-success-fg); }
+.dd-doc__verdict--missed { background: var(--color-feedback-error-bg); color: var(--color-feedback-error-fg); }

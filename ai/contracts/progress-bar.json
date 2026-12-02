@@ -1,0 +1,251 @@
+{
+  "$contract": "doooodle.component-contract/1",
+  "component": "Progress Bar",
+  "status": "In review",
+  "version": "1.0.0",
+  "updated": "2026-12-02",
+  "figma": {
+    "file": "Nv6JODgBtGSMimdioqHIWN",
+    "componentSet": "Progress Bar",
+    "nodeId": "5012:96",
+    "componentKey": "68805c827d29075f585c39080efec0327d594509",
+    "variantCount": 10,
+    "boundTokens": [
+      "bg/sunken",
+      "brand/accent",
+      "radius/full",
+      "space/2",
+      "text/primary",
+      "text/secondary"
+    ]
+  },
+  "code": {
+    "import": "import { ProgressBar } from '@doooodle/design-system'",
+    "export": "ProgressBar",
+    "source": "src/components/ProgressBar/ProgressBar.tsx"
+  },
+  "appliesTo": "Doooodle iOS app (393 × 852), kids 4-10 and parent areas. Light mode.",
+  "overview": {
+    "summary": "Shows how much is done: lesson, stage, onboarding, daily goal.",
+    "principle": "Progress is a fact from the app, never an estimate by the AI.",
+    "whyItMatters": "Kids are motivated by visible progress; a wrong number breaks trust.",
+    "useWhen": [
+      "Lesson / stage completion (M with label).",
+      "Onboarding steps and card footers (S, no label)."
+    ],
+    "notFor": [
+      {
+        "need": "Loading spinners",
+        "use": "Button State=Loading"
+      },
+      {
+        "need": "Countdowns",
+        "use": "Timer"
+      }
+    ]
+  },
+  "anatomy": [
+    {
+      "part": "Label row",
+      "required": false,
+      "description": "M only: label left, value right.",
+      "tokens": [
+        "text/primary",
+        "text/secondary"
+      ]
+    },
+    {
+      "part": "Track",
+      "required": true,
+      "description": "12px (M) or 8px (S).",
+      "tokens": [
+        "bg/sunken",
+        "radius/full"
+      ]
+    },
+    {
+      "part": "Fill",
+      "required": true,
+      "description": "brand/accent.",
+      "tokens": [
+        "brand/accent"
+      ]
+    }
+  ],
+  "props": {
+    "value": {
+      "figma": "Value",
+      "type": "number 0-100",
+      "required": true,
+      "note": "Figma snaps to 0/25/50/75/100; code and AI accept any number."
+    },
+    "size": {
+      "figma": "Size",
+      "type": "enum",
+      "options": [
+        "M",
+        "S"
+      ],
+      "default": "M"
+    },
+    "label": {
+      "figma": "Label",
+      "type": "string"
+    },
+    "valueText": {
+      "figma": "-",
+      "type": "string",
+      "note": "Defaults to '<value>%'."
+    }
+  },
+  "figmaProps": {
+    "Label": {
+      "type": "TEXT"
+    },
+    "Size": {
+      "type": "VARIANT",
+      "options": [
+        "M",
+        "S"
+      ]
+    },
+    "Value": {
+      "type": "VARIANT",
+      "options": [
+        "0",
+        "25",
+        "50",
+        "75",
+        "100"
+      ]
+    }
+  },
+  "variantAxis": "Size",
+  "variants": [
+    {
+      "name": "M",
+      "figma": "Size=M",
+      "description": "12px track + label row.",
+      "useWhen": [
+        "Lesson and stage progress with '3 of 10'."
+      ],
+      "avoid": [
+        "Without a label or number."
+      ]
+    },
+    {
+      "name": "S",
+      "figma": "Size=S",
+      "description": "8px track only.",
+      "useWhen": [
+        "Onboarding step bar, card footers."
+      ],
+      "avoid": []
+    }
+  ],
+  "states": [],
+  "tokens": [
+    {
+      "role": "Track",
+      "tokens": "bg/sunken"
+    },
+    {
+      "role": "Fill",
+      "tokens": "brand/accent"
+    },
+    {
+      "role": "Label",
+      "tokens": "text/primary · text/secondary"
+    },
+    {
+      "role": "Shape",
+      "tokens": "radius/full"
+    }
+  ],
+  "layout": [
+    "Width Fill parent.",
+    "M sits under the Top Bar; S inside cards and step bars."
+  ],
+  "content": {
+    "rules": [
+      "Pair M with a number: '25%' or '3 of 10'."
+    ],
+    "do": [
+      "3 of 10",
+      "Question 2 of 4"
+    ],
+    "dont": [
+      "Almost there?"
+    ]
+  },
+  "accessibility": {
+    "role": "progressbar with aria-valuenow",
+    "contrast": [
+      {
+        "pair": "text/secondary on bg/canvas",
+        "ratio": 6.89,
+        "result": "AA text"
+      }
+    ],
+    "rules": [
+      "Tap targets ≥ 48×48 (kid-facing controls 56).",
+      "Value announced as percent or 'n of m'."
+    ]
+  },
+  "rules": [
+    {
+      "id": "progress-range",
+      "severity": "error",
+      "rule": "Value / Progress is a number 0-100.",
+      "enforcedBy": "validateTree"
+    },
+    {
+      "id": "context-fact",
+      "severity": "error",
+      "rule": "Done/total come from the context (Stage Overview).",
+      "enforcedBy": "validateTree"
+    }
+  ],
+  "examples": {
+    "do": [
+      {
+        "caption": "Lesson: Progress Bar 25",
+        "example": "Lesson",
+        "path": "fixed.Progress Bar"
+      }
+    ],
+    "dont": [
+      {
+        "caption": "Value outside 0-100",
+        "example": "Lesson",
+        "path": "fixed.Progress Bar",
+        "set": {
+          "Value": 140
+        },
+        "expect": "progress-range"
+      }
+    ]
+  },
+  "ai": {
+    "use": "Fixed region in Lesson, Quiz, onboarding; Progress on cards.",
+    "avoid": "Invented numbers.",
+    "rules": [
+      "Number 0-100 from the context."
+    ]
+  },
+  "migration": {
+    "replaces": [
+      "Progress bar",
+      "Progress line bar (4px)",
+      "Duration bar"
+    ]
+  },
+  "gaps": [],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-02",
+      "changes": "First contract, written from the Figma component, its description, the React code and design-system.md. Examples point into the golden examples; dont examples are checked by lintScreen in CI."
+    }
+  ]
+}

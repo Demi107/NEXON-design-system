@@ -32,7 +32,8 @@ const propsFor = (c) => {
   const properties = {};
   for (const [k, p] of Object.entries(c.props ?? {})) {
     if (k.includes('|') || k.includes('..')) continue;
-    if (p.type === 'VARIANT' && p.options) properties[k] = { enum: p.options };
+    if (p.continuous) properties[k] = { type: 'number', minimum: 0, maximum: 100 };
+    else if (p.type === 'VARIANT' && p.options) properties[k] = { enum: p.options };
     else if (p.type === 'BOOLEAN') properties[k] = { type: 'boolean' };
     else if (p.type === 'TEXT') properties[k] = { type: 'string', maxLength: k === 'Label' ? 24 : 160 };
     else if (p.type === 'INSTANCE_SWAP') properties[k] = p.alsoAccepts ? { anyOf: [{ $ref: '#/$defs/icon' }, { enum: p.alsoAccepts }] } : { $ref: '#/$defs/icon' };

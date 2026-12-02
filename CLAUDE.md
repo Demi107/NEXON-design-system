@@ -11,6 +11,11 @@ This repo is the design system for Doooodle, a drawing app for kids aged 4-10. F
 ## Generated files: never edit by hand
 `src/tokens/tokens.css`, `src/tokens/tokens.ts`, `src/ai/contracts/*`, `ai/ui-tree.schema.json`, `ai/runtime/*`. Change the source (`ai/*.json`, `ai/*.md`, `src/tokens/tokens.json`) and run `npm run build`.
 
+## Component contracts
+- One file per component in `ai/contracts/` (format `doooodle.component-contract/1`). Button is hand-written; the others are authored in `scripts/author/contracts_data.py` and written with `npm run contracts` (also regenerates `src/stories/Contracts.stories.tsx`).
+- The `ai` block of a contract is what the runtime model reads; keep it to one line each for use / avoid / rules.
+- Examples point into `ai/examples/*.json` by path; a `dont` example is one edit that `lintScreen` must catch (`expect`). `src/ai/__tests__/contracts.test.ts` checks tokens, rule ids, exports and every example.
+
 ## When you change rules
 - Rules the model needs go inside `<!-- ai:runtime -->` blocks; keep them short. `npm test` fails if a template request exceeds the token budget.
 - New interactive behavior needs an action in `ai/screen-rules.json`, implemented by the app.

@@ -38,8 +38,9 @@ Labels: Verb first, ≤ 3 words: 'Next lesson', 'Let's go!', 'Check'. Good: Next
 ### Chat Bubble
 Message in Banana Chat (AI drawing buddy).
 Props: Message: text · Sender: Kid|AI|AI thinking (=Kid)
-Use: Kid: right, pink · AI: left with avatar + name · AI thinking: streaming placeholder
-Don't: Raw markdown · Bubbles wider than 75%
+Use: Chat Messages; Lesson Result Feedback (Sender=AI).
+Avoid: Generating Kid messages; links; >3 sentences.
+Rules: Notice, praise a detail, one next step.
 
 ### Stats: Tag Violet time + Tag Warning points(star)
 
@@ -48,5 +49,6 @@ Don't: Raw markdown · Bubbles wider than 75%
 ### Top Bar
 Screen header.
 Props: Title: text · Show back: bool · Show action: bool · Type: Compact|Large title (=Compact)
-Use: Compact: inner screens (back + title) · Large title: tab-root screens
-Don't: Pairing with another header component · Titles >1 line
+Use: Fixed region: set Title (and Type).
+Avoid: Long titles.
+Rules: Title ≤ 3 words; names from context only.

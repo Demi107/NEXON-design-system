@@ -37,7 +37,8 @@ Labels: Verb first, ≤ 3 words: 'Next lesson', 'Let's go!', 'Check'. Good: Next
 ### Chip
 Selectable pill for single/multi choice among short options.
 Props: Label: text · Leading icon: bool · Leading glyph: Icon/<name> · Size: L|M (=L) · State: Default|Selected|Disabled (=Default)
-Use: Emotion check-in · Favourite topics · Filters / categories
-Don't: Navigation or actions · Non-interactive labels (use Tag) · Random colors per chip
+Use: Short choices: moods, topics, filters. Wrap stack, one Size per group; set_mood / set_topic when the choice is saved.
+Avoid: Actions (Button), labels nobody taps (Tag), quiz answers (Answer Option).
+Rules: Selected shows a check, max 3 words.
 
 ### Step bar: Icon Button Primary Inverse + Progress Bar S + Tertiary Inverse Skip

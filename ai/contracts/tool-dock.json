@@ -1,0 +1,233 @@
+{
+  "$contract": "doooodle.component-contract/1",
+  "component": "Tool Dock",
+  "status": "In review",
+  "version": "1.0.0",
+  "updated": "2026-12-02",
+  "figma": {
+    "file": "Nv6JODgBtGSMimdioqHIWN",
+    "componentSet": "Tool Dock",
+    "nodeId": "5023:482",
+    "componentKey": "29b2777f5d438139ed159bf9ae47c4bfed59d052",
+    "variantCount": 2,
+    "boundTokens": [
+      "action/tool/bg",
+      "action/tool/bg-selected",
+      "bg/sunken",
+      "bg/surface-raised",
+      "border/focus",
+      "border/selected",
+      "radius/full",
+      "radius/lg",
+      "radius/xl",
+      "space/1",
+      "space/2",
+      "space/3"
+    ]
+  },
+  "code": {
+    "import": "import { ToolDock } from '@doooodle/design-system'",
+    "export": "ToolDock",
+    "source": "src/components/Drawing/Drawing.tsx"
+  },
+  "appliesTo": "Doooodle iOS app (393 × 852), kids 4-10 and parent areas. Light mode.",
+  "overview": {
+    "summary": "Drawing controls: a row of colors and a row of tools.",
+    "principle": "Exactly one color and one tool are selected; the dock never covers the CTA.",
+    "whyItMatters": "Two clear trays replace bars with 10px labels and 42px items.",
+    "useWhen": [
+      "Under the Practice Canvas (Expanded).",
+      "Fullscreen drawing (Collapsed pill, bottom-left)."
+    ],
+    "notFor": [
+      {
+        "need": "App navigation",
+        "use": "Bottom Nav"
+      }
+    ]
+  },
+  "anatomy": [
+    {
+      "part": "Colors tray",
+      "required": true,
+      "description": "Color Swatches + palette button.",
+      "tokens": [
+        "bg/sunken",
+        "radius/xl"
+      ]
+    },
+    {
+      "part": "Tools tray",
+      "required": true,
+      "description": "Labeled Tool Buttons.",
+      "tokens": [
+        "bg/sunken",
+        "radius/xl"
+      ]
+    },
+    {
+      "part": "Collapsed pill",
+      "required": false,
+      "description": "Vertical pill in fullscreen.",
+      "tokens": [
+        "bg/surface-raised",
+        "radius/full"
+      ]
+    }
+  ],
+  "props": {
+    "mode": {
+      "figma": "Mode",
+      "type": "enum",
+      "options": [
+        "Expanded",
+        "Collapsed"
+      ],
+      "default": "Expanded"
+    },
+    "paints": {
+      "figma": "Swatches",
+      "type": "Paint[]",
+      "note": "Max 5 visible."
+    },
+    "paint": {
+      "figma": "Swatch State=Selected",
+      "type": "Paint"
+    },
+    "tool": {
+      "figma": "Tool Button State=Selected",
+      "type": "string"
+    }
+  },
+  "figmaProps": {
+    "Mode": {
+      "type": "VARIANT",
+      "options": [
+        "Expanded",
+        "Collapsed"
+      ]
+    }
+  },
+  "variantAxis": "Mode",
+  "variants": [
+    {
+      "name": "Expanded",
+      "figma": "Mode=Expanded",
+      "description": "Two trays below the canvas.",
+      "useWhen": [
+        "Lessons."
+      ],
+      "avoid": []
+    },
+    {
+      "name": "Collapsed",
+      "figma": "Mode=Collapsed",
+      "description": "Floating vertical pill.",
+      "useWhen": [
+        "Fullscreen drawing."
+      ],
+      "avoid": []
+    }
+  ],
+  "states": [],
+  "tokens": [
+    {
+      "role": "Trays",
+      "tokens": "bg/sunken · radius/xl"
+    },
+    {
+      "role": "Tools",
+      "tokens": "action/tool/*"
+    },
+    {
+      "role": "Swatches",
+      "tokens": "paint/*"
+    }
+  ],
+  "layout": [
+    "Above the CTA Zone, gap space/6.",
+    "Max 5 swatches visible."
+  ],
+  "content": {
+    "rules": [
+      "Tool labels one word."
+    ],
+    "do": [
+      "Brush",
+      "Ruler",
+      "Erase",
+      "Hand"
+    ],
+    "dont": []
+  },
+  "accessibility": {
+    "role": "toolbar with two groups",
+    "contrast": [
+      {
+        "pair": "action/tool/fg on action/tool/bg",
+        "ratio": 14.05,
+        "result": "AAA"
+      }
+    ],
+    "rules": [
+      "Tap targets ≥ 48×48 (kid-facing controls 56).",
+      "Arrow keys move within a tray."
+    ]
+  },
+  "rules": [
+    {
+      "id": "variant-value",
+      "severity": "error",
+      "rule": "Mode Expanded | Collapsed.",
+      "enforcedBy": "validateTree"
+    },
+    {
+      "id": "tab-activity",
+      "severity": "error",
+      "rule": "Only with the Practice tab (drawing).",
+      "enforcedBy": "validateTree"
+    }
+  ],
+  "examples": {
+    "do": [
+      {
+        "caption": "Lesson: Expanded dock under the canvas",
+        "example": "Lesson",
+        "path": "slots.Activity[1]"
+      }
+    ],
+    "dont": [
+      {
+        "caption": "Unknown mode",
+        "example": "Lesson",
+        "path": "slots.Activity[1]",
+        "set": {
+          "props.Mode": "Floating"
+        },
+        "expect": "variant-value"
+      }
+    ]
+  },
+  "ai": {
+    "use": "Lesson Activity after Practice Canvas (Practice tab).",
+    "avoid": "Other tabs.",
+    "rules": [
+      "Mode Expanded in lessons."
+    ]
+  },
+  "migration": {
+    "replaces": [
+      "Tools - Normal",
+      "Tools bars",
+      "collapsed pill"
+    ]
+  },
+  "gaps": [],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-02",
+      "changes": "First contract, written from the Figma component, its description, the React code and design-system.md. Examples point into the golden examples; dont examples are checked by lintScreen in CI."
+    }
+  ]
+}

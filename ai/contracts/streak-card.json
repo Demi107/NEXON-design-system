@@ -1,0 +1,250 @@
+{
+  "$contract": "doooodle.component-contract/1",
+  "component": "Streak Card",
+  "status": "In review",
+  "version": "1.0.0",
+  "updated": "2026-12-02",
+  "figma": {
+    "file": "Nv6JODgBtGSMimdioqHIWN",
+    "componentSet": "Streak Card",
+    "nodeId": "5026:555",
+    "componentKey": "7ac559ec0e0eb649f529b4b74923cd646df1c2d2",
+    "variantCount": 1,
+    "boundTokens": [
+      "accent/sky/bg",
+      "accent/sky/fg",
+      "accent/violet/bg",
+      "action/on-brand/bg",
+      "feedback/warning/bg",
+      "radius/full",
+      "radius/xl",
+      "size/control-md",
+      "space/0",
+      "space/1",
+      "space/2",
+      "space/3",
+      "space/5",
+      "text/primary",
+      "text/secondary"
+    ]
+  },
+  "code": {
+    "import": "import { StreakCard } from '@doooodle/design-system'",
+    "export": "StreakCard",
+    "source": "src/components/Streak/Streak.tsx"
+  },
+  "appliesTo": "Doooodle iOS app (393 × 852), kids 4-10 and parent areas. Light mode.",
+  "overview": {
+    "summary": "Daily goal / streak summary with progress, time left, points and a Go button.",
+    "principle": "Numbers come from the app; the card cheers, never nags.",
+    "whyItMatters": "Celebrating effort keeps kids coming back without pressure.",
+    "useWhen": [
+      "Home and My Streak."
+    ],
+    "notFor": [
+      {
+        "need": "Lesson entry",
+        "use": "Lesson Card"
+      }
+    ]
+  },
+  "anatomy": [
+    {
+      "part": "Header",
+      "required": true,
+      "description": "Title + Value.",
+      "tokens": [
+        "text/primary"
+      ]
+    },
+    {
+      "part": "Progress",
+      "required": true,
+      "description": "Progress Bar S.",
+      "tokens": []
+    },
+    {
+      "part": "Body",
+      "required": false,
+      "description": "≤ 2 lines.",
+      "tokens": [
+        "text/secondary"
+      ]
+    },
+    {
+      "part": "Footer",
+      "required": true,
+      "description": "Tag time left, Tag points (star), Go Icon Button.",
+      "tokens": [
+        "action/on-brand/bg"
+      ]
+    }
+  ],
+  "props": {
+    "title": {
+      "figma": "Title",
+      "type": "string",
+      "required": true
+    },
+    "value": {
+      "figma": "Value",
+      "type": "string",
+      "required": true
+    },
+    "progress": {
+      "figma": "Progress",
+      "type": "number 0-100",
+      "required": true
+    },
+    "body": {
+      "figma": "Body",
+      "type": "string"
+    },
+    "timeLeft": {
+      "figma": "Time left",
+      "type": "string"
+    },
+    "points": {
+      "figma": "Points",
+      "type": "number"
+    },
+    "hue": {
+      "figma": "Hue",
+      "type": "enum",
+      "options": [
+        "sky",
+        "pink",
+        "lime",
+        "violet",
+        "peach",
+        "cream"
+      ],
+      "default": "sky"
+    }
+  },
+  "figmaProps": {
+    "Title|Value|Body": {
+      "type": "TEXT_LAYER"
+    },
+    "Progress|Time left|Points|Go": {
+      "type": "EXPOSED_INSTANCE"
+    },
+    "Hue": {
+      "type": "FILL_OVERRIDE",
+      "options": [
+        "accent/sky",
+        "accent/pink",
+        "accent/lime",
+        "accent/violet",
+        "accent/peach",
+        "accent/cream"
+      ]
+    }
+  },
+  "variantAxis": null,
+  "variants": [],
+  "states": [],
+  "tokens": [
+    {
+      "role": "Card",
+      "tokens": "accent/{hue}/bg · radius/xl · space/5"
+    },
+    {
+      "role": "Points",
+      "tokens": "feedback/warning/* · reward/star"
+    },
+    {
+      "role": "Go",
+      "tokens": "action/on-brand/*"
+    }
+  ],
+  "layout": [
+    "Stack cards vertically gap space/3."
+  ],
+  "content": {
+    "rules": [
+      "Body ≤ 2 lines, encouraging.",
+      "Points always with the star."
+    ],
+    "do": [
+      "Two lessons left. You can do it!"
+    ],
+    "dont": [
+      "You are behind!"
+    ]
+  },
+  "accessibility": {
+    "role": "region with heading",
+    "contrast": [
+      {
+        "pair": "accent/sky/fg on accent/sky/bg",
+        "ratio": 5.13,
+        "result": "AA text"
+      }
+    ],
+    "rules": [
+      "Tap targets ≥ 48×48 (kid-facing controls 56).",
+      "Go button label 'Continue'."
+    ]
+  },
+  "rules": [
+    {
+      "id": "progress-range",
+      "severity": "error",
+      "rule": "Progress 0-100.",
+      "enforcedBy": "validateTree"
+    },
+    {
+      "id": "context-fact",
+      "severity": "error",
+      "rule": "Points equal progress.points from the context.",
+      "enforcedBy": "validateTree"
+    },
+    {
+      "id": "copy-length",
+      "severity": "error",
+      "rule": "Body within the reading-level limit.",
+      "enforcedBy": "checkContent"
+    }
+  ],
+  "examples": {
+    "do": [
+      {
+        "caption": "Home: today's goal",
+        "example": "Tab Root",
+        "path": "slots.Sections[2]"
+      }
+    ],
+    "dont": [
+      {
+        "caption": "Progress over 100",
+        "example": "Tab Root",
+        "path": "slots.Sections[2]",
+        "set": {
+          "props.Progress": 160
+        },
+        "expect": "progress-range"
+      }
+    ]
+  },
+  "ai": {
+    "use": "Tab Root sections (daily goal).",
+    "avoid": "Invented points; nagging copy.",
+    "rules": [
+      "Numbers from context; points with star."
+    ]
+  },
+  "migration": {
+    "replaces": [
+      "Streak Card (3 copies)"
+    ]
+  },
+  "gaps": [],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-02",
+      "changes": "First contract, written from the Figma component, its description, the React code and design-system.md. Examples point into the golden examples; dont examples are checked by lintScreen in CI."
+    }
+  ]
+}

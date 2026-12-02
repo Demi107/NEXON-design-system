@@ -1,0 +1,204 @@
+{
+  "$contract": "doooodle.component-contract/1",
+  "component": "Tab Item",
+  "status": "In review",
+  "version": "1.0.0",
+  "updated": "2026-12-02",
+  "figma": {
+    "file": "Nv6JODgBtGSMimdioqHIWN",
+    "componentSet": "Tab Item",
+    "nodeId": "5012:39",
+    "componentKey": "979a1f721a58a619dbbbd9b3b36bb7b0c2d7c5fd",
+    "variantCount": 2,
+    "boundTokens": [
+      "bg/surface-raised",
+      "radius/full",
+      "size/control-md",
+      "space/0",
+      "space/4",
+      "text/primary",
+      "text/secondary"
+    ]
+  },
+  "code": {
+    "import": "import { Tabs } from '@doooodle/design-system'",
+    "export": "Tabs (internal TabItem)",
+    "source": "src/components/Tabs/Tabs.tsx"
+  },
+  "appliesTo": "Doooodle iOS app (393 × 852), kids 4-10 and parent areas. Light mode.",
+  "overview": {
+    "summary": "One segment of Tabs. Never used on its own.",
+    "principle": "Use Tabs; Tab Item exists so Figma can expose each segment.",
+    "whyItMatters": "Keeping segments as instances lets designers rename them without detaching Tabs.",
+    "useWhen": [
+      "Inside Tabs only."
+    ],
+    "notFor": [
+      {
+        "need": "Anything outside Tabs",
+        "use": "Tabs, Chip or Button"
+      }
+    ]
+  },
+  "anatomy": [
+    {
+      "part": "Segment",
+      "required": true,
+      "description": "Fill width, 48 tall pill.",
+      "tokens": [
+        "radius/full",
+        "size/control-md"
+      ]
+    },
+    {
+      "part": "Label",
+      "required": true,
+      "description": "label/md, one word.",
+      "tokens": [
+        "text/primary",
+        "text/secondary"
+      ]
+    }
+  ],
+  "props": {
+    "label": {
+      "figma": "Label",
+      "type": "string",
+      "required": true
+    },
+    "selected": {
+      "figma": "State=Selected",
+      "type": "boolean"
+    }
+  },
+  "figmaProps": {
+    "Label": {
+      "type": "TEXT"
+    },
+    "State": {
+      "type": "VARIANT",
+      "options": [
+        "Default",
+        "Selected"
+      ]
+    }
+  },
+  "variantAxis": "State",
+  "variants": [
+    {
+      "name": "Default",
+      "figma": "State=Default",
+      "description": "Transparent, text/secondary.",
+      "useWhen": [
+        "Other segments."
+      ],
+      "avoid": []
+    },
+    {
+      "name": "Selected",
+      "figma": "State=Selected",
+      "description": "Raised white segment, text/primary.",
+      "useWhen": [
+        "The current view."
+      ],
+      "avoid": []
+    }
+  ],
+  "states": [],
+  "tokens": [
+    {
+      "role": "Selected",
+      "tokens": "bg/surface-raised · text/primary"
+    },
+    {
+      "role": "Default",
+      "tokens": "text/secondary"
+    }
+  ],
+  "layout": [
+    "Equal widths inside Tabs."
+  ],
+  "content": {
+    "rules": [
+      "One word."
+    ],
+    "do": [
+      "Tutorial",
+      "Practice",
+      "Vocabulary"
+    ],
+    "dont": [
+      "Practice time"
+    ]
+  },
+  "accessibility": {
+    "role": "tab",
+    "contrast": [
+      {
+        "pair": "text/primary on bg/surface-raised",
+        "ratio": 16.48,
+        "result": "AAA"
+      },
+      {
+        "pair": "text/secondary on bg/sunken",
+        "ratio": 6.26,
+        "result": "AA text"
+      }
+    ],
+    "rules": [
+      "Tap targets ≥ 48×48 (kid-facing controls 56).",
+      "aria-selected on the current tab."
+    ]
+  },
+  "rules": [
+    {
+      "id": "tabs-items",
+      "severity": "error",
+      "rule": "Selected must be one of the items; labels are one word.",
+      "enforcedBy": "validateTree"
+    }
+  ],
+  "examples": {
+    "do": [
+      {
+        "caption": "Lesson: Tabs with Practice selected",
+        "example": "Lesson",
+        "path": "fixed.Tabs"
+      }
+    ],
+    "dont": [
+      {
+        "caption": "Two-word tab label",
+        "example": "Lesson",
+        "path": "fixed.Tabs",
+        "set": {
+          "items": [
+            "Tutorial",
+            "Practice time",
+            "Vocabulary"
+          ],
+          "selected": "Tutorial"
+        },
+        "expect": "tabs-items"
+      }
+    ]
+  },
+  "ai": {
+    "use": "Never directly - set Tabs items.",
+    "avoid": "Standalone tab items.",
+    "rules": []
+  },
+  "migration": {
+    "replaces": [
+      "Tab"
+    ]
+  },
+  "gaps": [],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-02",
+      "changes": "First contract, written from the Figma component, its description, the React code and design-system.md. Examples point into the golden examples; dont examples are checked by lintScreen in CI."
+    }
+  ]
+}

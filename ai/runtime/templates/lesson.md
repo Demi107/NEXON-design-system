@@ -45,8 +45,9 @@ Rules: List: 2-4 answers; Grid: exactly 4 very short answers · State flow Defau
 ### Answer Option
 Answer row in quizzes/tests with result feedback.
 Props: Label: text · Key: text · Show key: bool · State: Default|Selected|Correct|Incorrect|Disabled (=Default)
-Use: Lesson questions · Magic Eye test · Vocabulary
-Don't: Color-only feedback · More than 4 options
+Use: Only inside Question Block options.
+Avoid: Free placement; more than one Correct.
+Rules: Exactly one Correct: true. · Grid = 4 options, List = 2-4. · State Default only.
 
 ### Button
 Text button: trigger an action. Icon-only actions use Icon Button; canvas tools use Tool Button.
@@ -63,63 +64,75 @@ Labels: Verb first, ≤ 3 words: 'Next lesson', 'Let's go!', 'Check'. Good: Next
 ### Chip
 Selectable pill for single/multi choice among short options.
 Props: Label: text · Leading icon: bool · Leading glyph: Icon/<name> · Size: L|M (=L) · State: Default|Selected|Disabled (=Default)
-Use: Emotion check-in · Favourite topics · Filters / categories
-Don't: Navigation or actions · Non-interactive labels (use Tag) · Random colors per chip
+Use: Short choices: moods, topics, filters. Wrap stack, one Size per group; set_mood / set_topic when the choice is saved.
+Avoid: Actions (Button), labels nobody taps (Tag), quiz answers (Answer Option).
+Rules: Selected shows a check, max 3 words.
 
 ### Dialog
 Modal for celebration or confirmation.
 Props: Title: text · Body: text · Type: Celebrate|Confirm (=Celebrate)
-Use: Celebrate: one Primary action · Confirm: Secondary (risky) + Primary (safe) on the right
-Don't: Tilted/rotated cards · Title > 5 words or body > 2 lines
+Use: Overlay layer via Modal Overlay only.
+Avoid: Dialogs in slots; destructive Primary.
+Rules: Title ≤ 5 words, body ≤ 2 lines.
 
 ### Lesson Picker
 Lesson header that opens a lesson menu.
 Props: Title: text · Subtitle: text · State: Closed|Open (=Closed)
-Use: Closed: title + subtitle + chevron · Open: Menu of Menu Items (current Selected, future Locked)
-Don't: Pushing content down when open
+Use: Lesson fixed region.
+Avoid: Invented titles.
+Rules: Subtitle = context lesson title.
 
 ### Practice Canvas
 Drawing surface inside a lesson.
 Props: Artwork slot: text
+Use: Lesson Activity, Practice tab, followed by Tool Dock.
+Avoid: Other tabs.
 
 ### Progress Bar
 Show completion.
 Props: Label: text · Size: M|S (=M) · Value: 0|25|50|75|100 (=0)
-Use: Lesson / question progress · Streak goals · Onboarding steps
-Don't: 4px hairlines · M without a % or 'x of y' text
+Use: Fixed region in Lesson, Quiz, onboarding; Progress on cards.
+Avoid: Invented numbers.
+Rules: Number 0-100 from the context.
 
 ### Tabs
 Switch views within one screen (Tutorial / Practice / Vocabulary).
 Props: 
-Use: 2-4 equal segments, one-word labels
-Don't: Filtering lists (use Chip) · App-level navigation (use Bottom Nav)
+Use: Lesson views: items + selected label.
+Avoid: Filters or navigation.
+Rules: 2-4 one-word items. · Activity and CTA must match the selected tab.
 
 ### Tag
 Non-interactive label for level, status, counts, category.
 Props: Label: text · Leading icon: bool · Leading glyph: Icon/<name> · Tone: Neutral|Brand|Violet|Pink|Lime|Sky|Peach|Success|Warning|Error|Inverse (=Neutral) · Size: M|S (=M)
-Use: Brand: level/info · Success: completed · Warning: streak/attention · Error: missed · Neutral: meta · Violet/Pink/Lime/Sky/Peach: category code matching the card hue · Inverse: on photos
-Don't: Making it tappable · Text <14px · More than 2 per card
+Use: Status and meta on cards and result stats.
+Avoid: Making tags tappable; >2 per card.
+Rules: Tone by meaning; category tag hue = card hue.
 
 ### Timer
 Countdown for practice/test. Display only.
 Props: Time: text · State: Running|Low time|Time's up (=Running)
-Use: Running → Low time (last 10s) → Time's up
-Don't: Making it tappable · Showing in free-draw
+Use: Fixed Timer region; Practice Canvas Timer prop.
+Avoid: Timers on free draw.
+Rules: Time mm:ss; State from the app.
 
 ### Tool Dock
 Color row + tool row for drawing.
 Props: Mode: Expanded|Collapsed (=Expanded)
-Use: Expanded: below Practice Canvas in lessons · Collapsed: floating pill in fullscreen drawing
-Don't: More than 5 visible swatches · No Selected tool
+Use: Lesson Activity after Practice Canvas (Practice tab).
+Avoid: Other tabs.
+Rules: Mode Expanded in lessons.
 
 ### Top Bar
 Screen header.
 Props: Title: text · Show back: bool · Show action: bool · Type: Compact|Large title (=Compact)
-Use: Compact: inner screens (back + title) · Large title: tab-root screens
-Don't: Pairing with another header component · Titles >1 line
+Use: Fixed region: set Title (and Type).
+Avoid: Long titles.
+Rules: Title ≤ 3 words; names from context only.
 
 ### Vocabulary Card
 Word card popping from a tapped word in a lesson.
 Props: Word: text · Part of speech: text · Definition: text · IPA: text · State: Default|Saved (=Default)
-Use: Anchor below the tapped word, flip above if no room · Default → Saved
-Don't: Definitions > 15 words · More than one card open
+Use: Overlay layer, words from lesson vocabulary.
+Avoid: Slots; words not in the lesson.
+Rules: Definition ≤ 15 kid words.

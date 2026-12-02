@@ -17,5 +17,6 @@ Slots:
 ### Empty State
 No results, empty gallery, offline, 404.
 Props: Title: text · Body: text · Show action: bool · Tone: Light|On Brand (=Light)
-Use: Light: inside normal screens · On Brand: full brand-blue error screens (Button On Brand)
-Don't: Error codes shown to kids · Blaming copy
+Use: Status templates' fixed Empty State.
+Avoid: Error codes; blame.
+Rules: Title ≤ 3 words; body says what to try.

@@ -24,23 +24,27 @@ Rules: Voice-first: Empty shows mic · Replaces CTA Zone on Chat screens
 ### Chat Bubble
 Message in Banana Chat (AI drawing buddy).
 Props: Message: text · Sender: Kid|AI|AI thinking (=Kid)
-Use: Kid: right, pink · AI: left with avatar + name · AI thinking: streaming placeholder
-Don't: Raw markdown · Bubbles wider than 75%
+Use: Chat Messages; Lesson Result Feedback (Sender=AI).
+Avoid: Generating Kid messages; links; >3 sentences.
+Rules: Notice, praise a detail, one next step.
 
 ### Icon Button
 Circular icon-only action (familiar icons only).
 Props: Icon: Icon/<name> · Label: text · Type: Primary|Secondary|Tertiary|Overlay (=Primary) · Appearance: Default|Inverse (=Default) · Size: L|M (=L) · State: Default|Pressed|Disabled|Loading (=Default)
-Use: Primary Default L: Create FAB / main icon action · Primary Inverse (black) M: back/next and Top Bar back - the brand navigation style, allowed on light screens and on bg/brand · Secondary: outline icon action on light screens · Tertiary: soft low-emphasis actions (share, more, close, clear search) · Overlay: on photos/artwork (download, expand) - dark plate inside a 48px tap area
-Don't: Icon-only for unfamiliar actions (use Button with a label) · Sizes below 48 · Primary Default on bg/brand · Canvas tools (use Tool Button) · Overlay on plain backgrounds
+Use: Icon-only familiar actions (back, close, share, download, play). Comes inside Top Bar, Chat Composer, Bottom Nav.
+Avoid: Free placement in slots; unfamiliar icons.
+Rules: Primary Inverse M = brand back button. · Overlay only on photos/artwork.
 
 ### Input
 Single-line text entry with persistent label.
 Props: Label: text · Value: text · Helper: text · Show helper: bool · Error message: text · Trailing icon: bool · Trailing glyph: Icon/<name> · State: Default|Filled|Focus|Error|Disabled (=Default)
-Use: Sign up / sign in · Profile edits (parent-facing)
-Don't: Placeholder as label · Asking kids to type when a Chip/Answer Option works
+Use: Only through Auth Form and Chat Composer.
+Avoid: Placing Input in slots; asking kids for personal info.
+Rules: Visible label, friendly error text.
 
 ### Top Bar
 Screen header.
 Props: Title: text · Show back: bool · Show action: bool · Type: Compact|Large title (=Compact)
-Use: Compact: inner screens (back + title) · Large title: tab-root screens
-Don't: Pairing with another header component · Titles >1 line
+Use: Fixed region: set Title (and Type).
+Avoid: Long titles.
+Rules: Title ≤ 3 words; names from context only.

@@ -1,0 +1,251 @@
+{
+  "$contract": "doooodle.component-contract/1",
+  "component": "Top Bar",
+  "status": "In review",
+  "version": "1.0.0",
+  "updated": "2026-12-02",
+  "figma": {
+    "file": "Nv6JODgBtGSMimdioqHIWN",
+    "componentSet": "Top Bar",
+    "nodeId": "5012:140",
+    "componentKey": "d8b04df3dd19f0f27e613bf829b7683e65eb517f",
+    "variantCount": 2,
+    "boundTokens": [
+      "action/on-brand/bg",
+      "action/tertiary/bg",
+      "bg/canvas",
+      "radius/full",
+      "size/control-md",
+      "space/2",
+      "space/3",
+      "space/5",
+      "text/primary"
+    ]
+  },
+  "code": {
+    "import": "import { TopBar } from '@doooodle/design-system'",
+    "export": "TopBar",
+    "source": "src/components/TopBar/TopBar.tsx"
+  },
+  "appliesTo": "Doooodle iOS app (393 × 852), kids 4-10 and parent areas. Light mode.",
+  "overview": {
+    "summary": "Screen header: back + title (Compact) or a big title (Large title) on tab roots.",
+    "principle": "One header per screen; its type follows the screen type.",
+    "whyItMatters": "Kids learn where 'back' is when it never moves.",
+    "useWhen": [
+      "Every screen except Fullscreen Drawing and brand onboarding."
+    ],
+    "notFor": [
+      {
+        "need": "Section titles inside content",
+        "use": "Section Header"
+      }
+    ]
+  },
+  "anatomy": [
+    {
+      "part": "Back",
+      "required": false,
+      "description": "Icon Button Primary Inverse M (arrow-left).",
+      "tokens": [
+        "action/on-brand/bg"
+      ]
+    },
+    {
+      "part": "Title",
+      "required": true,
+      "description": "heading/lg (Compact) or display/md (Large title), one line.",
+      "tokens": [
+        "text/primary"
+      ]
+    },
+    {
+      "part": "Action",
+      "required": false,
+      "description": "One Icon Button Tertiary (bell, search, settings).",
+      "tokens": [
+        "action/tertiary/bg"
+      ]
+    }
+  ],
+  "props": {
+    "title": {
+      "figma": "Title",
+      "type": "string",
+      "required": true
+    },
+    "type": {
+      "figma": "Type",
+      "type": "enum",
+      "options": [
+        "Compact",
+        "Large title"
+      ],
+      "default": "Compact"
+    },
+    "showBack": {
+      "figma": "Show back",
+      "type": "boolean"
+    },
+    "action": {
+      "figma": "Show action + nested Icon Button",
+      "type": "{icon,label,onClick}"
+    },
+    "onBrand": {
+      "figma": "-",
+      "type": "boolean",
+      "note": "White title on bg/brand."
+    }
+  },
+  "figmaProps": {
+    "Title": {
+      "type": "TEXT"
+    },
+    "Show back": {
+      "type": "BOOLEAN"
+    },
+    "Show action": {
+      "type": "BOOLEAN"
+    },
+    "Type": {
+      "type": "VARIANT",
+      "options": [
+        "Compact",
+        "Large title"
+      ]
+    }
+  },
+  "variantAxis": "Type",
+  "variants": [
+    {
+      "name": "Compact",
+      "figma": "Type=Compact",
+      "description": "Back + heading/lg title.",
+      "useWhen": [
+        "Inner screens: lesson, settings, chat."
+      ],
+      "avoid": []
+    },
+    {
+      "name": "Large title",
+      "figma": "Type=Large title",
+      "description": "display/md title, no back.",
+      "useWhen": [
+        "Tab roots: Home, Lessons, Gallery, Me."
+      ],
+      "avoid": [
+        "Inner screens."
+      ]
+    }
+  ],
+  "states": [],
+  "tokens": [
+    {
+      "role": "Bar",
+      "tokens": "bg/canvas · space/5"
+    },
+    {
+      "role": "Title",
+      "tokens": "text/primary"
+    },
+    {
+      "role": "Back",
+      "tokens": "action/on-brand/bg · action/on-brand/fg"
+    },
+    {
+      "role": "Action",
+      "tokens": "action/tertiary/bg"
+    }
+  ],
+  "layout": [
+    "Full screen width, side padding space/5, below the status bar.",
+    "Title truncates to one line."
+  ],
+  "content": {
+    "rules": [
+      "Title ≤ 3 words; a greeting may use the kid's display name from context."
+    ],
+    "do": [
+      "Stage 1",
+      "Settings",
+      "Hi Orion!"
+    ],
+    "dont": [
+      "Welcome to your amazing drawing journey"
+    ]
+  },
+  "accessibility": {
+    "role": "banner; title is the page heading (h1)",
+    "contrast": [
+      {
+        "pair": "text/primary on bg/canvas",
+        "ratio": 16.2,
+        "result": "AAA"
+      },
+      {
+        "pair": "action/on-brand/fg on action/on-brand/bg",
+        "ratio": 16.48,
+        "result": "AAA"
+      }
+    ],
+    "rules": [
+      "Tap targets ≥ 48×48 (kid-facing controls 56).",
+      "Back button label 'Go back'."
+    ]
+  },
+  "rules": [
+    {
+      "id": "variant-value",
+      "severity": "error",
+      "rule": "Type is Compact or Large title.",
+      "enforcedBy": "validateTree"
+    },
+    {
+      "id": "copy-length",
+      "severity": "error",
+      "rule": "Title follows the reading-level sentence limit.",
+      "enforcedBy": "checkContent"
+    }
+  ],
+  "examples": {
+    "do": [
+      {
+        "caption": "Tab Root: greeting title",
+        "example": "Tab Root",
+        "path": "fixed.Top Bar"
+      }
+    ],
+    "dont": [
+      {
+        "caption": "Unknown Type",
+        "example": "Tab Root",
+        "path": "fixed.Top Bar",
+        "set": {
+          "Type": "Huge"
+        },
+        "expect": "variant-value"
+      }
+    ]
+  },
+  "ai": {
+    "use": "Fixed region: set Title (and Type).",
+    "avoid": "Long titles.",
+    "rules": [
+      "Title ≤ 3 words; names from context only."
+    ]
+  },
+  "migration": {
+    "replaces": [
+      "Header",
+      "Top Bar (6 heights)"
+    ]
+  },
+  "gaps": [],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-02",
+      "changes": "First contract, written from the Figma component, its description, the React code and design-system.md. Examples point into the golden examples; dont examples are checked by lintScreen in CI."
+    }
+  ]
+}

@@ -38,7 +38,12 @@ function componentDigest(c) {
   const k = contracts[c.name];
   const lines = [`### ${c.name}`, c.purpose ?? ''];
   if (c.props) lines.push(`Props: ${propLine(c.props)}`);
-  if (k) {
+  if (k?.ai) {
+    // Contract v1 components: the short `ai` block is the runtime part; the rest is for people.
+    if (k.ai.use) lines.push(`Use: ${k.ai.use}`);
+    if (k.ai.avoid) lines.push(`Avoid: ${k.ai.avoid}`);
+    if (k.ai.rules?.length) lines.push(`Rules: ${k.ai.rules.join(' · ')}`);
+  } else if (k) {
     lines.push(`Not for: ${k.overview.notFor.map((n) => `${n.need} → ${n.use}`).join('; ')}`);
     lines.push(...k.variants.map((v) => `- ${v.name}: ${v.useWhen.join(' ')} Avoid: ${v.avoid.join(' ')}`));
     lines.push(`Sizes: ${k.sizes.map((s) => `${s.name} = ${s.use}`).join(' | ')}`);

@@ -31,8 +31,9 @@ Rules: List: 2-4 answers; Grid: exactly 4 very short answers · State flow Defau
 ### Answer Option
 Answer row in quizzes/tests with result feedback.
 Props: Label: text · Key: text · Show key: bool · State: Default|Selected|Correct|Incorrect|Disabled (=Default)
-Use: Lesson questions · Magic Eye test · Vocabulary
-Don't: Color-only feedback · More than 4 options
+Use: Only inside Question Block options.
+Avoid: Free placement; more than one Correct.
+Rules: Exactly one Correct: true. · Grid = 4 options, List = 2-4. · State Default only.
 
 ### Button
 Text button: trigger an action. Icon-only actions use Icon Button; canvas tools use Tool Button.
@@ -49,11 +50,13 @@ Labels: Verb first, ≤ 3 words: 'Next lesson', 'Let's go!', 'Check'. Good: Next
 ### Progress Bar
 Show completion.
 Props: Label: text · Size: M|S (=M) · Value: 0|25|50|75|100 (=0)
-Use: Lesson / question progress · Streak goals · Onboarding steps
-Don't: 4px hairlines · M without a % or 'x of y' text
+Use: Fixed region in Lesson, Quiz, onboarding; Progress on cards.
+Avoid: Invented numbers.
+Rules: Number 0-100 from the context.
 
 ### Top Bar
 Screen header.
 Props: Title: text · Show back: bool · Show action: bool · Type: Compact|Large title (=Compact)
-Use: Compact: inner screens (back + title) · Large title: tab-root screens
-Don't: Pairing with another header component · Titles >1 line
+Use: Fixed region: set Title (and Type).
+Avoid: Long titles.
+Rules: Title ≤ 3 words; names from context only.

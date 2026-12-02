@@ -130,10 +130,41 @@ function checkContextFacts(tree: UITree, ctx: LintContext, issues: SemanticIssue
   });
 }
 
+/** Component-level meaning rules from the component contracts (ai/contracts/*.json). */
+function checkComponentMeaning(tree: UITree, issues: SemanticIssue[]) {
+  const stageHue = (tree.fixed?.Tag as Props | undefined)?.hue as string | undefined;
+  const lessonHues = new Set<string>();
+  for (const [slot, nodes] of Object.entries(tree.slots ?? {})) {
+    walk(nodes, `slots.${slot}`, (n, path) => {
+      if (isComponent(n) && n.component === 'List Row') {
+        const toggle = n.props?.Trailing === 'Toggle';
+        const v = n.props?.Value;
+        if (toggle && v !== 'On' && v !== 'Off') issues.push({ level: 'error', path, rule: 'list-row-value', message: 'A Toggle row needs Value On or Off (the current setting from context)' });
+        if (!toggle && v !== undefined) issues.push({ level: 'error', path, rule: 'list-row-value', message: 'Only Trailing=Toggle rows carry a Value' });
+      }
+      if (tree.template === 'Stage Overview' && isComponent(n) && n.component === 'Lesson Card') {
+        const h = n.props?.hue as string | undefined;
+        if (h) lessonHues.add(h);
+        if (h && stageHue && h !== stageHue) issues.push({ level: 'error', path, rule: 'stage-one-hue', message: `Lessons of one stage share the stage hue (${stageHue}), got ${h}` });
+      }
+      if (isComponent(n) && ['Lesson Card', 'Streak Card'].includes(n.component)) {
+        const pr = n.props?.Progress;
+        if (pr !== undefined && !(typeof pr === 'number' && pr >= 0 && pr <= 100)) issues.push({ level: 'error', path, rule: 'progress-range', message: 'Progress is a number 0-100' });
+      }
+      if (isStack(n)) {
+        const sizes = new Set(n.children.filter((c) => isComponent(c) && c.component === 'Chip').map((c) => (c as { props?: Props }).props?.Size ?? 'L'));
+        if (sizes.size > 1) issues.push({ level: 'warning', path, rule: 'chip-one-size', message: 'Chips in one group share one Size' });
+      }
+    });
+  }
+  if (!stageHue && lessonHues.size > 1) issues.push({ level: 'error', path: 'slots.Lessons', rule: 'stage-one-hue', message: 'Lessons of one stage share one hue' });
+}
+
 export function checkSemantics(tree: UITree, ctx?: LintContext): SemanticIssue[] {
   const issues: SemanticIssue[] = [];
   checkQuestions(tree, issues);
   checkLessonTab(tree, issues);
+  checkComponentMeaning(tree, issues);
   if (ctx) {
     checkContextRefs(tree, ctx, issues);
     checkContextFacts(tree, ctx, issues);

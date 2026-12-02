@@ -25,13 +25,15 @@ Rules: Title ≤ 3 words · Gap to content space/3; between sections space/6
 ### List Row
 Settings / profile / notification row.
 Props: Label: text · Leading icon: bool · Leading glyph: Icon/<name> · Trailing: Chevron|Toggle|None (=Chevron)
-Use: Chevron: navigates · Toggle: instant setting · None: info
-Don't: Rows shorter than 56
+Use: Settings groups under Section Headers.
+Avoid: Lessons, choices.
+Rules: Toggle rows need Value On|Off from context; every row has an action.
 
 ### Profile row: Avatar L + name + Tag
 
 ### Top Bar
 Screen header.
 Props: Title: text · Show back: bool · Show action: bool · Type: Compact|Large title (=Compact)
-Use: Compact: inner screens (back + title) · Large title: tab-root screens
-Don't: Pairing with another header component · Titles >1 line
+Use: Fixed region: set Title (and Type).
+Avoid: Long titles.
+Rules: Title ≤ 3 words; names from context only.

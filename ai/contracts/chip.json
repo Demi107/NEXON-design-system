@@ -1,0 +1,319 @@
+{
+  "$contract": "doooodle.component-contract/1",
+  "component": "Chip",
+  "status": "In review",
+  "version": "1.0.0",
+  "updated": "2026-12-02",
+  "figma": {
+    "file": "Nv6JODgBtGSMimdioqHIWN",
+    "componentSet": "Chip",
+    "nodeId": "5010:102",
+    "componentKey": "efe57d8b321b897a6d1b54120e002f9123b0bab7",
+    "variantCount": 6,
+    "boundTokens": [
+      "bg/sunken",
+      "bg/surface",
+      "border/default",
+      "border/selected",
+      "radius/full",
+      "selection/bg",
+      "selection/fg",
+      "size/control-lg",
+      "size/control-md",
+      "space/0",
+      "space/2",
+      "space/4",
+      "space/5",
+      "text/disabled",
+      "text/primary"
+    ]
+  },
+  "code": {
+    "import": "import { Chip } from '@doooodle/design-system'",
+    "export": "Chip",
+    "source": "src/components/Chip/Chip.tsx"
+  },
+  "appliesTo": "Doooodle iOS app (393 × 852), kids 4-10 and parent areas. Light mode.",
+  "overview": {
+    "summary": "Selectable pill for short choices: moods, favourite topics, filters.",
+    "principle": "A Chip is a choice, not an action. Selected always shows a check, not just pink.",
+    "whyItMatters": "Kids answer faster by tapping than typing; the check icon keeps the choice readable for color-blind kids.",
+    "useWhen": [
+      "Mood check-in ('How are you today?').",
+      "Pick favourite topics at onboarding.",
+      "Filters above a list or grid."
+    ],
+    "notFor": [
+      {
+        "need": "Doing something (Next, Save)",
+        "use": "Button"
+      },
+      {
+        "need": "A label nobody taps",
+        "use": "Tag"
+      },
+      {
+        "need": "A quiz answer that is right or wrong",
+        "use": "Answer Option"
+      }
+    ]
+  },
+  "anatomy": [
+    {
+      "part": "Container",
+      "required": true,
+      "description": "Pill, 56 (L) or 48 (M) tall.",
+      "tokens": [
+        "bg/surface",
+        "border/default",
+        "radius/full",
+        "size/control-*"
+      ]
+    },
+    {
+      "part": "Leading icon",
+      "required": false,
+      "description": "Topic icon; replaced by a check when Selected.",
+      "tokens": []
+    },
+    {
+      "part": "Label",
+      "required": true,
+      "description": "label/lg (L) or label/md (M), 1-2 words.",
+      "tokens": [
+        "text/primary"
+      ]
+    }
+  ],
+  "props": {
+    "label": {
+      "figma": "Label",
+      "type": "string",
+      "required": true
+    },
+    "selected": {
+      "figma": "State=Selected",
+      "type": "boolean",
+      "default": false
+    },
+    "size": {
+      "figma": "Size",
+      "type": "enum",
+      "options": [
+        "L",
+        "M"
+      ],
+      "default": "L"
+    },
+    "leadingIcon": {
+      "figma": "Leading icon + Leading glyph",
+      "type": "IconName"
+    },
+    "disabled": {
+      "figma": "State=Disabled",
+      "type": "boolean"
+    }
+  },
+  "figmaProps": {
+    "Label": {
+      "type": "TEXT"
+    },
+    "Leading icon": {
+      "type": "BOOLEAN"
+    },
+    "Leading glyph": {
+      "type": "INSTANCE_SWAP"
+    },
+    "Size": {
+      "type": "VARIANT",
+      "options": [
+        "L",
+        "M"
+      ]
+    },
+    "State": {
+      "type": "VARIANT",
+      "options": [
+        "Default",
+        "Selected",
+        "Disabled"
+      ]
+    }
+  },
+  "variantAxis": "State",
+  "variants": [
+    {
+      "name": "Default",
+      "figma": "State=Default",
+      "description": "White pill, grey outline.",
+      "useWhen": [
+        "Not chosen yet."
+      ],
+      "avoid": [
+        "Random colors per chip."
+      ]
+    },
+    {
+      "name": "Selected",
+      "figma": "State=Selected",
+      "description": "Pink fill + pink outline + check icon.",
+      "useWhen": [
+        "Chosen."
+      ],
+      "avoid": [
+        "Selected without the check (color alone)."
+      ]
+    },
+    {
+      "name": "Disabled",
+      "figma": "State=Disabled",
+      "description": "Sunken, text/disabled.",
+      "useWhen": [
+        "Option not available now."
+      ],
+      "avoid": []
+    }
+  ],
+  "states": [
+    {
+      "name": "Selected",
+      "figma": "State=Selected",
+      "behavior": "selection/bg + border/selected + check; aria-pressed / aria-checked true."
+    }
+  ],
+  "tokens": [
+    {
+      "role": "Default",
+      "tokens": "bg/surface · border/default · text/primary"
+    },
+    {
+      "role": "Selected",
+      "tokens": "selection/bg · selection/fg · border/selected"
+    },
+    {
+      "role": "Disabled",
+      "tokens": "bg/sunken · text/disabled"
+    },
+    {
+      "role": "Shape",
+      "tokens": "radius/full · size/control-lg · size/control-md"
+    }
+  ],
+  "layout": [
+    "Wrap in a horizontal stack, gap space/2.",
+    "All chips in one group share one Size.",
+    "Kid-facing groups use L; dense filters may use M."
+  ],
+  "content": {
+    "rules": [
+      "1-2 words, sentence case.",
+      "Same part of speech in a group (all moods, all topics)."
+    ],
+    "do": [
+      "Happy",
+      "Space",
+      "Animals"
+    ],
+    "dont": [
+      "I feel happy today",
+      "SPACE"
+    ]
+  },
+  "accessibility": {
+    "role": "checkbox (multi) or radio (single)",
+    "contrast": [
+      {
+        "pair": "text/primary on bg/surface",
+        "ratio": 16.2,
+        "result": "AAA"
+      },
+      {
+        "pair": "selection/fg on selection/bg",
+        "ratio": 11.3,
+        "result": "AAA"
+      }
+    ],
+    "rules": [
+      "Tap targets ≥ 48×48 (kid-facing controls 56).",
+      "Selected state announced; check icon is the non-color cue."
+    ]
+  },
+  "rules": [
+    {
+      "id": "chip-one-size",
+      "severity": "warning",
+      "rule": "Chips in one group share one Size.",
+      "enforcedBy": "validateTree"
+    },
+    {
+      "id": "action-params",
+      "severity": "error",
+      "rule": "Chips that change app state carry set_mood / set_topic with allowed params; filter selection stays local.",
+      "enforcedBy": "validateTree"
+    },
+    {
+      "id": "kid-copy",
+      "severity": "error",
+      "rule": "Label ≤ 3 words.",
+      "enforcedBy": "validateTree"
+    },
+    {
+      "id": "variant-value",
+      "severity": "error",
+      "rule": "Size and State use listed options.",
+      "enforcedBy": "validateTree"
+    }
+  ],
+  "examples": {
+    "do": [
+      {
+        "caption": "Mood check-in: Chips of one Size in a wrap stack, each with set_mood",
+        "example": "Tab Root",
+        "path": "slots.Sections[1]"
+      }
+    ],
+    "dont": [
+      {
+        "caption": "Mixed sizes in one group",
+        "example": "Tab Root",
+        "path": "slots.Sections[1].children[2]",
+        "set": {
+          "props.Size": "L"
+        },
+        "expect": "chip-one-size"
+      },
+      {
+        "caption": "Mood that the app does not know",
+        "example": "Tab Root",
+        "path": "slots.Sections[1].children[1]",
+        "set": {
+          "action.params.mood": "grumpy"
+        },
+        "expect": "action-params"
+      }
+    ]
+  },
+  "ai": {
+    "use": "Short choices: moods, topics, filters. Wrap stack, one Size per group; set_mood / set_topic when the choice is saved.",
+    "avoid": "Actions (Button), labels nobody taps (Tag), quiz answers (Answer Option).",
+    "rules": [
+      "Selected shows a check, max 3 words."
+    ]
+  },
+  "migration": {
+    "replaces": [
+      "Topic tag",
+      "Chip/Emotion Day",
+      "Gategory",
+      "Tab (filter use)"
+    ]
+  },
+  "gaps": [],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-02",
+      "changes": "First contract, written from the Figma component, its description, the React code and design-system.md. Examples point into the golden examples; dont examples are checked by lintScreen in CI."
+    }
+  ]
+}

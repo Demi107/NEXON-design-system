@@ -47,6 +47,7 @@ function acceptedNames(accepts: string[]): { names: Set<string>; text: boolean; 
   return { names, text, placeholder };
 }
 
+const inRange = (v: unknown) => typeof v === 'number' && v >= 0 && v <= 100;
 function checkProps(kind: 'component' | 'pattern', name: string, props: Props | undefined, path: string, issues: Issue[]) {
   if (!props) return;
   const extra = (k: string) => (COMPONENTS.find((c) => c.name === name)?.props?.[k] as { alsoAccepts?: string[] } | undefined)?.alsoAccepts ?? [];
@@ -59,7 +60,8 @@ function checkProps(kind: 'component' | 'pattern', name: string, props: Props | 
   const spec = COMPONENTS.find((c) => c.name === name);
   if (!spec?.props) return;
   for (const [k, v] of Object.entries(props)) {
-    const p = spec.props[k];
+    const p = spec.props[k] as { type: string; options?: string[]; continuous?: boolean } | undefined;
+    if (p?.continuous) { if (!inRange(v)) issues.push({ level: 'error', path: `${path}.props.${k}`, rule: 'progress-range', message: `${name}.${k} is a number 0-100` }); continue; }
     if (p?.type === 'VARIANT' && p.options && !p.options.includes(String(v)))
       issues.push({ level: 'error', path: `${path}.props.${k}`, rule: 'variant-value', message: `${name}.${k} must be one of ${p.options.join(' | ')} (got "${String(v)}")` });
   }
@@ -159,6 +161,25 @@ function checkButtons(tree: UITree, issues: Issue[]) {
 }
 
 /** Structure + design rules + meaning. Pass the request context to also check ids and facts against it. */
+const NAV = ['Home', 'Lessons', 'Gallery', 'Me'];
+/** Fixed regions are filled with component props too: check them against the same contracts. */
+function checkFixed(tree: UITree, issues: Issue[]) {
+  for (const [k, raw] of Object.entries(tree.fixed ?? {})) {
+    const v = (raw ?? {}) as Props;
+    const path = `fixed.${k}`;
+    if (COMPONENT_NAMES.includes(k)) checkProps('component', k, v, path, issues);
+    if (k === 'Tabs') {
+      const items = (v.items as string[] | undefined) ?? [];
+      if (items.length < 2 || items.length > 4) issues.push({ level: 'error', path, rule: 'tabs-items', message: 'Tabs need 2-4 segments' });
+      if (v.selected !== undefined && !items.includes(String(v.selected)) && typeof v.selected !== 'number') issues.push({ level: 'error', path, rule: 'tabs-items', message: `Selected tab "${String(v.selected)}" is not one of the items` });
+      if (items.some((i) => /\s/.test(i.trim()))) issues.push({ level: 'warning', path, rule: 'tabs-items', message: 'Tab labels are one word' });
+    }
+    if (k === 'Bottom Nav' && v.active !== undefined && !NAV.includes(String(v.active))) issues.push({ level: 'error', path, rule: 'nav-active', message: `Bottom Nav active must be one of ${NAV.join(' | ')}` });
+    if (k === 'Timer' && v.Time !== undefined && !/^\d{1,2}:\d{2}$/.test(String(v.Time))) issues.push({ level: 'error', path, rule: 'timer-format', message: 'Timer Time is mm:ss' });
+    if (k === 'Empty State' && String(v.Title ?? '').trim().split(/\s+/).length > 3) issues.push({ level: 'warning', path, rule: 'empty-state-copy', message: 'Empty State title is 3 words max' });
+  }
+}
+
 export function validateTree(tree: UITree, ctx?: LintContext): ValidationResult {
   const issues: Issue[] = [];
   const spec = getTemplateSpec(tree.template);
@@ -189,6 +210,7 @@ export function validateTree(tree: UITree, ctx?: LintContext): ValidationResult 
 
   checkButtons(tree, issues);
   checkActions(tree, issues);
+  checkFixed(tree, issues);
   issues.push(...checkSemantics(tree, ctx));
 
   // One main CTA per layer: the screen layer = template's CTA Zone + any primary buttons inside slots.

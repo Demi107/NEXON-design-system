@@ -1,0 +1,204 @@
+{
+  "$contract": "doooodle.component-contract/1",
+  "component": "Bottom Nav",
+  "status": "In review",
+  "version": "1.0.0",
+  "updated": "2026-12-02",
+  "figma": {
+    "file": "Nv6JODgBtGSMimdioqHIWN",
+    "componentSet": "Bottom Nav",
+    "nodeId": "5012:157",
+    "componentKey": "1a71b3eb5ba961eb0c69728a7a2828c2264c34ab",
+    "variantCount": 1,
+    "boundTokens": [
+      "action/primary/bg",
+      "bg/inverse",
+      "radius/full",
+      "size/control-lg",
+      "space/1",
+      "space/4"
+    ]
+  },
+  "code": {
+    "import": "import { BottomNav } from '@doooodle/design-system'",
+    "export": "BottomNav",
+    "source": "src/components/BottomNav/BottomNav.tsx"
+  },
+  "appliesTo": "Doooodle iOS app (393 × 852), kids 4-10 and parent areas. Light mode.",
+  "overview": {
+    "summary": "Floating app navigation on tab roots: Home, Lessons, Create, Gallery, Me.",
+    "principle": "Only on tab roots; exactly one item active; labels always visible.",
+    "whyItMatters": "Hiding it inside lessons keeps kids focused; a fixed set of 4 places is easy to remember.",
+    "useWhen": [
+      "Tab Root screens."
+    ],
+    "notFor": [
+      {
+        "need": "Inside a lesson, quiz, chat or drawing",
+        "use": "Top Bar back"
+      },
+      {
+        "need": "Switching views in one screen",
+        "use": "Tabs"
+      }
+    ]
+  },
+  "anatomy": [
+    {
+      "part": "Bar",
+      "required": true,
+      "description": "Dark floating pill.",
+      "tokens": [
+        "bg/inverse",
+        "radius/full"
+      ]
+    },
+    {
+      "part": "Nav Items",
+      "required": true,
+      "description": "4 destinations.",
+      "tokens": []
+    },
+    {
+      "part": "Create FAB",
+      "required": true,
+      "description": "Icon Button Primary L (brush) in the middle.",
+      "tokens": [
+        "action/primary/bg"
+      ]
+    }
+  ],
+  "props": {
+    "active": {
+      "figma": "Nav Item State=Active",
+      "type": "string",
+      "options": [
+        "Home",
+        "Lessons",
+        "Gallery",
+        "Me"
+      ],
+      "required": true
+    },
+    "onNavigate": {
+      "figma": "-",
+      "type": "(id) => void"
+    },
+    "onCreate": {
+      "figma": "-",
+      "type": "() => void"
+    }
+  },
+  "figmaProps": {
+    "Home|Lessons|Gallery|Me": {
+      "type": "EXPOSED_INSTANCE"
+    }
+  },
+  "variantAxis": null,
+  "variants": [],
+  "states": [],
+  "tokens": [
+    {
+      "role": "Bar",
+      "tokens": "bg/inverse · radius/full"
+    },
+    {
+      "role": "FAB",
+      "tokens": "action/primary/bg · action/primary/fg"
+    },
+    {
+      "role": "Active",
+      "tokens": "text/on-inverse · brand/accent"
+    }
+  ],
+  "layout": [
+    "Floats 12px above the home indicator, margin space/5.",
+    "Hidden on lesson, practice, quiz, chat and fullscreen drawing."
+  ],
+  "content": {
+    "rules": [
+      "Fixed labels; never renamed per screen."
+    ],
+    "do": [
+      "Home",
+      "Lessons",
+      "Gallery",
+      "Me"
+    ],
+    "dont": []
+  },
+  "accessibility": {
+    "role": "navigation",
+    "contrast": [
+      {
+        "pair": "text/on-inverse on bg/inverse",
+        "ratio": 16.48,
+        "result": "AAA"
+      },
+      {
+        "pair": "action/primary/fg on action/primary/bg",
+        "ratio": 6.39,
+        "result": "AA text"
+      }
+    ],
+    "rules": [
+      "Tap targets ≥ 48×48 (kid-facing controls 56).",
+      "Create FAB label 'Start drawing'."
+    ]
+  },
+  "rules": [
+    {
+      "id": "nav-active",
+      "severity": "error",
+      "rule": "Active is one of Home | Lessons | Gallery | Me.",
+      "enforcedBy": "validateTree"
+    },
+    {
+      "id": "nav-tab-root",
+      "severity": "error",
+      "rule": "Only the Tab Root template has a Bottom Nav region.",
+      "enforcedBy": "Template spec"
+    }
+  ],
+  "examples": {
+    "do": [
+      {
+        "caption": "Tab Root: Home active",
+        "example": "Tab Root",
+        "path": "fixed.Bottom Nav"
+      }
+    ],
+    "dont": [
+      {
+        "caption": "Unknown destination",
+        "example": "Tab Root",
+        "path": "fixed.Bottom Nav",
+        "set": {
+          "active": "Shop"
+        },
+        "expect": "nav-active"
+      }
+    ]
+  },
+  "ai": {
+    "use": "Tab Root fixed region: set active.",
+    "avoid": "",
+    "rules": [
+      "active ∈ Home|Lessons|Gallery|Me."
+    ]
+  },
+  "migration": {
+    "replaces": [
+      "Menu Botton Bar",
+      "MenuBar 02 (icon-only)"
+    ]
+  },
+  "gaps": [],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-02",
+      "changes": "First contract, written from the Figma component, its description, the React code and design-system.md. Examples point into the golden examples; dont examples are checked by lintScreen in CI."
+    }
+  ]
+}

@@ -31,7 +31,8 @@
     "build": "npm run tokens && tsc -p tsconfig.build.json && vite build",
     "build-storybook": "storybook build",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "contracts": "python3 scripts/author/build_contracts.py && python3 scripts/author/build_contract_stories.py"
   },
   "peerDependencies": {
     "react": ">=18",

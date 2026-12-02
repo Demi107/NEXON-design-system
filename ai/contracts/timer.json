@@ -1,0 +1,257 @@
+{
+  "$contract": "doooodle.component-contract/1",
+  "component": "Timer",
+  "status": "In review",
+  "version": "1.0.0",
+  "updated": "2026-12-02",
+  "figma": {
+    "file": "Nv6JODgBtGSMimdioqHIWN",
+    "componentSet": "Timer",
+    "nodeId": "5021:433",
+    "componentKey": "ecde3c2fc3451950eef15aa38f5b2cc4160bdd21",
+    "variantCount": 3,
+    "boundTokens": [
+      "bg/surface",
+      "border/selected",
+      "feedback/error/bg",
+      "feedback/error/border",
+      "feedback/error/fg",
+      "feedback/warning/bg",
+      "feedback/warning/fg",
+      "radius/full",
+      "reward/star",
+      "space/0",
+      "space/2",
+      "space/3",
+      "text/primary"
+    ]
+  },
+  "code": {
+    "import": "import { Timer } from '@doooodle/design-system'",
+    "export": "Timer",
+    "source": "src/components/Drawing/Drawing.tsx"
+  },
+  "appliesTo": "Doooodle iOS app (393 × 852), kids 4-10 and parent areas. Light mode.",
+  "overview": {
+    "summary": "Countdown for practice and tests. Display only.",
+    "principle": "Time pressure is gentle: amber before red, and never on free drawing.",
+    "whyItMatters": "A sudden red timer stresses young kids; a calm countdown with a warning is enough.",
+    "useWhen": [
+      "Timed practice (Practice Canvas top-left).",
+      "Fullscreen drawing with a time goal."
+    ],
+    "notFor": [
+      {
+        "need": "Progress through steps",
+        "use": "Progress Bar"
+      }
+    ]
+  },
+  "anatomy": [
+    {
+      "part": "Pill",
+      "required": true,
+      "description": "White pill with outline.",
+      "tokens": [
+        "bg/surface",
+        "border/selected",
+        "radius/full"
+      ]
+    },
+    {
+      "part": "Icon",
+      "required": true,
+      "description": "timer, 20px.",
+      "tokens": []
+    },
+    {
+      "part": "Time",
+      "required": true,
+      "description": "label/lg mm:ss.",
+      "tokens": [
+        "text/primary"
+      ]
+    }
+  ],
+  "props": {
+    "time": {
+      "figma": "Time",
+      "type": "string mm:ss",
+      "required": true
+    },
+    "state": {
+      "figma": "State",
+      "type": "enum",
+      "options": [
+        "Running",
+        "Low time",
+        "Time's up"
+      ],
+      "default": "Running"
+    }
+  },
+  "figmaProps": {
+    "Time": {
+      "type": "TEXT"
+    },
+    "State": {
+      "type": "VARIANT",
+      "options": [
+        "Running",
+        "Low time",
+        "Time's up"
+      ]
+    }
+  },
+  "variantAxis": "State",
+  "variants": [
+    {
+      "name": "Running",
+      "figma": "State=Running",
+      "description": "Calm.",
+      "useWhen": [
+        "Most of the time."
+      ],
+      "avoid": []
+    },
+    {
+      "name": "Low time",
+      "figma": "State=Low time",
+      "description": "Amber + gentle pulse (last 10s).",
+      "useWhen": [],
+      "avoid": [
+        "Pulse with Reduce Motion on."
+      ]
+    },
+    {
+      "name": "Time's up",
+      "figma": "State=Time's up",
+      "description": "Red; app shows Dialog Confirm 'Time's up! Submit your drawing?'.",
+      "useWhen": [],
+      "avoid": []
+    }
+  ],
+  "states": [],
+  "tokens": [
+    {
+      "role": "Running",
+      "tokens": "bg/surface · border/selected"
+    },
+    {
+      "role": "Low time",
+      "tokens": "feedback/warning/bg · feedback/warning/fg"
+    },
+    {
+      "role": "Time's up",
+      "tokens": "feedback/error/bg · feedback/error/border · feedback/error/fg"
+    }
+  ],
+  "layout": [
+    "Top-left of the Practice Canvas, or floating in Fullscreen Drawing."
+  ],
+  "content": {
+    "rules": [
+      "mm:ss only."
+    ],
+    "do": [
+      "05:00",
+      "12:30"
+    ],
+    "dont": [
+      "5 minutes left!!"
+    ]
+  },
+  "accessibility": {
+    "role": "timer; aria-live assertive only for Low time / Time's up",
+    "contrast": [
+      {
+        "pair": "text/primary on bg/surface",
+        "ratio": 16.2,
+        "result": "AAA"
+      },
+      {
+        "pair": "feedback/warning/fg on feedback/warning/bg",
+        "ratio": 6.11,
+        "result": "AA text"
+      },
+      {
+        "pair": "feedback/error/fg on feedback/error/bg",
+        "ratio": 5.87,
+        "result": "AA text"
+      }
+    ],
+    "rules": [
+      "Tap targets ≥ 48×48 (kid-facing controls 56).",
+      "Not focusable."
+    ]
+  },
+  "rules": [
+    {
+      "id": "timer-format",
+      "severity": "error",
+      "rule": "Time is mm:ss.",
+      "enforcedBy": "validateTree"
+    },
+    {
+      "id": "variant-value",
+      "severity": "error",
+      "rule": "State is Running | Low time | Time's up.",
+      "enforcedBy": "validateTree"
+    },
+    {
+      "id": "timer-no-free-draw",
+      "severity": "warning",
+      "rule": "No timer on free drawing.",
+      "enforcedBy": "Design review"
+    }
+  ],
+  "examples": {
+    "do": [
+      {
+        "caption": "Fullscreen Drawing: 12:30 running",
+        "example": "Fullscreen Drawing",
+        "path": "fixed.Timer"
+      }
+    ],
+    "dont": [
+      {
+        "caption": "Time not in mm:ss",
+        "example": "Fullscreen Drawing",
+        "path": "fixed.Timer",
+        "set": {
+          "Time": "five minutes"
+        },
+        "expect": "timer-format"
+      },
+      {
+        "caption": "Unknown state",
+        "example": "Fullscreen Drawing",
+        "path": "fixed.Timer",
+        "set": {
+          "State": "Done"
+        },
+        "expect": "variant-value"
+      }
+    ]
+  },
+  "ai": {
+    "use": "Fixed Timer region; Practice Canvas Timer prop.",
+    "avoid": "Timers on free draw.",
+    "rules": [
+      "Time mm:ss; State from the app."
+    ]
+  },
+  "migration": {
+    "replaces": [
+      "Timer (pink outline chip)"
+    ]
+  },
+  "gaps": [],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-02",
+      "changes": "First contract, written from the Figma component, its description, the React code and design-system.md. Examples point into the golden examples; dont examples are checked by lintScreen in CI."
+    }
+  ]
+}

@@ -1,0 +1,243 @@
+{
+  "$contract": "doooodle.component-contract/1",
+  "component": "Search Bar",
+  "status": "In review",
+  "version": "1.0.0",
+  "updated": "2026-12-02",
+  "figma": {
+    "file": "Nv6JODgBtGSMimdioqHIWN",
+    "componentSet": "Search Bar",
+    "nodeId": "5026:526",
+    "componentKey": "888f0e62786854178371228911e3bf8f6cbeb94a",
+    "variantCount": 2,
+    "boundTokens": [
+      "action/tertiary/bg",
+      "bg/sunken",
+      "border/focus",
+      "radius/full",
+      "size/control-lg",
+      "size/control-md",
+      "space/0",
+      "space/2",
+      "space/6",
+      "text/primary",
+      "text/tertiary"
+    ]
+  },
+  "code": {
+    "import": "import { SearchBar } from '@doooodle/design-system'",
+    "export": "SearchBar",
+    "source": "src/components/SearchBar/SearchBar.tsx"
+  },
+  "appliesTo": "Doooodle iOS app (393 × 852), kids 4-10 and parent areas. Light mode.",
+  "overview": {
+    "summary": "Search field for Gallery, Lessons and chat history.",
+    "principle": "Search is a pill with clear and cancel; results show below as Chips + list.",
+    "whyItMatters": "One 56px pill replaces a 46px box with a 16px clear icon.",
+    "useWhen": [
+      "Top of Gallery / Lessons tab roots."
+    ],
+    "notFor": [
+      {
+        "need": "Forms",
+        "use": "Input"
+      }
+    ]
+  },
+  "anatomy": [
+    {
+      "part": "Pill",
+      "required": true,
+      "description": "56 tall, sunken.",
+      "tokens": [
+        "bg/sunken",
+        "radius/full",
+        "size/control-lg"
+      ]
+    },
+    {
+      "part": "Query",
+      "required": true,
+      "description": "body/md; placeholder text/tertiary.",
+      "tokens": [
+        "text/primary",
+        "text/tertiary"
+      ]
+    },
+    {
+      "part": "Clear",
+      "required": false,
+      "description": "Icon Button Tertiary.",
+      "tokens": [
+        "action/tertiary/*"
+      ]
+    },
+    {
+      "part": "Cancel",
+      "required": false,
+      "description": "Tertiary Button.",
+      "tokens": []
+    }
+  ],
+  "props": {
+    "value": {
+      "figma": "Query",
+      "type": "string",
+      "required": true
+    },
+    "onChange": {
+      "figma": "-",
+      "type": "(v) => void",
+      "required": true
+    },
+    "placeholder": {
+      "figma": "Query (placeholder)",
+      "type": "string"
+    },
+    "onCancel": {
+      "figma": "Cancel",
+      "type": "() => void"
+    }
+  },
+  "figmaProps": {
+    "Query": {
+      "type": "TEXT"
+    },
+    "State": {
+      "type": "VARIANT",
+      "options": [
+        "Empty",
+        "Typing"
+      ]
+    }
+  },
+  "variantAxis": "State",
+  "variants": [
+    {
+      "name": "Empty",
+      "figma": "State=Empty",
+      "description": "Placeholder.",
+      "useWhen": [],
+      "avoid": []
+    },
+    {
+      "name": "Typing",
+      "figma": "State=Typing",
+      "description": "Focus ring + Clear + Cancel.",
+      "useWhen": [],
+      "avoid": []
+    }
+  ],
+  "states": [],
+  "tokens": [
+    {
+      "role": "Pill",
+      "tokens": "bg/sunken · radius/full"
+    },
+    {
+      "role": "Focus",
+      "tokens": "border/focus"
+    },
+    {
+      "role": "Placeholder",
+      "tokens": "text/tertiary"
+    }
+  ],
+  "layout": [
+    "Full width under the Top Bar.",
+    "Results: Chips for filters, then list/grid."
+  ],
+  "content": {
+    "rules": [
+      "Placeholder names what can be found."
+    ],
+    "do": [
+      "Search your drawings"
+    ],
+    "dont": [
+      "Search..."
+    ]
+  },
+  "accessibility": {
+    "role": "searchbox",
+    "contrast": [
+      {
+        "pair": "text/tertiary on bg/sunken",
+        "ratio": 4.24,
+        "result": "AA large / non-text"
+      }
+    ],
+    "rules": [
+      "Tap targets ≥ 48×48 (kid-facing controls 56).",
+      "Clear has aria-label 'Clear search'."
+    ]
+  },
+  "rules": [
+    {
+      "id": "variant-value",
+      "severity": "error",
+      "rule": "State Empty | Typing.",
+      "enforcedBy": "validateTree"
+    },
+    {
+      "id": "search-local",
+      "severity": "warning",
+      "rule": "Searching is local to the screen (no app action); results come from the app, never from the AI.",
+      "enforcedBy": "Design review"
+    }
+  ],
+  "examples": {
+    "do": [
+      {
+        "caption": "Search Bar in a Tab Root section",
+        "example": "Tab Root",
+        "path": "slots.Sections[0]",
+        "replace": {
+          "component": "Search Bar",
+          "props": {
+            "Query": "",
+            "State": "Empty"
+          }
+        }
+      }
+    ],
+    "dont": [
+      {
+        "caption": "Unknown state",
+        "example": "Tab Root",
+        "path": "slots.Sections[0]",
+        "replace": {
+          "component": "Search Bar",
+          "props": {
+            "State": "Open"
+          }
+        },
+        "expect": "variant-value"
+      }
+    ]
+  },
+  "ai": {
+    "use": "Tab Root sections (Gallery, Lessons).",
+    "avoid": "",
+    "rules": []
+  },
+  "migration": {
+    "replaces": [
+      "Search box"
+    ]
+  },
+  "gaps": [
+    {
+      "item": "Placeholder contrast",
+      "need": "text/tertiary on bg/sunken is 4.24:1, below 4.5:1 for body text.",
+      "proposal": "Use text/secondary for the placeholder, or a bg/surface pill with border/default. Decide in Figma, then update the token here."
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-02",
+      "changes": "First contract, written from the Figma component, its description, the React code and design-system.md. Examples point into the golden examples; dont examples are checked by lintScreen in CI."
+    }
+  ]
+}

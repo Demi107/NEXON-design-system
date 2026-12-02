@@ -40,7 +40,7 @@ export const Section = ({ n, title, lead, children }: { n?: number | string; tit
   </section>
 );
 
-const Table = ({ head, rows }: { head: string[]; rows: ReactNode[][] }) => (
+export const Table = ({ head, rows }: { head: string[]; rows: ReactNode[][] }) => (
   <div className="dd-doc__table-wrap">
     <table className="dd-doc__table">
       <thead><tr>{head.map((h) => <th key={h}>{h}</th>)}</tr></thead>
@@ -48,7 +48,7 @@ const Table = ({ head, rows }: { head: string[]; rows: ReactNode[][] }) => (
     </table>
   </div>
 );
-const Code = ({ children }: { children: ReactNode }) => <code className="dd-doc__code">{children}</code>;
+export const Code = ({ children }: { children: ReactNode }) => <code className="dd-doc__code">{children}</code>;
 const tokens = (s: string) => s.split(' · ').map((t, i) => <div key={i}><Code>{t}</Code></div>);
 
 export function ContractHeader({ c }: { c: Contract }) {
@@ -170,7 +170,7 @@ export const Rules = ({ c }: { c: Contract }) => (
     <Code key="i">{r.id}</Code>,
     <span key="s" className={`dd-doc__pill dd-doc__pill--${r.severity === 'error' ? 'err' : 'warn'}`}>{r.severity}</span>,
     r.rule,
-    <span key="e" className={r.enforcedBy === 'review' ? 'dd-doc__muted' : 'dd-doc__auto'}>{r.enforcedBy === 'review' ? 'Design review' : <><Icon name="check" size={14} /> {r.enforcedBy}</>}</span>,
+    <span key="e" className={/validateTree|checkContent/.test(r.enforcedBy) ? 'dd-doc__auto' : 'dd-doc__muted'}>{/validateTree|checkContent/.test(r.enforcedBy) ? <><Icon name="check" size={14} /> {r.enforcedBy}</> : r.enforcedBy === 'review' ? 'Design review' : r.enforcedBy}</span>,
   ])} />
 );
 

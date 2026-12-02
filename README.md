@@ -49,7 +49,7 @@ import { Lesson, PracticeCanvas, ToolDock } from '@doooodle/design-system';
 | `ai/product-context.md` | What Doooodle is: navigation, learning structure, glossary, what is NOT in the product (DRAFT from Figma) |
 | `ai/screen-rules.json` | Action catalog (what buttons and cards may do) + per-template intents and composition rules (DRAFT) |
 | `ai/examples/*.json` | One golden example per template: few-shot for the model, fixtures for tests and stories |
-| `ai/contracts/*.json` | Component contracts (one per component, Button first). Rendered for humans on the Storybook "Contract" page and sent to Claude in the system prompt |
+| `ai/contracts/*.json` | Component contracts, one per component (30). Rendered for humans in Storybook (**Contracts**); only each contract's short `ai` block goes into the runtime prompt |
 | `ai/` | Machine-readable contracts: `design-system.md` (UI rules), `content-rules.md` (Banana voice, copy, child safety), `ui-tree.schema.json` (structured output schema), `tokens.json`, `components.json`, `templates.json` |
 
 ### Templates and slots (Figma ⇄ code)
@@ -115,6 +115,7 @@ const result = validateTree(tree);   // { valid, issues: [{ level, path, rule, m
 | `slot-required` / `slot-min` / `slot-max` | Figma `slotSettings` (min/max children) |
 | `slot-accepts` | Each slot only takes what its `accepts` list allows |
 | `variant-value` | Variant props use valid options (`Size: "XL"` fails) |
+| `list-row-value` · `stage-one-hue` · `chip-one-size` · `progress-range` · `tabs-items` · `nav-active` · `timer-format` · `empty-state-copy` | Component contract rules: Toggle rows carry their Value, one hue per stage, one Chip size per group, numbers 0-100, valid tabs / nav / timer, short Empty State titles |
 | `button-surface` · `button-social` · `button-runtime-state` | Appearance follows the background; Social only in parent sign-in; AI outputs State Default or Disabled only |
 | `token-only` | Text styles, spacing and colors are tokens |
 | `icon` | Icons exist in the 33-icon set |

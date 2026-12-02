@@ -19,23 +19,27 @@ Slots:
 ### Lesson Card
 Entry point to a stage or lesson.
 Props: Title: text · Meta: text · Layout: Vertical|Horizontal (=Vertical) · State: In progress|Locked|Completed (=In progress)
-Use: Vertical: 2-col grid (170 wide) · Horizontal: list rows
-Don't: Mixing hues inside one card · Opacity on locked text
+Use: Stage Overview Lessons slot; stages via Card Grid.
+Avoid: Invented lessons; mixed hues in one stage.
+Rules: Stage hue for all its lessons. · Ids, titles, progress from context.
 
 ### Progress Bar
 Show completion.
 Props: Label: text · Size: M|S (=M) · Value: 0|25|50|75|100 (=0)
-Use: Lesson / question progress · Streak goals · Onboarding steps
-Don't: 4px hairlines · M without a % or 'x of y' text
+Use: Fixed region in Lesson, Quiz, onboarding; Progress on cards.
+Avoid: Invented numbers.
+Rules: Number 0-100 from the context.
 
 ### Tag
 Non-interactive label for level, status, counts, category.
 Props: Label: text · Leading icon: bool · Leading glyph: Icon/<name> · Tone: Neutral|Brand|Violet|Pink|Lime|Sky|Peach|Success|Warning|Error|Inverse (=Neutral) · Size: M|S (=M)
-Use: Brand: level/info · Success: completed · Warning: streak/attention · Error: missed · Neutral: meta · Violet/Pink/Lime/Sky/Peach: category code matching the card hue · Inverse: on photos
-Don't: Making it tappable · Text <14px · More than 2 per card
+Use: Status and meta on cards and result stats.
+Avoid: Making tags tappable; >2 per card.
+Rules: Tone by meaning; category tag hue = card hue.
 
 ### Top Bar
 Screen header.
 Props: Title: text · Show back: bool · Show action: bool · Type: Compact|Large title (=Compact)
-Use: Compact: inner screens (back + title) · Large title: tab-root screens
-Don't: Pairing with another header component · Titles >1 line
+Use: Fixed region: set Title (and Type).
+Avoid: Long titles.
+Rules: Title ≤ 3 words; names from context only.

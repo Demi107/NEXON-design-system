@@ -884,13 +884,9 @@
                   ]
                 },
                 "Value": {
-                  "enum": [
-                    "0",
-                    "25",
-                    "50",
-                    "75",
-                    "100"
-                  ]
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
                 }
               },
               "additionalProperties": true

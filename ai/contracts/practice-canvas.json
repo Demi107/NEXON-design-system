@@ -1,0 +1,217 @@
+{
+  "$contract": "doooodle.component-contract/1",
+  "component": "Practice Canvas",
+  "status": "In review",
+  "version": "1.0.0",
+  "updated": "2026-12-02",
+  "figma": {
+    "file": "Nv6JODgBtGSMimdioqHIWN",
+    "componentSet": "Practice Canvas",
+    "nodeId": "5023:486",
+    "componentKey": "afd2b280e97ecbc1c8fd502e457c9e87876112d9",
+    "variantCount": 1,
+    "boundTokens": [
+      "accent/cream/bg",
+      "action/tool/bg",
+      "bg/surface",
+      "border/selected",
+      "brand/accent",
+      "radius/full",
+      "radius/lg",
+      "radius/xl",
+      "space/0",
+      "space/1",
+      "space/2",
+      "space/3",
+      "text/primary",
+      "text/tertiary"
+    ]
+  },
+  "code": {
+    "import": "import { PracticeCanvas } from '@doooodle/design-system'",
+    "export": "PracticeCanvas",
+    "source": "src/components/Drawing/Drawing.tsx"
+  },
+  "appliesTo": "Doooodle iOS app (393 × 852), kids 4-10 and parent areas. Light mode.",
+  "overview": {
+    "summary": "The drawing surface in a lesson, with Timer, Magic Lens, Undo and Ask Banana.",
+    "principle": "Paper first: controls sit in the corners and never cover the drawing.",
+    "whyItMatters": "One component replaces two legacy practice spaces and loose control squares.",
+    "useWhen": [
+      "Lesson Activity on the Practice tab (drawing)."
+    ],
+    "notFor": [
+      {
+        "need": "Tutorial video",
+        "use": "Video Player (gap)"
+      },
+      {
+        "need": "Choosing answers",
+        "use": "Question Block"
+      }
+    ]
+  },
+  "anatomy": [
+    {
+      "part": "Paper",
+      "required": true,
+      "description": "accent/cream/bg, radius/xl, 353 × 360-480.",
+      "tokens": [
+        "accent/cream/bg",
+        "radius/xl"
+      ]
+    },
+    {
+      "part": "Top controls",
+      "required": true,
+      "description": "Timer (left), Magic Lens (right).",
+      "tokens": []
+    },
+    {
+      "part": "Artwork slot",
+      "required": true,
+      "description": "Tracing guide / image / <canvas>.",
+      "tokens": []
+    },
+    {
+      "part": "Bottom controls",
+      "required": true,
+      "description": "Undo, Ask Banana.",
+      "tokens": [
+        "action/tool/bg"
+      ]
+    }
+  ],
+  "props": {
+    "timer": {
+      "figma": "Timer (exposed)",
+      "type": "TimerProps | null"
+    },
+    "magicLens": {
+      "figma": "Magic Lens State=Selected",
+      "type": "boolean"
+    },
+    "onUndo": {
+      "figma": "Undo",
+      "type": "() => void"
+    },
+    "onAskBanana": {
+      "figma": "Ask Banana",
+      "type": "() => void"
+    },
+    "children": {
+      "figma": "Artwork slot",
+      "type": "ReactNode"
+    },
+    "height": {
+      "figma": "-",
+      "type": "number",
+      "note": "360-480."
+    }
+  },
+  "figmaProps": {
+    "Timer|Magic Lens|Undo|Ask Banana": {
+      "type": "EXPOSED_INSTANCE"
+    },
+    "Artwork slot": {
+      "type": "SLOT"
+    }
+  },
+  "variantAxis": null,
+  "variants": [],
+  "states": [
+    {
+      "name": "Magic Lens on",
+      "figma": "Tool Button State=Selected",
+      "behavior": "Shows color helper overlay."
+    }
+  ],
+  "tokens": [
+    {
+      "role": "Paper",
+      "tokens": "accent/cream/bg · radius/xl · space/3"
+    },
+    {
+      "role": "Controls",
+      "tokens": "action/tool/*"
+    }
+  ],
+  "layout": [
+    "Width = content width (353), height 360-480.",
+    "Tool Dock directly below."
+  ],
+  "content": {
+    "rules": [
+      "The instruction above the canvas says what to draw (body/lg)."
+    ],
+    "do": [],
+    "dont": []
+  },
+  "accessibility": {
+    "role": "img region with labelled controls",
+    "contrast": [
+      {
+        "pair": "text/primary on accent/cream/bg",
+        "ratio": 15.63,
+        "result": "AAA"
+      }
+    ],
+    "rules": [
+      "Tap targets ≥ 48×48 (kid-facing controls 56).",
+      "Ask Banana and Undo have aria-labels."
+    ]
+  },
+  "rules": [
+    {
+      "id": "tab-activity",
+      "severity": "error",
+      "rule": "Practice Canvas only on the Practice tab.",
+      "enforcedBy": "validateTree"
+    },
+    {
+      "id": "timer-format",
+      "severity": "error",
+      "rule": "Timer prop is mm:ss.",
+      "enforcedBy": "Design review"
+    }
+  ],
+  "examples": {
+    "do": [
+      {
+        "caption": "Lesson: canvas with a 05:00 timer",
+        "example": "Lesson",
+        "path": "slots.Activity[0]"
+      }
+    ],
+    "dont": [
+      {
+        "caption": "Canvas on the Vocabulary tab",
+        "example": "Lesson",
+        "path": "fixed.Tabs",
+        "set": {
+          "selected": "Vocabulary"
+        },
+        "expect": "tab-activity"
+      }
+    ]
+  },
+  "ai": {
+    "use": "Lesson Activity, Practice tab, followed by Tool Dock.",
+    "avoid": "Other tabs.",
+    "rules": []
+  },
+  "migration": {
+    "replaces": [
+      "Practice Space",
+      "Funtion top"
+    ]
+  },
+  "gaps": [],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-02",
+      "changes": "First contract, written from the Figma component, its description, the React code and design-system.md. Examples point into the golden examples; dont examples are checked by lintScreen in CI."
+    }
+  ]
+}

@@ -20,8 +20,9 @@ Slots:
 ### Timer
 Countdown for practice/test. Display only.
 Props: Time: text · State: Running|Low time|Time's up (=Running)
-Use: Running → Low time (last 10s) → Time's up
-Don't: Making it tappable · Showing in free-draw
+Use: Fixed Timer region; Practice Canvas Timer prop.
+Avoid: Timers on free draw.
+Rules: Time mm:ss; State from the app.
 
 ### Tool Button Collapse / Camera / Ask Banana
 
@@ -30,5 +31,6 @@ Don't: Making it tappable · Showing in free-draw
 ### Tool Dock
 Color row + tool row for drawing.
 Props: Mode: Expanded|Collapsed (=Expanded)
-Use: Expanded: below Practice Canvas in lessons · Collapsed: floating pill in fullscreen drawing
-Don't: More than 5 visible swatches · No Selected tool
+Use: Lesson Activity after Practice Canvas (Practice tab).
+Avoid: Other tabs.
+Rules: Mode Expanded in lessons.

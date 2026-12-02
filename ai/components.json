@@ -659,7 +659,9 @@
       "50",
       "75",
       "100"
-     ]
+     ],
+     "continuous": true,
+     "note": "Figma variants 0|25|50|75|100 are snap points; code and AI accept any number 0-100."
     }
    },
    "use": [

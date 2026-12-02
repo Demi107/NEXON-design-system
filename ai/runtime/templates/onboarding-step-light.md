@@ -39,13 +39,15 @@ Labels: Verb first, ≤ 3 words: 'Next lesson', 'Let's go!', 'Check'. Good: Next
 ### Chip
 Selectable pill for single/multi choice among short options.
 Props: Label: text · Leading icon: bool · Leading glyph: Icon/<name> · Size: L|M (=L) · State: Default|Selected|Disabled (=Default)
-Use: Emotion check-in · Favourite topics · Filters / categories
-Don't: Navigation or actions · Non-interactive labels (use Tag) · Random colors per chip
+Use: Short choices: moods, topics, filters. Wrap stack, one Size per group; set_mood / set_topic when the choice is saved.
+Avoid: Actions (Button), labels nobody taps (Tag), quiz answers (Answer Option).
+Rules: Selected shows a check, max 3 words.
 
 ### List Row
 Settings / profile / notification row.
 Props: Label: text · Leading icon: bool · Leading glyph: Icon/<name> · Trailing: Chevron|Toggle|None (=Chevron)
-Use: Chevron: navigates · Toggle: instant setting · None: info
-Don't: Rows shorter than 56
+Use: Settings groups under Section Headers.
+Avoid: Lessons, choices.
+Rules: Toggle rows need Value On|Off from context; every row has an action.
 
 ### Step bar
