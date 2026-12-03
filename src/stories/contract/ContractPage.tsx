@@ -63,7 +63,9 @@ function DontExample({ e }: { e: ContractExample }) {
   );
 }
 
-export function ContractPage({ c }: { c: ContractV1 }) {
+import type { ReactNode } from 'react';
+
+export function ContractPage({ c, playground }: { c: ContractV1; playground?: ReactNode }) {
   const base = c as unknown as Contract;
   const slug = c.component.toLowerCase().replace(/ /g, '-');
   let i = 0;
@@ -71,6 +73,11 @@ export function ContractPage({ c }: { c: ContractV1 }) {
   return (
     <div className="dd-doc">
       <ContractHeader c={base} />
+      {playground && (
+        <Section n={n()} title="Try it" lead="Live component: change the props in the controls below. The same story with the full Controls and Actions panels is the Playground entry in the sidebar.">
+          {playground}
+        </Section>
+      )}
       <Section n={n()} title="Overview">
         <Principle c={base} />
         <h3 className="dd-doc__h3">Use when</h3>
