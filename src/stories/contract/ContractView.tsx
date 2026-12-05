@@ -54,16 +54,16 @@ const tokens = (s: string) => s.split(' · ').map((t, i) => <div key={i}><Code>{
 export function ContractHeader({ c }: { c: Contract }) {
   return (
     <header className="dd-doc__header">
-      <div className="dd-doc__eyebrow">Component contract</div>
+      <div className="dd-doc__eyebrow">{({ pattern: 'Pattern', template: 'Template' } as Record<string, string>)[(c as { layer?: string }).layer ?? ''] ?? 'Component'} contract</div>
       <h1 className="dd-doc__h1">{c.component}</h1>
       <p className="dd-doc__summary">{c.overview.summary}</p>
       <dl className="dd-doc__meta">
-        <div><dt>Status</dt><dd><span className="dd-doc__pill dd-doc__pill--ok">{c.status}</span></dd></div>
+        <div><dt>Status</dt><dd><span className={`dd-doc__pill dd-doc__pill--${c.status === 'Approved' ? 'ok' : 'warn'}`}>{c.status}</span></dd></div>
         <div><dt>Version</dt><dd>{c.version}</dd></div>
         <div><dt>Updated</dt><dd>{c.updated}</dd></div>
         <div><dt>Figma</dt><dd><a href={figmaUrl(c)} target="_blank" rel="noreferrer">{c.figma.componentSet} · {c.figma.nodeId}</a></dd></div>
         <div><dt>Code</dt><dd><Code>{c.code.source}</Code></dd></div>
-        <div><dt>For AI</dt><dd><Code>ai/contracts/{c.component.toLowerCase().replace(/ /g, '-')}.json</Code></dd></div>
+        <div><dt>For AI</dt><dd><Code>{(c as { file?: string }).file ?? `ai/contracts/${c.component.toLowerCase().replace(/ /g, '-')}.json`}</Code></dd></div>
       </dl>
       <p className="dd-doc__applies">{c.appliesTo}</p>
     </header>

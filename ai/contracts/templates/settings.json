@@ -1,0 +1,178 @@
+{
+  "$contract": "doooodle.layer-contract/1",
+  "layer": "template",
+  "component": "Settings",
+  "file": "ai/contracts/templates/settings.json",
+  "status": "In review",
+  "version": "1.0.0",
+  "updated": "2026-12-05",
+  "figma": {
+    "file": "Nv6JODgBtGSMimdioqHIWN",
+    "componentSet": "Settings",
+    "nodeId": "5039:1129",
+    "componentKey": "83645243394f3a7f03ac11ce11c397685dd30f79"
+  },
+  "code": {
+    "import": "import { Settings } from '@doooodle/design-system'",
+    "export": "Settings",
+    "source": "src/templates/Templates.tsx"
+  },
+  "appliesTo": "Doooodle iOS app, 320-430 wide (designed at 393). Light mode.",
+  "overview": {
+    "summary": "Profile and settings for parents: groups of List Rows.",
+    "principle": "Settings apply instantly; values come from the app.",
+    "whyItMatters": "",
+    "useWhen": [
+      "Me → Settings, parent area."
+    ],
+    "notFor": [
+      {
+        "need": "Kid choices",
+        "use": "Onboarding Step - Light"
+      }
+    ]
+  },
+  "background": "bg/canvas",
+  "scrolls": false,
+  "noCTA": true,
+  "regions": [
+    {
+      "kind": "fixed",
+      "name": "Top Bar",
+      "props": {
+        "Type": "Compact"
+      }
+    },
+    {
+      "kind": "fixed",
+      "name": "Profile row: Avatar L + name + Tag"
+    },
+    {
+      "kind": "slot",
+      "name": "Groups",
+      "accepts": [
+        "Section Header",
+        "List Row"
+      ],
+      "required": true,
+      "min": 1,
+      "rules": [
+        "1-6 rows per group",
+        "destructive rows last"
+      ]
+    }
+  ],
+  "overlays": [],
+  "screen": {
+    "intents": [
+      "settings",
+      "me.settings"
+    ],
+    "compose": [
+      "Parent-facing: adult tone, Size M buttons allowed.",
+      "Groups: Section Header + List Rows. Toggles use toggle_setting, sub-pages use open_setting. Log out last, in its own group."
+    ],
+    "actions": [
+      {
+        "id": "toggle_setting",
+        "effect": "Turn a setting on/off",
+        "params": {
+          "key": [
+            "magic_lens",
+            "music",
+            "sound"
+          ]
+        }
+      },
+      {
+        "id": "open_setting",
+        "effect": "Open a settings sub-page",
+        "params": {
+          "key": [
+            "language",
+            "music",
+            "sound",
+            "parent"
+          ]
+        }
+      },
+      {
+        "id": "log_out",
+        "effect": "Log out (app asks for confirmation; parent area only)",
+        "params": {}
+      },
+      {
+        "id": "go_back",
+        "effect": "Previous screen",
+        "params": {}
+      }
+    ]
+  },
+  "composition": {
+    "contains": [
+      "Avatar",
+      "List Row",
+      "Section Header",
+      "Tag",
+      "Top Bar"
+    ],
+    "usedIn": [],
+    "placement": [],
+    "slots": [],
+    "aiPlaces": false
+  },
+  "goldenExample": "ai/examples/settings.json",
+  "rules": [
+    {
+      "id": "slot-accepts",
+      "severity": "error",
+      "rule": "Slots take only what they accept.",
+      "enforcedBy": "validateTree"
+    },
+    {
+      "id": "action-not-allowed",
+      "severity": "error",
+      "rule": "Only this template's actions.",
+      "enforcedBy": "validateTree"
+    },
+    {
+      "id": "one-main-cta",
+      "severity": "error",
+      "rule": "One main CTA per layer.",
+      "enforcedBy": "validateTree"
+    },
+    {
+      "id": "list-row-value",
+      "severity": "error",
+      "rule": "Toggle row without its value",
+      "enforcedBy": "validateTree"
+    }
+  ],
+  "examples": {
+    "do": [
+      {
+        "caption": "Golden example: Settings",
+        "example": "Settings"
+      }
+    ],
+    "dont": [
+      {
+        "caption": "Toggle row without its value",
+        "example": "Settings",
+        "path": "slots.Groups[1]",
+        "set": {
+          "props.Value": null
+        },
+        "expect": "list-row-value"
+      }
+    ]
+  },
+  "gaps": [],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-05",
+      "changes": "First contract: regions from templates.json, intents / compose / actions from screen-rules.json, nesting from relationships.json."
+    }
+  ]
+}

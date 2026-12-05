@@ -1,0 +1,115 @@
+{
+  "$contract": "doooodle.layer-contract/1",
+  "layer": "pattern",
+  "component": "Card Grid",
+  "file": "ai/contracts/patterns/card-grid.json",
+  "status": "In review",
+  "version": "1.0.0",
+  "updated": "2026-12-05",
+  "figma": {
+    "file": "Nv6JODgBtGSMimdioqHIWN",
+    "componentSet": "Card Grid",
+    "nodeId": "5030:889",
+    "componentKey": "21d992b4450f85381d631b28314fa23478cfbe6c"
+  },
+  "code": {
+    "import": "import { CardGrid } from '@doooodle/design-system'",
+    "export": "CardGrid",
+    "source": "src/patterns/Patterns.tsx"
+  },
+  "appliesTo": "Doooodle iOS app, 320-430 wide (designed at 393). Light mode.",
+  "overview": {
+    "summary": "A titled grid or list of Lesson Cards (stages on Home, browse lists).",
+    "principle": "Each stage keeps its own hue, in the fixed rotation.",
+    "whyItMatters": "Kids recognise stages by color across the whole app.",
+    "useWhen": [
+      "Home: continue learning.",
+      "Browse and search lists (List layout)."
+    ],
+    "notFor": [
+      {
+        "need": "Lessons of one stage",
+        "use": "Stage Overview Lessons slot"
+      }
+    ]
+  },
+  "props": {
+    "Layout": {
+      "figma": "Layout",
+      "type": "enum",
+      "options": [
+        "Grid",
+        "List"
+      ]
+    }
+  },
+  "exposed": [
+    "Header",
+    "Card 1",
+    "Card 2",
+    "Card 3",
+    "Card 4"
+  ],
+  "composition": {
+    "contains": [
+      "Lesson Card",
+      "Section Header"
+    ],
+    "usedIn": [
+      "Tab Root"
+    ],
+    "placement": [
+      "accepts"
+    ],
+    "slots": [
+      "Tab Root · Sections"
+    ],
+    "aiPlaces": true
+  },
+  "layout": [
+    "Grid on Home/browse, List in search & lesson lists",
+    "Hue rotation violet→pink→lime→sky→peach→cream"
+  ],
+  "rules": [
+    {
+      "id": "context-ref",
+      "severity": "error",
+      "rule": "Stage and lesson ids exist in the context.",
+      "enforcedBy": "validateTree"
+    },
+    {
+      "id": "action-required",
+      "severity": "error",
+      "rule": "Every card opens something.",
+      "enforcedBy": "validateTree"
+    }
+  ],
+  "examples": {
+    "do": [
+      {
+        "caption": "Home: two stages in a grid",
+        "example": "Tab Root",
+        "path": "slots.Sections[3]"
+      }
+    ],
+    "dont": [
+      {
+        "caption": "Stage that does not exist",
+        "example": "Tab Root",
+        "path": "slots.Sections[3].cards[0]",
+        "set": {
+          "action.params.stageId": "stage-99"
+        },
+        "expect": "context-ref"
+      }
+    ]
+  },
+  "gaps": [],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-05",
+      "changes": "First contract: structure from templates.json and the Figma pattern, nesting from relationships.json."
+    }
+  ]
+}

@@ -32,7 +32,7 @@
     "build-storybook": "storybook build",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "contracts": "python3 scripts/author/build_contracts.py && python3 scripts/author/build_relationships.py && python3 scripts/author/build_contract_stories.py",
+    "contracts": "python3 scripts/author/build_contracts.py && python3 scripts/author/build_relationships.py && python3 scripts/author/build_contract_stories.py && python3 scripts/author/build_layer_contracts.py",
     "eval": "vite-node scripts/eval.ts",
     "test:browser": "playwright test --project=a11y --project=widths"
   },

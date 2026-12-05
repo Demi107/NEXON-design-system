@@ -1,0 +1,184 @@
+{
+  "$contract": "doooodle.layer-contract/1",
+  "layer": "template",
+  "component": "Stage Overview",
+  "file": "ai/contracts/templates/stage-overview.json",
+  "status": "In review",
+  "version": "1.0.0",
+  "updated": "2026-12-05",
+  "figma": {
+    "file": "Nv6JODgBtGSMimdioqHIWN",
+    "componentSet": "Stage Overview",
+    "nodeId": "5039:1112",
+    "componentKey": "e09a8fd1190e453436ab18138b0a7b3ab2b672bb"
+  },
+  "code": {
+    "import": "import { StageOverview } from '@doooodle/design-system'",
+    "export": "StageOverview",
+    "source": "src/templates/Templates.tsx"
+  },
+  "appliesTo": "Doooodle iOS app, 320-430 wide (designed at 393). Light mode.",
+  "overview": {
+    "summary": "All lessons of one stage, in the stage hue, with progress.",
+    "principle": "Show the whole path: done, current, and locked lessons stay readable.",
+    "whyItMatters": "",
+    "useWhen": [
+      "Opening a stage."
+    ],
+    "notFor": [
+      {
+        "need": "Mixed stages",
+        "use": "Tab Root Card Grid"
+      }
+    ]
+  },
+  "background": "bg/canvas",
+  "scrolls": true,
+  "noCTA": true,
+  "regions": [
+    {
+      "kind": "fixed",
+      "name": "Top Bar",
+      "props": {
+        "Type": "Compact",
+        "Title": "Stage n"
+      }
+    },
+    {
+      "kind": "fixed",
+      "name": "Tag",
+      "props": {
+        "Tone": "stage hue",
+        "Label": "stage name"
+      }
+    },
+    {
+      "kind": "fixed",
+      "name": "Progress Bar",
+      "props": {
+        "Size": "M",
+        "Label": "x of y lessons done"
+      }
+    },
+    {
+      "kind": "slot",
+      "name": "Lessons",
+      "accepts": [
+        "Lesson Card (Layout=Vertical)"
+      ],
+      "required": true,
+      "min": 1,
+      "rules": [
+        "2-column wrap 170.5 + 12 + 170.5",
+        "all cards use the stage hue",
+        "Locked cards stay visible, in order"
+      ]
+    }
+  ],
+  "overlays": [],
+  "screen": {
+    "intents": [
+      "stage"
+    ],
+    "compose": [
+      "Lessons slot: one Lesson Card (Layout=Vertical) per lesson of the stage from context, in order (the slot lays them out 2 per row).",
+      "All cards use the stage hue. State from context (Completed / In progress / Locked); Progress only for In progress.",
+      "Card titles are the lesson titles from context, unchanged; Meta 'Lesson n'."
+    ],
+    "actions": [
+      {
+        "id": "open_lesson",
+        "effect": "Open a lesson (app shows a hint if it is locked)",
+        "params": {
+          "lessonId": "context id"
+        }
+      },
+      {
+        "id": "go_back",
+        "effect": "Previous screen",
+        "params": {}
+      }
+    ]
+  },
+  "composition": {
+    "contains": [
+      "Lesson Card",
+      "Progress Bar",
+      "Tag",
+      "Top Bar"
+    ],
+    "usedIn": [],
+    "placement": [],
+    "slots": [],
+    "aiPlaces": false
+  },
+  "goldenExample": "ai/examples/stage-overview.json",
+  "rules": [
+    {
+      "id": "slot-accepts",
+      "severity": "error",
+      "rule": "Slots take only what they accept.",
+      "enforcedBy": "validateTree"
+    },
+    {
+      "id": "action-not-allowed",
+      "severity": "error",
+      "rule": "Only this template's actions.",
+      "enforcedBy": "validateTree"
+    },
+    {
+      "id": "one-main-cta",
+      "severity": "error",
+      "rule": "One main CTA per layer.",
+      "enforcedBy": "validateTree"
+    },
+    {
+      "id": "stage-one-hue",
+      "severity": "error",
+      "rule": "Lesson in another hue",
+      "enforcedBy": "validateTree"
+    },
+    {
+      "id": "context-fact",
+      "severity": "error",
+      "rule": "Progress not from the context",
+      "enforcedBy": "validateTree"
+    }
+  ],
+  "examples": {
+    "do": [
+      {
+        "caption": "Golden example: Stage Overview",
+        "example": "Stage Overview"
+      }
+    ],
+    "dont": [
+      {
+        "caption": "Lesson in another hue",
+        "example": "Stage Overview",
+        "path": "slots.Lessons[1]",
+        "set": {
+          "props.hue": "pink"
+        },
+        "expect": "stage-one-hue"
+      },
+      {
+        "caption": "Progress not from the context",
+        "example": "Stage Overview",
+        "path": "fixed.Progress",
+        "set": {
+          "done": 7
+        },
+        "expect": "context-fact"
+      }
+    ]
+  },
+  "gaps": [],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-05",
+      "changes": "First contract: regions from templates.json, intents / compose / actions from screen-rules.json, nesting from relationships.json."
+    }
+  ]
+}

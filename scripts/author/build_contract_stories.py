@@ -44,6 +44,9 @@ import {{ ContractPage }} from '../contract/ContractPage';
 """
     open(os.path.join(out, ident(n) + '.mdx'), 'w').write(mdx)
 
+layer_files = [(f'{sub}/{f}', json.load(open(os.path.join(d, sub, f)))['component'] + (' (pattern)' if sub == 'patterns' else ' (template)'))
+               for sub in ('patterns', 'templates') if os.path.isdir(os.path.join(d, sub)) for f in sorted(os.listdir(os.path.join(d, sub))) if f.endswith('.json')]
+names = names + layer_files
 imports = '\n'.join(f"import c{ident(n)} from '../../../ai/contracts/{f}';" for f, n in names)
 index = f"""import {{ Meta }} from '@storybook/blocks';
 {imports}
@@ -56,4 +59,4 @@ import {{ ContractIndex }} from '../contract/ContractPage';
 <ContractIndex list={{[{', '.join('c' + ident(n) for f, n in names)}]}} />
 """
 open(os.path.join(out, 'Index.mdx'), 'w').write(index)
-print(f'{len(names) - 1} contract pages + index -> src/stories/contracts/')
+print(f'{len(files) - 1} component contract pages + index ({len(names)} contracts) -> src/stories/contracts/')

@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import componentsSpec from '../contracts/components.json';
+import templatesSpec from '../contracts/templates.json';
 import tokensJson from '../../tokens/tokens.json';
 import goldenContext from '../../../ai/examples/context.json';
 import * as pkg from '../../index';
@@ -97,5 +98,38 @@ describe('component relationships (ai/relationships.json)', () => {
   it.each(rel.edges.filter((e) => e.kind === 'contains' && byName.get(e.from)?.code?.source && codeName[e.to] && !internal(e.to) && !VISUAL_ONLY[`${e.from} -> ${e.to}`]).map((e) => [`${e.from} -> ${e.to}`, e]))('code mirrors Figma nesting: %s', (_, e) => {
     const src = readFileSync(join(root, byName.get(e.from).code.source), 'utf8');
     expect(src).toMatch(new RegExp(`<${codeName[e.to]}\\b`));
+  });
+});
+
+describe('pattern and template contracts', () => {
+  const tplSpec = templatesSpec as unknown as { patterns: { name: string; figma: { nodeId: string } }[]; templates: { name: string; figma: { nodeId: string }; regions: unknown[] }[] };
+  const layer = (sub: string) => readdirSync(join(dir, sub)).filter((f) => f.endsWith('.json')).map((f) => ({ file: `${sub}/${f}`, c: JSON.parse(readFileSync(join(dir, sub, f), 'utf8')) }));
+  const all = [...layer('patterns'), ...layer('templates')];
+
+  it('every pattern and template has a contract', () => {
+    const have = new Set(all.map(({ c }) => c.component));
+    expect([...tplSpec.patterns, ...tplSpec.templates].map((x) => x.name).filter((n) => !have.has(n))).toEqual([]);
+  });
+
+  describe.each(all)('$file', ({ c }) => {
+    it('matches templates.json and the code', () => {
+      const spec = [...tplSpec.patterns, ...tplSpec.templates].find((x) => x.name === c.component)!;
+      expect(c.figma.nodeId).toBe(spec.figma.nodeId);
+      expect(pkg).toHaveProperty(c.code.export);
+      if (c.layer === 'template') {
+        expect(c.regions.length).toBe((spec as unknown as { regions: unknown[] }).regions.length);
+        expect(() => readFileSync(join(root, c.goldenExample))).not.toThrow();
+      }
+    });
+    it('rules marked as enforced exist in code', () => {
+      const ids = c.rules.filter((r: { enforcedBy: string }) => /validateTree|checkContent/.test(r.enforcedBy)).map((r: { id: string }) => r.id);
+      expect(ids.filter((id: string) => !codeRules.has(id))).toEqual([]);
+    });
+    it.each((c.examples.do as ContractExample[]).map((e) => [e.caption, e]))('do: %s', (_, e) => {
+      expect(lintScreen(resolveExample(e).tree, ctx).issues.filter((i) => i.level === 'error')).toEqual([]);
+    });
+    it.each((c.examples.dont as ContractExample[]).map((e) => [e.caption, e]))('dont: %s', (_, e) => {
+      expect(lintScreen(resolveExample(e).tree, ctx).issues.map((i) => i.rule)).toContain(e.expect);
+    });
   });
 });

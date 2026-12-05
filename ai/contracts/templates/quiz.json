@@ -1,0 +1,173 @@
+{
+  "$contract": "doooodle.layer-contract/1",
+  "layer": "template",
+  "component": "Quiz",
+  "file": "ai/contracts/templates/quiz.json",
+  "status": "In review",
+  "version": "1.0.0",
+  "updated": "2026-12-05",
+  "figma": {
+    "file": "Nv6JODgBtGSMimdioqHIWN",
+    "componentSet": "Quiz",
+    "nodeId": "5039:1120",
+    "componentKey": "e0f8be3d98e82a314be3648a2ca8e4dde223ef10"
+  },
+  "code": {
+    "import": "import { Quiz } from '@doooodle/design-system'",
+    "export": "Quiz",
+    "source": "src/templates/Templates.tsx"
+  },
+  "appliesTo": "Doooodle iOS app, 320-430 wide (designed at 393). Light mode.",
+  "overview": {
+    "summary": "One question at a time with progress and a Check button.",
+    "principle": "Pick, then check; one correct answer; friendly when wrong.",
+    "whyItMatters": "",
+    "useWhen": [
+      "Assessments, Magic Eye test, quick checks."
+    ],
+    "notFor": [
+      {
+        "need": "Drawing tasks",
+        "use": "Lesson Practice"
+      }
+    ]
+  },
+  "background": "bg/canvas",
+  "scrolls": false,
+  "noCTA": false,
+  "regions": [
+    {
+      "kind": "fixed",
+      "name": "Top Bar",
+      "props": {
+        "Type": "Compact"
+      }
+    },
+    {
+      "kind": "fixed",
+      "name": "Progress Bar",
+      "props": {
+        "Size": "M",
+        "Label": "Question x of y"
+      }
+    },
+    {
+      "kind": "text-in-template",
+      "name": "Question",
+      "accepts": [
+        "Question Block"
+      ],
+      "required": true
+    },
+    {
+      "kind": "fixed",
+      "name": "CTA Zone",
+      "props": {
+        "Actions": "Single",
+        "Tone": "Light",
+        "Primary label": "Check → Next"
+      }
+    }
+  ],
+  "overlays": [],
+  "screen": {
+    "intents": [
+      "quiz",
+      "assessment",
+      "magic-eye"
+    ],
+    "compose": [
+      "One Question Block. List: 2-4 answers; Grid: exactly 4 answers of 1-2 words.",
+      "Exactly one option has Correct: true. Never show the result before Check.",
+      "Progress label 'Question x of y' from context. CTA 'Check' (check_answer); after the last question 'Finish' (finish_quiz)."
+    ],
+    "actions": [
+      {
+        "id": "check_answer",
+        "effect": "Check the selected answer (Question Block reveals Correct/Incorrect)",
+        "params": {}
+      },
+      {
+        "id": "next_question",
+        "effect": "Go to the next question",
+        "params": {}
+      },
+      {
+        "id": "finish_quiz",
+        "effect": "Finish the quiz and show the result",
+        "params": {}
+      },
+      {
+        "id": "go_back",
+        "effect": "Previous screen",
+        "params": {}
+      }
+    ]
+  },
+  "composition": {
+    "contains": [
+      "CTA Zone",
+      "Progress Bar",
+      "Question Block",
+      "Top Bar"
+    ],
+    "usedIn": [],
+    "placement": [],
+    "slots": [],
+    "aiPlaces": false
+  },
+  "goldenExample": "ai/examples/quiz.json",
+  "rules": [
+    {
+      "id": "slot-accepts",
+      "severity": "error",
+      "rule": "Slots take only what they accept.",
+      "enforcedBy": "validateTree"
+    },
+    {
+      "id": "action-not-allowed",
+      "severity": "error",
+      "rule": "Only this template's actions.",
+      "enforcedBy": "validateTree"
+    },
+    {
+      "id": "one-main-cta",
+      "severity": "error",
+      "rule": "One main CTA per layer.",
+      "enforcedBy": "validateTree"
+    },
+    {
+      "id": "quiz-one-correct",
+      "severity": "error",
+      "rule": "No correct answer",
+      "enforcedBy": "validateTree"
+    }
+  ],
+  "examples": {
+    "do": [
+      {
+        "caption": "Golden example: Quiz",
+        "example": "Quiz"
+      }
+    ],
+    "dont": [
+      {
+        "caption": "No correct answer",
+        "example": "Quiz",
+        "path": "slots.Question[0].options[0]",
+        "set": {
+          "Correct": null
+        },
+        "expect": "quiz-one-correct"
+      }
+    ]
+  },
+  "gaps": [],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-05",
+      "changes": "First contract: regions from templates.json, intents / compose / actions from screen-rules.json, nesting from relationships.json."
+    }
+  ]
+}

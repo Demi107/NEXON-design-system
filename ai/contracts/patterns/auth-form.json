@@ -1,0 +1,111 @@
+{
+  "$contract": "doooodle.layer-contract/1",
+  "layer": "pattern",
+  "component": "Auth Form",
+  "file": "ai/contracts/patterns/auth-form.json",
+  "status": "In review",
+  "version": "1.0.0",
+  "updated": "2026-12-05",
+  "figma": {
+    "file": "Nv6JODgBtGSMimdioqHIWN",
+    "componentSet": "Auth Form",
+    "nodeId": "5030:993",
+    "componentKey": "d1db7379aa7600f268a7f9a61a6aacc75d6b2d22"
+  },
+  "code": {
+    "import": "import { AuthForm } from '@doooodle/design-system'",
+    "export": "AuthForm",
+    "source": "src/patterns/Patterns.tsx"
+  },
+  "appliesTo": "Doooodle iOS app, 320-430 wide (designed at 393). Light mode.",
+  "overview": {
+    "summary": "Parent sign up / sign in: fields, submit, Social buttons, switch link.",
+    "principle": "Parents only. Never ask a child for email, age or a password.",
+    "whyItMatters": "Child privacy (COPPA / GDPR-K) starts with who fills in the form.",
+    "useWhen": [
+      "Account creation and sign in, behind the parent gate."
+    ],
+    "notFor": [
+      {
+        "need": "Kid onboarding",
+        "use": "Onboarding Step - Light (topics, language)"
+      }
+    ]
+  },
+  "props": {
+    "Type": {
+      "figma": "Type",
+      "type": "enum",
+      "options": [
+        "Sign up",
+        "Sign in"
+      ]
+    }
+  },
+  "exposed": [
+    "Name",
+    "Email",
+    "Password",
+    "Submit",
+    "Switch"
+  ],
+  "composition": {
+    "contains": [
+      "Button",
+      "Input"
+    ],
+    "usedIn": [],
+    "placement": [],
+    "slots": [],
+    "aiPlaces": false
+  },
+  "layout": [
+    "Parent-facing",
+    "Never ask a child's email or age"
+  ],
+  "rules": [
+    {
+      "id": "slot-accepts",
+      "severity": "error",
+      "rule": "Not available as AI slot content.",
+      "enforcedBy": "validateTree"
+    },
+    {
+      "id": "auth-parent",
+      "severity": "error",
+      "rule": "Only behind the parent gate.",
+      "enforcedBy": "Design review"
+    },
+    {
+      "id": "button-social",
+      "severity": "error",
+      "rule": "Social buttons only here and in Settings.",
+      "enforcedBy": "validateTree"
+    }
+  ],
+  "examples": {
+    "do": [],
+    "dont": [
+      {
+        "caption": "Auth Form generated into a kid screen",
+        "example": "Tab Root",
+        "path": "slots.Sections[0]",
+        "replace": {
+          "pattern": "Auth Form",
+          "props": {
+            "Type": "Sign up"
+          }
+        },
+        "expect": "slot-accepts"
+      }
+    ]
+  },
+  "gaps": [],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-05",
+      "changes": "First contract: structure from templates.json and the Figma pattern, nesting from relationships.json."
+    }
+  ]
+}

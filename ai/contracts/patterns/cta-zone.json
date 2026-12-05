@@ -1,0 +1,150 @@
+{
+  "$contract": "doooodle.layer-contract/1",
+  "layer": "pattern",
+  "component": "CTA Zone",
+  "file": "ai/contracts/patterns/cta-zone.json",
+  "status": "In review",
+  "version": "1.0.0",
+  "updated": "2026-12-05",
+  "figma": {
+    "file": "Nv6JODgBtGSMimdioqHIWN",
+    "componentSet": "CTA Zone",
+    "nodeId": "5030:48",
+    "componentKey": "477060e044a582180cf95535bc6f7ce4140ce065"
+  },
+  "code": {
+    "import": "import { CTAZone } from '@doooodle/design-system'",
+    "export": "CTAZone",
+    "source": "src/patterns/Patterns.tsx"
+  },
+  "appliesTo": "Doooodle iOS app, 320-430 wide (designed at 393). Light mode.",
+  "overview": {
+    "summary": "The bottom action area: one main CTA, optionally one alternative.",
+    "principle": "One clear next step per screen, always in the same place.",
+    "whyItMatters": "Kids learn where 'next' lives; a pinned zone means the main action never scrolls away.",
+    "useWhen": [
+      "Every inner screen with a next step: lesson, quiz, result, onboarding."
+    ],
+    "notFor": [
+      {
+        "need": "Tab roots",
+        "use": "Bottom Nav (no CTA Zone)"
+      },
+      {
+        "need": "Chat",
+        "use": "Chat Composer replaces it"
+      },
+      {
+        "need": "Several equal actions",
+        "use": "List Row or Chips"
+      }
+    ]
+  },
+  "props": {
+    "Actions": {
+      "figma": "Actions",
+      "type": "enum",
+      "options": [
+        "Single",
+        "Double"
+      ]
+    },
+    "Tone": {
+      "figma": "Tone",
+      "type": "enum",
+      "options": [
+        "Light",
+        "On Brand"
+      ]
+    }
+  },
+  "exposed": [
+    "Primary action",
+    "Secondary action"
+  ],
+  "composition": {
+    "contains": [
+      "Button"
+    ],
+    "usedIn": [
+      "Lesson",
+      "Lesson Result",
+      "Onboarding Step - Brand",
+      "Onboarding Step - Light",
+      "Quiz"
+    ],
+    "placement": [
+      "fixed"
+    ],
+    "slots": [],
+    "aiPlaces": false
+  },
+  "layout": [
+    "Exactly one per non-tab-root screen, pinned bottom",
+    "Tone follows background: Light→Primary blue, On Brand→Primary Inverse (black)",
+    "Double only for a real alternative"
+  ],
+  "rules": [
+    {
+      "id": "one-main-cta",
+      "severity": "error",
+      "rule": "Exactly one main CTA per layer.",
+      "enforcedBy": "validateTree"
+    },
+    {
+      "id": "button-surface",
+      "severity": "error",
+      "rule": "Tone follows the template background: Light on canvas, On Brand on bg/brand.",
+      "enforcedBy": "validateTree"
+    },
+    {
+      "id": "action-required",
+      "severity": "error",
+      "rule": "Both actions carry app actions.",
+      "enforcedBy": "validateTree"
+    },
+    {
+      "id": "cta-double",
+      "severity": "warning",
+      "rule": "Double only for a real alternative (Leave / Stay).",
+      "enforcedBy": "Design review"
+    }
+  ],
+  "examples": {
+    "do": [
+      {
+        "caption": "Quiz: one Check action",
+        "example": "Quiz",
+        "path": "fixed.CTA Zone"
+      }
+    ],
+    "dont": [
+      {
+        "caption": "CTA without an app action",
+        "example": "Quiz",
+        "path": "fixed.CTA Zone.Primary action",
+        "set": {
+          "action": null
+        },
+        "expect": "action-required"
+      },
+      {
+        "caption": "On Brand tone on a light screen",
+        "example": "Quiz",
+        "path": "fixed.CTA Zone",
+        "set": {
+          "Tone": "On Brand"
+        },
+        "expect": "button-surface"
+      }
+    ]
+  },
+  "gaps": [],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-05",
+      "changes": "First contract: structure from templates.json and the Figma pattern, nesting from relationships.json."
+    }
+  ]
+}

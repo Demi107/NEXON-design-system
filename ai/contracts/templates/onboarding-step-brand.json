@@ -1,0 +1,167 @@
+{
+  "$contract": "doooodle.layer-contract/1",
+  "layer": "template",
+  "component": "Onboarding Step - Brand",
+  "file": "ai/contracts/templates/onboarding-step-brand.json",
+  "status": "In review",
+  "version": "1.0.0",
+  "updated": "2026-12-05",
+  "figma": {
+    "file": "Nv6JODgBtGSMimdioqHIWN",
+    "componentSet": "Onboarding Step - Brand",
+    "nodeId": "5039:1121",
+    "componentKey": "b70f603b6155c28a610dd6bc53f6f060a33ad8cd"
+  },
+  "code": {
+    "import": "import { OnboardingStep } from '@doooodle/design-system'",
+    "export": "OnboardingStep",
+    "source": "src/templates/Templates.tsx"
+  },
+  "appliesTo": "Doooodle iOS app, 320-430 wide (designed at 393). Light mode.",
+  "overview": {
+    "summary": "Welcome steps on brand blue: big title, mascot, black Next.",
+    "principle": "Everything on blue uses Inverse: black Primary, white text, Tertiary Inverse Skip.",
+    "whyItMatters": "",
+    "useWhen": [
+      "Welcome and intro steps."
+    ],
+    "notFor": [
+      {
+        "need": "Choices (topics, language)",
+        "use": "Onboarding Step - Light"
+      }
+    ]
+  },
+  "background": "bg/brand",
+  "scrolls": false,
+  "noCTA": false,
+  "regions": [
+    {
+      "kind": "fixed",
+      "name": "Step bar: Icon Button Primary Inverse + Progress Bar S + Tertiary Inverse Skip"
+    },
+    {
+      "kind": "text-in-template",
+      "name": "Title & Body",
+      "accepts": [
+        "text display/lg text/on-brand",
+        "text body/lg text/on-brand"
+      ],
+      "required": true
+    },
+    {
+      "kind": "slot",
+      "name": "Illustration",
+      "accepts": [
+        "mascot",
+        "Magic Eye plate",
+        "Chip (wrap)"
+      ],
+      "required": true,
+      "min": 1
+    },
+    {
+      "kind": "fixed",
+      "name": "CTA Zone",
+      "props": {
+        "Actions": "Single",
+        "Tone": "On Brand"
+      }
+    }
+  ],
+  "overlays": [],
+  "screen": {
+    "intents": [
+      "onboarding",
+      "onboarding.welcome"
+    ],
+    "compose": [
+      "Title display/lg ≤ 2 lines; body ≤ 1 sentence.",
+      "Illustration: mascot placeholder. CTA Zone Tone On Brand (Primary Inverse): 'Next' / 'Let's go!' (next_step). Skip = skip_onboarding."
+    ],
+    "actions": [
+      {
+        "id": "next_step",
+        "effect": "Next onboarding step",
+        "params": {}
+      },
+      {
+        "id": "skip_onboarding",
+        "effect": "Skip the intro steps",
+        "params": {}
+      },
+      {
+        "id": "go_back",
+        "effect": "Previous screen",
+        "params": {}
+      }
+    ]
+  },
+  "composition": {
+    "contains": [
+      "Button",
+      "CTA Zone",
+      "Chip",
+      "Icon Button",
+      "Progress Bar"
+    ],
+    "usedIn": [],
+    "placement": [],
+    "slots": [],
+    "aiPlaces": false
+  },
+  "goldenExample": "ai/examples/onboarding-step-brand.json",
+  "rules": [
+    {
+      "id": "slot-accepts",
+      "severity": "error",
+      "rule": "Slots take only what they accept.",
+      "enforcedBy": "validateTree"
+    },
+    {
+      "id": "action-not-allowed",
+      "severity": "error",
+      "rule": "Only this template's actions.",
+      "enforcedBy": "validateTree"
+    },
+    {
+      "id": "one-main-cta",
+      "severity": "error",
+      "rule": "One main CTA per layer.",
+      "enforcedBy": "validateTree"
+    },
+    {
+      "id": "button-surface",
+      "severity": "error",
+      "rule": "Light CTA tone on blue",
+      "enforcedBy": "validateTree"
+    }
+  ],
+  "examples": {
+    "do": [
+      {
+        "caption": "Golden example: Onboarding Step - Brand",
+        "example": "Onboarding Step - Brand"
+      }
+    ],
+    "dont": [
+      {
+        "caption": "Light CTA tone on blue",
+        "example": "Onboarding Step - Brand",
+        "path": "fixed.CTA Zone",
+        "set": {
+          "Tone": "Light"
+        },
+        "expect": "button-surface"
+      }
+    ]
+  },
+  "gaps": [],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-05",
+      "changes": "First contract: regions from templates.json, intents / compose / actions from screen-rules.json, nesting from relationships.json."
+    }
+  ]
+}

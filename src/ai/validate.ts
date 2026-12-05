@@ -56,7 +56,15 @@ function checkProps(kind: 'component' | 'pattern', name: string, props: Props | 
     if (v !== undefined && !(String(v).replace(/^Icon\//, '') in iconPaths) && !extra(k).includes(String(v)))
       issues.push({ level: 'error', path: `${path}.props.${k}`, rule: 'icon', message: `Unknown icon "${String(v)}" - use one of the 33 icons in components.json` });
   }
-  if (kind !== 'component') return;
+  if (kind === 'pattern') {
+    // Pattern props: arrays in templates.json are the allowed options.
+    const pspec = PATTERNS.find((x) => x.name === name)?.props ?? {};
+    for (const [k, v] of Object.entries(props)) {
+      const opts = pspec[k];
+      if (Array.isArray(opts) && v !== undefined && !opts.includes(v as string)) issues.push({ level: 'error', path: `${path}.props.${k}`, rule: 'variant-value', message: `${name}.${k} must be one of ${opts.join(' | ')} (got "${String(v)}")` });
+    }
+    return;
+  }
   const spec = COMPONENTS.find((c) => c.name === name);
   if (!spec?.props) return;
   for (const [k, v] of Object.entries(props)) {

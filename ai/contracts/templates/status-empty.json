@@ -1,0 +1,154 @@
+{
+  "$contract": "doooodle.layer-contract/1",
+  "layer": "template",
+  "component": "Status - Empty",
+  "file": "ai/contracts/templates/status-empty.json",
+  "status": "In review",
+  "version": "1.0.0",
+  "updated": "2026-12-05",
+  "figma": {
+    "file": "Nv6JODgBtGSMimdioqHIWN",
+    "componentSet": "Status - Empty",
+    "nodeId": "5039:1131",
+    "componentKey": "a3215b18bbc12bc295168695402ab388bcef7649"
+  },
+  "code": {
+    "import": "import { Status } from '@doooodle/design-system'",
+    "export": "Status",
+    "source": "src/templates/Templates.tsx"
+  },
+  "appliesTo": "Doooodle iOS app, 320-430 wide (designed at 393). Light mode.",
+  "overview": {
+    "summary": "Nothing to show yet, inside the normal app frame.",
+    "principle": "Say what is missing and offer one way forward.",
+    "whyItMatters": "",
+    "useWhen": [
+      "Empty gallery, no results."
+    ],
+    "notFor": [
+      {
+        "need": "Offline / 404",
+        "use": "Status - Error"
+      }
+    ]
+  },
+  "background": "bg/canvas",
+  "scrolls": false,
+  "noCTA": false,
+  "regions": [
+    {
+      "kind": "fixed",
+      "name": "Top Bar",
+      "props": {
+        "Type": "Compact",
+        "optional": true
+      }
+    },
+    {
+      "kind": "fixed",
+      "name": "Empty State"
+    }
+  ],
+  "overlays": [],
+  "screen": {
+    "intents": [
+      "empty"
+    ],
+    "compose": [
+      "Title ≤ 5 words, body 1 sentence that says what to do next. One action: retry, or go somewhere useful."
+    ],
+    "actions": [
+      {
+        "id": "retry",
+        "effect": "Try the failed action again",
+        "params": {}
+      },
+      {
+        "id": "go_home",
+        "effect": "Open Home",
+        "params": {}
+      },
+      {
+        "id": "start_free_draw",
+        "effect": "Open the free-draw canvas",
+        "params": {}
+      },
+      {
+        "id": "open_lesson",
+        "effect": "Open a lesson (app shows a hint if it is locked)",
+        "params": {
+          "lessonId": "context id"
+        }
+      },
+      {
+        "id": "go_back",
+        "effect": "Previous screen",
+        "params": {}
+      }
+    ]
+  },
+  "composition": {
+    "contains": [
+      "Empty State",
+      "Top Bar"
+    ],
+    "usedIn": [],
+    "placement": [],
+    "slots": [],
+    "aiPlaces": false
+  },
+  "goldenExample": "ai/examples/status-empty.json",
+  "rules": [
+    {
+      "id": "slot-accepts",
+      "severity": "error",
+      "rule": "Slots take only what they accept.",
+      "enforcedBy": "validateTree"
+    },
+    {
+      "id": "action-not-allowed",
+      "severity": "error",
+      "rule": "Only this template's actions.",
+      "enforcedBy": "validateTree"
+    },
+    {
+      "id": "one-main-cta",
+      "severity": "error",
+      "rule": "One main CTA per layer.",
+      "enforcedBy": "validateTree"
+    },
+    {
+      "id": "empty-state-copy",
+      "severity": "error",
+      "rule": "Long title",
+      "enforcedBy": "validateTree"
+    }
+  ],
+  "examples": {
+    "do": [
+      {
+        "caption": "Golden example: Status - Empty",
+        "example": "Status - Empty"
+      }
+    ],
+    "dont": [
+      {
+        "caption": "Long title",
+        "example": "Status - Empty",
+        "path": "fixed.Empty State",
+        "set": {
+          "Title": "You do not have any drawings saved yet"
+        },
+        "expect": "empty-state-copy"
+      }
+    ]
+  },
+  "gaps": [],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-05",
+      "changes": "First contract: regions from templates.json, intents / compose / actions from screen-rules.json, nesting from relationships.json."
+    }
+  ]
+}

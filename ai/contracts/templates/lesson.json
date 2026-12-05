@@ -1,0 +1,275 @@
+{
+  "$contract": "doooodle.layer-contract/1",
+  "layer": "template",
+  "component": "Lesson",
+  "file": "ai/contracts/templates/lesson.json",
+  "status": "In review",
+  "version": "1.0.0",
+  "updated": "2026-12-05",
+  "figma": {
+    "file": "Nv6JODgBtGSMimdioqHIWN",
+    "componentSet": "Lesson",
+    "nodeId": "5039:1114",
+    "componentKey": "cd36329f350b6f989779fe7151ea136af0787903"
+  },
+  "code": {
+    "import": "import { Lesson } from '@doooodle/design-system'",
+    "export": "Lesson",
+    "source": "src/templates/Templates.tsx"
+  },
+  "appliesTo": "Doooodle iOS app, 320-430 wide (designed at 393). Light mode.",
+  "overview": {
+    "summary": "A lesson: picker, tabs (Tutorial / Practice / Vocabulary), instruction, activity, CTA.",
+    "principle": "The selected tab decides the activity and the CTA; nothing else changes.",
+    "whyItMatters": "",
+    "useWhen": [
+      "Every lesson step."
+    ],
+    "notFor": [
+      {
+        "need": "Free drawing",
+        "use": "Fullscreen Drawing"
+      },
+      {
+        "need": "Tests",
+        "use": "Quiz"
+      }
+    ]
+  },
+  "background": "bg/canvas",
+  "scrolls": true,
+  "noCTA": false,
+  "regions": [
+    {
+      "kind": "fixed",
+      "name": "Top Bar",
+      "props": {
+        "Type": "Compact"
+      }
+    },
+    {
+      "kind": "fixed",
+      "name": "Progress Bar",
+      "props": {
+        "Size": "S"
+      }
+    },
+    {
+      "kind": "fixed",
+      "name": "Lesson Picker"
+    },
+    {
+      "kind": "fixed",
+      "name": "Tabs",
+      "props": {
+        "note": "hide Tab 1 when a lesson has no tutorial"
+      }
+    },
+    {
+      "kind": "slot",
+      "name": "Instruction",
+      "accepts": [
+        "text body/lg"
+      ],
+      "required": true,
+      "min": 1,
+      "max": 1,
+      "rules": [
+        "1-2 sentences",
+        "key words as text/brand underlined links → Vocabulary Card"
+      ]
+    },
+    {
+      "kind": "slot",
+      "name": "Activity",
+      "accepts": [
+        "Practice Canvas + Tool Dock (Practice, drawing)",
+        "Timer + Question Block Layout=Grid (Practice, choose)",
+        "Video Player + caption (Tutorial) - COMPONENT MISSING",
+        "Tag (count) + Chip wrap Size=M (Vocabulary)"
+      ],
+      "required": true,
+      "min": 1,
+      "max": 3,
+      "rules": [
+        "exactly one activity type, decided by the selected Tab"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "name": "CTA Zone",
+      "props": {
+        "Actions": "Single",
+        "Tone": "Light",
+        "Primary label": "Submit | Check | Let’s practice"
+      }
+    }
+  ],
+  "overlays": [
+    "Vocabulary Card (absolute, under the tapped word)",
+    "Modal Overlay Celebrate | Confirm (absolute 0,0; screen height fixed 852)"
+  ],
+  "screen": {
+    "intents": [
+      "lesson"
+    ],
+    "compose": [
+      "Instruction: 1-2 sentences, body/lg, from lesson.goal. Emphasise the key words with text/brand only if needed.",
+      "Activity depends on the selected tab: Tutorial → illustration placeholder (video player is a design gap) · Practice drawing → Practice Canvas + Tool Dock · Practice choose → Timer + Question Block Grid · Vocabulary → Tag with the word count + Chip wrap of lesson.vocabulary only.",
+      "CTA by tab: Tutorial 'Let's practice' (start_practice) · Practice drawing 'Submit' (submit_drawing) · Practice choose 'Check' (check_answer) · Vocabulary 'Next' (next_lesson).",
+      "Vocabulary Card goes in the overlay layer, only for a word the kid tapped."
+    ],
+    "actions": [
+      {
+        "id": "start_practice",
+        "effect": "Switch the lesson to its Practice tab",
+        "params": {}
+      },
+      {
+        "id": "submit_drawing",
+        "effect": "Submit the canvas drawing for Banana's feedback",
+        "params": {}
+      },
+      {
+        "id": "check_answer",
+        "effect": "Check the selected answer (Question Block reveals Correct/Incorrect)",
+        "params": {}
+      },
+      {
+        "id": "next_question",
+        "effect": "Go to the next question",
+        "params": {}
+      },
+      {
+        "id": "next_lesson",
+        "effect": "Open the next lesson in the stage",
+        "params": {}
+      },
+      {
+        "id": "play_word",
+        "effect": "Play a vocabulary word aloud",
+        "params": {
+          "word": "context vocabulary word"
+        }
+      },
+      {
+        "id": "save_word",
+        "effect": "Save a vocabulary word",
+        "params": {
+          "word": "context vocabulary word"
+        }
+      },
+      {
+        "id": "ask_banana",
+        "effect": "Ask Banana for a hint about the current drawing",
+        "params": {}
+      },
+      {
+        "id": "toggle_magic_lens",
+        "effect": "Turn Magic Lens on/off",
+        "params": {}
+      },
+      {
+        "id": "go_back",
+        "effect": "Previous screen",
+        "params": {}
+      }
+    ]
+  },
+  "composition": {
+    "contains": [
+      "CTA Zone",
+      "Chip",
+      "Lesson Picker",
+      "Modal Overlay",
+      "Practice Canvas",
+      "Progress Bar",
+      "Question Block",
+      "Tabs",
+      "Tag",
+      "Timer",
+      "Tool Dock",
+      "Top Bar",
+      "Vocabulary Card"
+    ],
+    "usedIn": [],
+    "placement": [],
+    "slots": [],
+    "aiPlaces": false
+  },
+  "goldenExample": "ai/examples/lesson.json",
+  "rules": [
+    {
+      "id": "slot-accepts",
+      "severity": "error",
+      "rule": "Slots take only what they accept.",
+      "enforcedBy": "validateTree"
+    },
+    {
+      "id": "action-not-allowed",
+      "severity": "error",
+      "rule": "Only this template's actions.",
+      "enforcedBy": "validateTree"
+    },
+    {
+      "id": "one-main-cta",
+      "severity": "error",
+      "rule": "One main CTA per layer.",
+      "enforcedBy": "validateTree"
+    },
+    {
+      "id": "tab-activity",
+      "severity": "error",
+      "rule": "Vocabulary tab still showing the canvas",
+      "enforcedBy": "validateTree"
+    },
+    {
+      "id": "context-fact",
+      "severity": "error",
+      "rule": "Lesson title not from the context",
+      "enforcedBy": "validateTree"
+    }
+  ],
+  "examples": {
+    "do": [
+      {
+        "caption": "Golden example: Lesson",
+        "example": "Lesson"
+      }
+    ],
+    "dont": [
+      {
+        "caption": "Vocabulary tab still showing the canvas",
+        "example": "Lesson",
+        "path": "fixed.Tabs",
+        "set": {
+          "selected": "Vocabulary"
+        },
+        "expect": "tab-activity"
+      },
+      {
+        "caption": "Lesson title not from the context",
+        "example": "Lesson",
+        "path": "fixed.Lesson Picker",
+        "set": {
+          "Subtitle": "The Moon Party"
+        },
+        "expect": "context-fact"
+      }
+    ]
+  },
+  "gaps": [
+    {
+      "item": "Video Player + caption (Tutorial)",
+      "need": "Lesson · Activity",
+      "proposal": "Design it in Figma first, then add the component."
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-05",
+      "changes": "First contract: regions from templates.json, intents / compose / actions from screen-rules.json, nesting from relationships.json."
+    }
+  ]
+}

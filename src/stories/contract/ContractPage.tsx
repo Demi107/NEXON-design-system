@@ -20,8 +20,15 @@ export interface ContractV1 extends Omit<Contract, 'variants' | 'states' | 'layo
   tokens: { role: string; tokens: string }[];
   layout: string[];
   examples: { do: ContractExample[]; dont: ContractExample[] };
-  ai: { use: string; avoid: string; rules: string[] };
-  migration: { replaces: string[] };
+  ai?: { use: string; avoid: string; rules: string[] };
+  migration?: { replaces: string[] };
+  layer?: 'pattern' | 'template';
+  exposed?: string[];
+  regions?: { kind: string; name: string; accepts?: string[]; required?: boolean; min?: number; max?: number; props?: Record<string, unknown>; rules?: string[] }[];
+  overlays?: string[];
+  screen?: { intents: string[]; compose: string[]; actions: { id: string; effect: string; params: Record<string, unknown> }[] };
+  background?: string;
+  goldenExample?: string;
   figma: Contract['figma'] & { variantCount: number; boundTokens: string[] };
   composition: { contains: string[]; usedIn: string[]; placement: string[]; slots: string[]; aiPlaces: boolean };
 }
@@ -75,7 +82,7 @@ export function ContractPage({ c, playground }: { c: ContractV1; playground?: Re
     <div className="dd-doc">
       <ContractHeader c={base} />
       {playground && (
-        <Section n={n()} title="Try it" lead="Live component: change the props in the controls below. The same story with the full Controls and Actions panels is the Playground entry in the sidebar.">
+        <Section n={n()} title="Try it" lead={c.layer ? 'Live preview of the real code. Open the story in the sidebar for Controls and Actions.' : 'Live component: change the props in the controls below. The same story with the full Controls and Actions panels is the Playground entry in the sidebar.'}>
           {playground}
         </Section>
       )}
@@ -85,44 +92,67 @@ export function ContractPage({ c, playground }: { c: ContractV1; playground?: Re
         <ul className="dd-doc__list">{c.overview.useWhen.map((u) => <li key={u}>{u}</li>)}</ul>
         <NotFor c={base} />
       </Section>
-      <Section n={n()} title="Anatomy"><AnatomyParts c={base} /></Section>
+      {c.anatomy && <Section n={n()} title="Anatomy"><AnatomyParts c={base} /></Section>}
+      {c.regions && (
+        <Section n={n()} title="Regions" lead={<>Background <Code>{c.background}</Code>. Fixed regions are set through props; slots take only what they accept (validateTree).</>}>
+          <Table head={['Region', 'Kind', 'Accepts / props · rules', 'Limits']} rows={c.regions.map((r) => [
+            <b key="n">{r.name}</b>, r.kind,
+            <div key="a">{r.accepts ? r.accepts.join(' · ') : r.props ? <Code>{JSON.stringify(r.props)}</Code> : '-'}{r.rules?.length ? <div className="dd-doc__muted">{r.rules.join(' · ')}</div> : null}</div>,
+            r.min !== undefined || r.max !== undefined ? `${r.min ?? 0}..${r.max ?? 'n'}${r.required ? ', required' : ''}` : r.required ? 'required' : '-'])} />
+          {c.overlays && c.overlays.length > 0 && <p><b>Overlay layer:</b> {c.overlays.join(' · ')}</p>}
+        </Section>
+      )}
+      {c.screen && (
+        <Section n={n()} title="Screen rules (what the AI reads)" lead={<>From <Code>ai/screen-rules.json</Code>; compiled into this template's runtime digest.</>}>
+          <p><b>Intents:</b> {c.screen.intents.map((i) => <Code key={i}>{i}</Code>)}</p>
+          <ul className="dd-doc__list">{c.screen.compose.map((r) => <li key={r}>{r}</li>)}</ul>
+          <Table head={['Allowed action', 'Effect', 'Params']} rows={c.screen.actions.map((a) => [<Code key="i">{a.id}</Code>, a.effect, Object.keys(a.params).length ? <Code key="p">{JSON.stringify(a.params)}</Code> : '-'])} />
+        </Section>
+      )}
       <Section n={n()} title="Composition" lead={<>From <Code>ai/relationships.json</Code>: Figma nesting plus template regions. Explore all of it in Docs / Component relationships.</>}>
         <Table head={['', '']} rows={[
           ['Holds', c.composition.contains.length ? c.composition.contains.join(', ') : 'Nothing (leaf)'],
-          ['Used in', c.composition.usedIn.length ? c.composition.usedIn.join(', ') : 'Not used by a template or component yet'],
+          ['Used in', c.composition.usedIn.length ? c.composition.usedIn.join(', ') : c.layer === 'template' ? 'A screen: the top of the tree' : 'Not used by a template or component yet'],
           ['Placed as', c.composition.placement.join(', ') || '-'],
           ['Slots that accept it', c.composition.slots.join(', ') || '- (the AI never places it on its own)'],
         ].map(([a, b]) => [<b key="a">{a}</b>, b])} />
       </Section>
-      <Section n={n()} title="Props" lead="Code prop, the Figma property it mirrors, and the values allowed. AI trees use the Figma names.">
-        <Props c={base} />
-      </Section>
-      {c.variants.length > 0 && (
+      {c.props && Object.keys(c.props).length > 0 && (
+        <Section n={n()} title={c.layer === 'pattern' ? 'Props (what the AI reads)' : 'Props'} lead={c.layer === 'pattern' ? 'Figma properties of the pattern; the runtime digest lists these with the exposed parts and the layout rules.' : 'Code prop, the Figma property it mirrors, and the values allowed. AI trees use the Figma names.'}>
+          <Props c={base} />
+          {c.exposed && c.exposed.length > 0 && <p><b>Exposed nested instances:</b> {c.exposed.join(', ')}</p>}
+        </Section>
+      )}
+      {c.variants && c.variants.length > 0 && (
         <Section n={n()} title={`Variants${c.variantAxis ? ` · ${c.variantAxis}` : ''}`}>
           <Table head={['Variant', 'Figma', 'What it is', 'Use when', 'Avoid']} rows={c.variants.map((v) => [<b key="n">{v.name}</b>, <Code key="f">{v.figma}</Code>, v.description, v.useWhen.join(' '), <span key="a" className="dd-doc__muted">{v.avoid.join(' ')}</span>])} />
         </Section>
       )}
-      {c.states.length > 0 && (
+      {c.states && c.states.length > 0 && (
         <Section n={n()} title="States"><Table head={['State', 'Figma', 'Behavior']} rows={c.states.map((s) => [<b key="n">{s.name}</b>, <Code key="f">{s.figma}</Code>, s.behavior])} /></Section>
       )}
-      <Section n={n()} title="Tokens" lead={`Bound in Figma: ${c.figma.boundTokens.length} variables.`}>
-        <Table head={['Role', 'Tokens']} rows={c.tokens.map((t) => [<b key="r">{t.role}</b>, <span key="t">{t.tokens.split(' · ').map((x) => <Code key={x}>{x}</Code>)}</span>])} />
-      </Section>
-      <Section n={n()} title="Layout"><ul className="dd-doc__list">{c.layout.map((l) => <li key={l}>{l}</li>)}</ul></Section>
-      <Section n={n()} title="Content"><Content c={base} /></Section>
-      <Section n={n()} title="Accessibility" lead={<>Role: <Code>{c.accessibility.role}</Code>. Ratios computed from tokens.json.</>}><Accessibility c={base} /></Section>
+      {c.tokens && (
+        <Section n={n()} title="Tokens" lead={`Bound in Figma: ${c.figma.boundTokens?.length ?? 0} variables.`}>
+          <Table head={['Role', 'Tokens']} rows={c.tokens.map((t) => [<b key="r">{t.role}</b>, <span key="t">{t.tokens.split(' · ').map((x) => <Code key={x}>{x}</Code>)}</span>])} />
+        </Section>
+      )}
+      {c.layout && <Section n={n()} title="Layout"><ul className="dd-doc__list">{c.layout.map((l) => <li key={l}>{l}</li>)}</ul></Section>}
+      {base.content && <Section n={n()} title="Content"><Content c={base} /></Section>}
+      {c.accessibility && <Section n={n()} title="Accessibility" lead={<>Role: <Code>{c.accessibility.role}</Code>. Ratios computed from tokens.json.</>}><Accessibility c={base} /></Section>}
       <Section n={n()} title="Rules" lead="'validateTree' / 'checkContent' rules block AI screens automatically; the rest are checked in design review."><Rules c={base} /></Section>
-      <Section n={n()} title="Examples" lead="Taken from the golden examples, never copied. Don't examples are one small edit that lintScreen must catch; CI fails if it does not.">
+      <Section n={n()} title="Examples" lead={c.goldenExample ? <>The golden example (<Code>{c.goldenExample}</Code>) rendered live, and edits that lintScreen must catch.</> : "Taken from the golden examples, never copied. Don't examples are one small edit that lintScreen must catch; CI fails if it does not."}>
         {c.examples.do.map((e) => <DoExample key={e.caption} e={e} />)}
         {c.examples.dont.map((e) => <DontExample key={e.caption} e={e} />)}
       </Section>
-      <Section n={n()} title="What the AI reads" lead="Only this block goes into the runtime prompt (ai/runtime/bundle.json); everything above is for people.">
-        <div className="dd-doc__callout"><div><b>Use:</b> {c.ai.use}</div>{c.ai.avoid && <div><b>Avoid:</b> {c.ai.avoid}</div>}{c.ai.rules.length > 0 && <div><b>Rules:</b> {c.ai.rules.join(' · ')}</div>}</div>
-      </Section>
-      {c.migration.replaces.length > 0 && <Section n={n()} title="Replaces (legacy)"><div className="dd-doc__chips">{c.migration.replaces.map((r) => <span key={r} className="dd-doc__word dd-doc__word--strike">{r}</span>)}</div></Section>}
+      {c.ai && (
+        <Section n={n()} title="What the AI reads" lead="Only this block goes into the runtime prompt (ai/runtime/bundle.json); everything above is for people.">
+          <div className="dd-doc__callout"><div><b>Use:</b> {c.ai.use}</div>{c.ai.avoid && <div><b>Avoid:</b> {c.ai.avoid}</div>}{c.ai.rules.length > 0 && <div><b>Rules:</b> {c.ai.rules.join(' · ')}</div>}</div>
+        </Section>
+      )}
+      {c.migration && c.migration.replaces.length > 0 && <Section n={n()} title="Replaces (legacy)"><div className="dd-doc__chips">{c.migration.replaces.map((r) => <span key={r} className="dd-doc__word dd-doc__word--strike">{r}</span>)}</div></Section>}
       <Section n={n()} title="Gaps"><Gaps c={base} /></Section>
       <Section n={n()} title="Changelog"><Changelog c={base} /></Section>
-      <RawJSON c={base} path={`ai/contracts/${slug}.json`} />
+      <RawJSON c={base} path={(c as { file?: string }).file ?? `ai/contracts/${slug}.json`} />
     </div>
   );
 }

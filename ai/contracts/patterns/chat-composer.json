@@ -1,0 +1,92 @@
+{
+  "$contract": "doooodle.layer-contract/1",
+  "layer": "pattern",
+  "component": "Chat Composer",
+  "file": "ai/contracts/patterns/chat-composer.json",
+  "status": "In review",
+  "version": "1.0.0",
+  "updated": "2026-12-05",
+  "figma": {
+    "file": "Nv6JODgBtGSMimdioqHIWN",
+    "componentSet": "Chat Composer",
+    "nodeId": "5030:1020",
+    "componentKey": "3873392bcdc9e8c9d5c6256a28c58425b73f7195"
+  },
+  "code": {
+    "import": "import { ChatComposer } from '@doooodle/design-system'",
+    "export": "ChatComposer",
+    "source": "src/patterns/Patterns.tsx"
+  },
+  "appliesTo": "Doooodle iOS app, 320-430 wide (designed at 393). Light mode.",
+  "overview": {
+    "summary": "Message field for Banana Chat: voice first, text second.",
+    "principle": "Talking is easier than typing for young kids, so the mic comes first.",
+    "whyItMatters": "Pre-readers can still ask Banana for help.",
+    "useWhen": [
+      "Chat template bottom (replaces CTA Zone)."
+    ],
+    "notFor": [
+      {
+        "need": "Forms",
+        "use": "Input / Auth Form"
+      }
+    ]
+  },
+  "props": {
+    "State": {
+      "figma": "State",
+      "type": "enum",
+      "options": [
+        "Empty",
+        "Typing"
+      ]
+    },
+    "Message": {
+      "figma": "Message",
+      "type": "text"
+    }
+  },
+  "exposed": [],
+  "composition": {
+    "contains": [
+      "Icon Button"
+    ],
+    "usedIn": [
+      "Chat"
+    ],
+    "placement": [
+      "fixed"
+    ],
+    "slots": [],
+    "aiPlaces": false
+  },
+  "layout": [
+    "Voice-first: Empty shows mic",
+    "Replaces CTA Zone on Chat screens"
+  ],
+  "rules": [
+    {
+      "id": "composer-chat-only",
+      "severity": "error",
+      "rule": "Only on the Chat template.",
+      "enforcedBy": "Template spec"
+    }
+  ],
+  "examples": {
+    "do": [
+      {
+        "caption": "Chat template: composer at the bottom",
+        "example": "Chat"
+      }
+    ],
+    "dont": []
+  },
+  "gaps": [],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-05",
+      "changes": "First contract: structure from templates.json and the Figma pattern, nesting from relationships.json."
+    }
+  ]
+}

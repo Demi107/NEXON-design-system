@@ -1,0 +1,182 @@
+{
+  "$contract": "doooodle.layer-contract/1",
+  "layer": "template",
+  "component": "Lesson Result",
+  "file": "ai/contracts/templates/lesson-result.json",
+  "status": "In review",
+  "version": "1.0.0",
+  "updated": "2026-12-05",
+  "figma": {
+    "file": "Nv6JODgBtGSMimdioqHIWN",
+    "componentSet": "Lesson Result",
+    "nodeId": "5039:1117",
+    "componentKey": "55cf277703674814a99c161f3de921553c3c72c9"
+  },
+  "code": {
+    "import": "import { LessonResult } from '@doooodle/design-system'",
+    "export": "LessonResult",
+    "source": "src/templates/Templates.tsx"
+  },
+  "appliesTo": "Doooodle iOS app, 320-430 wide (designed at 393). Light mode.",
+  "overview": {
+    "summary": "After submitting: the drawing, time and points, Banana's feedback, next lesson.",
+    "principle": "Celebrate effort with facts from the app and one concrete tip.",
+    "whyItMatters": "",
+    "useWhen": [
+      "After submit_drawing."
+    ],
+    "notFor": [
+      {
+        "need": "Quiz results",
+        "use": "Quiz with Answer Option states"
+      }
+    ]
+  },
+  "background": "bg/canvas",
+  "scrolls": false,
+  "noCTA": false,
+  "regions": [
+    {
+      "kind": "fixed",
+      "name": "Top Bar",
+      "props": {
+        "Type": "Compact"
+      }
+    },
+    {
+      "kind": "fixed",
+      "name": "Title text display/md centered",
+      "props": "\"Great job, {name}!\""
+    },
+    {
+      "kind": "slot",
+      "name": "Artwork",
+      "accepts": [
+        "image of the kid’s drawing on accent/cream/bg, radius/xl, 280-340 tall"
+      ],
+      "required": true,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "kind": "fixed",
+      "name": "Stats: Tag Violet time + Tag Warning points(star)"
+    },
+    {
+      "kind": "slot",
+      "name": "Feedback",
+      "accepts": [
+        "Chat Bubble Sender=AI"
+      ],
+      "required": true,
+      "min": 1,
+      "max": 1,
+      "rules": [
+        "1-2 encouraging sentences + 1 concrete tip"
+      ]
+    },
+    {
+      "kind": "fixed",
+      "name": "CTA Zone",
+      "props": {
+        "Actions": "Double",
+        "Secondary": "Save",
+        "Primary": "Next lesson"
+      }
+    }
+  ],
+  "overlays": [],
+  "screen": {
+    "intents": [
+      "lesson.result"
+    ],
+    "compose": [
+      "Artwork: the submitted drawing (placeholder with src from context).",
+      "Feedback: one Chat Bubble Sender=AI. Pattern notice → praise effort or a specific detail → one next step. ≤ 3 sentences.",
+      "Time and points come from context only. CTA is fixed: Save (save_artwork) · Next lesson (next_lesson)."
+    ],
+    "actions": [
+      {
+        "id": "save_artwork",
+        "effect": "Save the drawing to Gallery",
+        "params": {}
+      },
+      {
+        "id": "next_lesson",
+        "effect": "Open the next lesson in the stage",
+        "params": {}
+      },
+      {
+        "id": "go_back",
+        "effect": "Previous screen",
+        "params": {}
+      }
+    ]
+  },
+  "composition": {
+    "contains": [
+      "CTA Zone",
+      "Chat Bubble",
+      "Tag",
+      "Top Bar"
+    ],
+    "usedIn": [],
+    "placement": [],
+    "slots": [],
+    "aiPlaces": false
+  },
+  "goldenExample": "ai/examples/lesson-result.json",
+  "rules": [
+    {
+      "id": "slot-accepts",
+      "severity": "error",
+      "rule": "Slots take only what they accept.",
+      "enforcedBy": "validateTree"
+    },
+    {
+      "id": "action-not-allowed",
+      "severity": "error",
+      "rule": "Only this template's actions.",
+      "enforcedBy": "validateTree"
+    },
+    {
+      "id": "one-main-cta",
+      "severity": "error",
+      "rule": "One main CTA per layer.",
+      "enforcedBy": "validateTree"
+    },
+    {
+      "id": "context-fact",
+      "severity": "error",
+      "rule": "Points that are not the kid's",
+      "enforcedBy": "validateTree"
+    }
+  ],
+  "examples": {
+    "do": [
+      {
+        "caption": "Golden example: Lesson Result",
+        "example": "Lesson Result"
+      }
+    ],
+    "dont": [
+      {
+        "caption": "Points that are not the kid's",
+        "example": "Lesson Result",
+        "path": "fixed.Stats",
+        "set": {
+          "points": 999
+        },
+        "expect": "context-fact"
+      }
+    ]
+  },
+  "gaps": [],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-05",
+      "changes": "First contract: regions from templates.json, intents / compose / actions from screen-rules.json, nesting from relationships.json."
+    }
+  ]
+}

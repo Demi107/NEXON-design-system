@@ -1,0 +1,128 @@
+{
+  "$contract": "doooodle.layer-contract/1",
+  "layer": "template",
+  "component": "Status - Error",
+  "file": "ai/contracts/templates/status-error.json",
+  "status": "In review",
+  "version": "1.0.0",
+  "updated": "2026-12-05",
+  "figma": {
+    "file": "Nv6JODgBtGSMimdioqHIWN",
+    "componentSet": "Status - Error",
+    "nodeId": "5039:1132",
+    "componentKey": "f57ca5a19e2408521704bec8250a2b1088e61b53"
+  },
+  "code": {
+    "import": "import { Status } from '@doooodle/design-system'",
+    "export": "Status",
+    "source": "src/templates/Templates.tsx"
+  },
+  "appliesTo": "Doooodle iOS app, 320-430 wide (designed at 393). Light mode.",
+  "overview": {
+    "summary": "Full brand-blue error: offline, 404, something broke.",
+    "principle": "No error codes for kids; one way back.",
+    "whyItMatters": "",
+    "useWhen": [
+      "Offline, not found, crashes."
+    ],
+    "notFor": [
+      {
+        "need": "Empty lists",
+        "use": "Status - Empty"
+      }
+    ]
+  },
+  "background": "bg/brand",
+  "scrolls": false,
+  "noCTA": false,
+  "regions": [
+    {
+      "kind": "fixed",
+      "name": "Empty State"
+    }
+  ],
+  "overlays": [],
+  "screen": {
+    "intents": [
+      "error"
+    ],
+    "compose": [
+      "Friendly title, 1 sentence body, one action: Go home."
+    ],
+    "actions": [
+      {
+        "id": "go_home",
+        "effect": "Open Home",
+        "params": {}
+      },
+      {
+        "id": "retry",
+        "effect": "Try the failed action again",
+        "params": {}
+      }
+    ]
+  },
+  "composition": {
+    "contains": [
+      "Empty State"
+    ],
+    "usedIn": [],
+    "placement": [],
+    "slots": [],
+    "aiPlaces": false
+  },
+  "goldenExample": "ai/examples/status-error.json",
+  "rules": [
+    {
+      "id": "slot-accepts",
+      "severity": "error",
+      "rule": "Slots take only what they accept.",
+      "enforcedBy": "validateTree"
+    },
+    {
+      "id": "action-not-allowed",
+      "severity": "error",
+      "rule": "Only this template's actions.",
+      "enforcedBy": "validateTree"
+    },
+    {
+      "id": "one-main-cta",
+      "severity": "error",
+      "rule": "One main CTA per layer.",
+      "enforcedBy": "validateTree"
+    },
+    {
+      "id": "action-required",
+      "severity": "error",
+      "rule": "Action without an app action",
+      "enforcedBy": "validateTree"
+    }
+  ],
+  "examples": {
+    "do": [
+      {
+        "caption": "Golden example: Status - Error",
+        "example": "Status - Error"
+      }
+    ],
+    "dont": [
+      {
+        "caption": "Action without an app action",
+        "example": "Status - Error",
+        "path": "fixed.Empty State",
+        "set": {
+          "action": null
+        },
+        "expect": "action-required"
+      }
+    ]
+  },
+  "gaps": [],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-05",
+      "changes": "First contract: regions from templates.json, intents / compose / actions from screen-rules.json, nesting from relationships.json."
+    }
+  ]
+}

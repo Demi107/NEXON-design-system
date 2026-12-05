@@ -1,0 +1,128 @@
+{
+  "$contract": "doooodle.layer-contract/1",
+  "layer": "pattern",
+  "component": "Question Block",
+  "file": "ai/contracts/patterns/question-block.json",
+  "status": "In review",
+  "version": "1.0.0",
+  "updated": "2026-12-05",
+  "figma": {
+    "file": "Nv6JODgBtGSMimdioqHIWN",
+    "componentSet": "Question Block",
+    "nodeId": "5030:157",
+    "componentKey": "0b8320b97e4a6a2a27215f6bc6a283895bb30ca7"
+  },
+  "code": {
+    "import": "import { QuestionBlock } from '@doooodle/design-system'",
+    "export": "QuestionBlock",
+    "source": "src/patterns/Patterns.tsx"
+  },
+  "appliesTo": "Doooodle iOS app, 320-430 wide (designed at 393). Light mode.",
+  "overview": {
+    "summary": "A question with 2-4 Answer Options, as a list or a 2×2 grid.",
+    "principle": "One question, one right answer, picked first and checked second.",
+    "whyItMatters": "The same block powers quizzes, Magic Eye and lesson choices, so results look the same everywhere.",
+    "useWhen": [
+      "Quiz Question slot.",
+      "Lesson Practice (choose)."
+    ],
+    "notFor": [
+      {
+        "need": "Choices without a right answer",
+        "use": "Chip wrap"
+      }
+    ]
+  },
+  "props": {
+    "Layout": {
+      "figma": "Layout",
+      "type": "enum",
+      "options": [
+        "List",
+        "Grid"
+      ]
+    },
+    "Question": {
+      "figma": "Question",
+      "type": "text"
+    }
+  },
+  "exposed": [
+    "Option A",
+    "Option B",
+    "Option C",
+    "Option D"
+  ],
+  "composition": {
+    "contains": [
+      "Answer Option"
+    ],
+    "usedIn": [
+      "Lesson",
+      "Quiz"
+    ],
+    "placement": [
+      "accepts"
+    ],
+    "slots": [
+      "Lesson · Activity",
+      "Quiz · Question"
+    ],
+    "aiPlaces": true
+  },
+  "layout": [
+    "List: 2-4 answers; Grid: exactly 4 very short answers",
+    "State flow Default→Selected→Correct/Incorrect, others Disabled"
+  ],
+  "rules": [
+    {
+      "id": "quiz-one-correct",
+      "severity": "error",
+      "rule": "Exactly one option is Correct.",
+      "enforcedBy": "validateTree"
+    },
+    {
+      "id": "question-grid",
+      "severity": "error",
+      "rule": "Grid = 4 options; List = 2-4.",
+      "enforcedBy": "validateTree"
+    }
+  ],
+  "examples": {
+    "do": [
+      {
+        "caption": "Quiz: list of three, one correct",
+        "example": "Quiz",
+        "path": "slots.Question[0]"
+      }
+    ],
+    "dont": [
+      {
+        "caption": "Two correct answers",
+        "example": "Quiz",
+        "path": "slots.Question[0].options[1]",
+        "set": {
+          "Correct": true
+        },
+        "expect": "quiz-one-correct"
+      },
+      {
+        "caption": "Grid with three answers",
+        "example": "Quiz",
+        "path": "slots.Question[0]",
+        "set": {
+          "props.Layout": "Grid"
+        },
+        "expect": "question-grid"
+      }
+    ]
+  },
+  "gaps": [],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-05",
+      "changes": "First contract: structure from templates.json and the Figma pattern, nesting from relationships.json."
+    }
+  ]
+}

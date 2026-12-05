@@ -1,0 +1,121 @@
+{
+  "$contract": "doooodle.layer-contract/1",
+  "layer": "pattern",
+  "component": "Section Header",
+  "file": "ai/contracts/patterns/section-header.json",
+  "status": "In review",
+  "version": "1.0.0",
+  "updated": "2026-12-05",
+  "figma": {
+    "file": "Nv6JODgBtGSMimdioqHIWN",
+    "componentSet": "Section Header",
+    "nodeId": "5030:64",
+    "componentKey": "b1374e5aecabe52b220452c922ba3c1bb4c5171f"
+  },
+  "code": {
+    "import": "import { SectionHeader } from '@doooodle/design-system'",
+    "export": "SectionHeader",
+    "source": "src/patterns/Patterns.tsx"
+  },
+  "appliesTo": "Doooodle iOS app, 320-430 wide (designed at 393). Light mode.",
+  "overview": {
+    "summary": "Title above a group of content, with an optional 'See all'.",
+    "principle": "Short titles that name the group; the action, if any, goes somewhere real.",
+    "whyItMatters": "Kids scan by headings; 'See all' must never be a dead end.",
+    "useWhen": [
+      "Above Card Grid, chips, Settings groups."
+    ],
+    "notFor": [
+      {
+        "need": "Screen titles",
+        "use": "Top Bar"
+      },
+      {
+        "need": "Body text",
+        "use": "text body/md"
+      }
+    ]
+  },
+  "props": {
+    "Action": {
+      "figma": "Action",
+      "type": "enum",
+      "options": [
+        "None",
+        "See all"
+      ]
+    },
+    "Title": {
+      "figma": "Title",
+      "type": "text"
+    }
+  },
+  "exposed": [
+    "Action"
+  ],
+  "composition": {
+    "contains": [
+      "Button"
+    ],
+    "usedIn": [
+      "Card Grid",
+      "Settings",
+      "Tab Root"
+    ],
+    "placement": [
+      "accepts",
+      "contains"
+    ],
+    "slots": [
+      "Settings · Groups",
+      "Tab Root · Sections"
+    ],
+    "aiPlaces": true
+  },
+  "layout": [
+    "Title ≤ 3 words",
+    "Gap to content space/3; between sections space/6"
+  ],
+  "rules": [
+    {
+      "id": "kid-copy",
+      "severity": "error",
+      "rule": "Title ≤ 3 words.",
+      "enforcedBy": "validateTree"
+    },
+    {
+      "id": "action-required",
+      "severity": "error",
+      "rule": "'See all' carries an app action.",
+      "enforcedBy": "validateTree"
+    }
+  ],
+  "examples": {
+    "do": [
+      {
+        "caption": "Home: mood question as a section title",
+        "example": "Tab Root",
+        "path": "slots.Sections[0]"
+      }
+    ],
+    "dont": [
+      {
+        "caption": "Unknown Action option",
+        "example": "Tab Root",
+        "path": "slots.Sections[0]",
+        "set": {
+          "props.Action": "More"
+        },
+        "expect": "variant-value"
+      }
+    ]
+  },
+  "gaps": [],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-05",
+      "changes": "First contract: structure from templates.json and the Figma pattern, nesting from relationships.json."
+    }
+  ]
+}
