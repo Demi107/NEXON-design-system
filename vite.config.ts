@@ -11,5 +11,5 @@ export default defineConfig({
     rollupOptions: { external: ['react', 'react-dom', 'react/jsx-runtime'] },
     cssCodeSplit: false,
   },
-  test: { environment: 'jsdom', globals: true },
+  test: { environment: 'jsdom', globals: true, include: ['src/**/*.test.{ts,tsx}'] },
 });
