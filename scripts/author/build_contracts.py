@@ -81,9 +81,9 @@ def build(name, d):
     out = {
         "$contract": "doooodle.component-contract/1",
         "component": name,
-        "status": "In review",
-        "version": "1.0.0",
-        "updated": "2026-12-02",
+        "status": "Approved",
+        "version": d.get("version", "1.0.0"),
+        "updated": d.get("updated", "2026-12-05"),
         "figma": {"file": "Nv6JODgBtGSMimdioqHIWN", "componentSet": name, "nodeId": comp['figma']['nodeId'], "componentKey": comp['figma']['componentKey'],
                   "variantCount": comp['figma'].get('variantCount', 1), "boundTokens": FIGMA_BOUND.get(name, '').split(',') if FIGMA_BOUND.get(name) else []},
         "code": {"import": f"import {{ {d['code'][0].split(' ')[0]} }} from '@doooodle/design-system'", "export": d['code'][0], "source": d['code'][1]},
@@ -107,7 +107,7 @@ def build(name, d):
         "ai": d['ai'],
         "migration": {"replaces": d.get('replaces', [])},
         "gaps": d.get('gaps', []),
-        "changelog": [{"version": "1.0.0", "date": "2026-12-02", "changes": "First contract, written from the Figma component, its description, the React code and design-system.md. Examples point into the golden examples; dont examples are checked by lintScreen in CI."}],
+        "changelog": d.get('changelog', []) + [{"version": "1.0.0", "date": "2026-12-05", "changes": "Approved by Demi Mai."}, {"version": "1.0.0-rc", "date": "2026-12-02", "changes": "First contract, written from the Figma component, its description, the React code and design-system.md. Examples point into the golden examples; dont examples are checked by lintScreen in CI."}],
     }
     return out
 

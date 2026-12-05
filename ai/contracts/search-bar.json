@@ -1,9 +1,9 @@
 {
   "$contract": "doooodle.component-contract/1",
   "component": "Search Bar",
-  "status": "In review",
-  "version": "1.0.0",
-  "updated": "2026-12-02",
+  "status": "Approved",
+  "version": "1.0.1",
+  "updated": "2026-12-05",
   "figma": {
     "file": "Nv6JODgBtGSMimdioqHIWN",
     "componentSet": "Search Bar",
@@ -58,10 +58,10 @@
     {
       "part": "Query",
       "required": true,
-      "description": "body/md; placeholder text/tertiary.",
+      "description": "body/md; placeholder text/secondary.",
       "tokens": [
         "text/primary",
-        "text/tertiary"
+        "text/secondary"
       ]
     },
     {
@@ -140,7 +140,7 @@
     },
     {
       "role": "Placeholder",
-      "tokens": "text/tertiary"
+      "tokens": "text/secondary"
     }
   ],
   "layout": [
@@ -162,9 +162,14 @@
     "role": "searchbox",
     "contrast": [
       {
-        "pair": "text/tertiary on bg/sunken",
-        "ratio": 4.24,
-        "result": "AA large / non-text"
+        "pair": "text/secondary on bg/sunken",
+        "ratio": 6.26,
+        "result": "AA text"
+      },
+      {
+        "pair": "text/primary on bg/sunken",
+        "ratio": 14.72,
+        "result": "AAA"
       }
     ],
     "rules": [
@@ -226,16 +231,20 @@
       "Search box"
     ]
   },
-  "gaps": [
-    {
-      "item": "Placeholder contrast",
-      "need": "text/tertiary on bg/sunken is 4.24:1, below 4.5:1 for body text.",
-      "proposal": "Use text/secondary for the placeholder, or a bg/surface pill with border/default. Decide in Figma, then update the token here."
-    }
-  ],
+  "gaps": [],
   "changelog": [
     {
+      "version": "1.0.1",
+      "date": "2026-12-05",
+      "changes": "Placeholder text/tertiary (4.24:1 on bg/sunken) -> text/secondary, to pass 4.5:1. Figma and code updated."
+    },
+    {
       "version": "1.0.0",
+      "date": "2026-12-05",
+      "changes": "Approved by Demi Mai."
+    },
+    {
+      "version": "1.0.0-rc",
       "date": "2026-12-02",
       "changes": "First contract, written from the Figma component, its description, the React code and design-system.md. Examples point into the golden examples; dont examples are checked by lintScreen in CI."
     }

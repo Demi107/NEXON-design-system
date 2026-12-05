@@ -48,6 +48,7 @@ C["Icon Button"] = dict(
                 dont=[("Icon Button dropped into a content slot", "Tab Root", "slots.Sections[0]", None, {"component": "Icon Button", "props": {"Icon": "Icon/share", "Label": "Share"}}, "slot-accepts"),
                       ("Made-up icon name", "Settings", "slots.Groups[3]", {"props.Leading glyph": "Icon/rainbow"}, None, "icon")]),
   ai=dict(use="Icon-only familiar actions (back, close, share, download, play). Comes inside Top Bar, Chat Composer, Bottom Nav.", avoid="Free placement in slots; unfamiliar icons.", rules=["Primary Inverse M = brand back button.", "Overlay only on photos/artwork."]),
+  changelog=[{"version": "1.0.0", "date": "2026-12-05", "changes": "Decision (Demi): the black back button (Primary Inverse M) stays on light screens as the brand navigation style. Text Buttons keep the strict rule: Primary is blue on light, black (Inverse) on brand blue."}],
   replaces=["arrow-circle-left/right (≈28px)", "camera / zoom squares"],
 )
 
@@ -563,18 +564,19 @@ C["Search Bar"] = dict(
   slug="search-bar", code=("SearchBar", "src/components/SearchBar/SearchBar.tsx"),
   summary="Search field for Gallery, Lessons and chat history.", principle="Search is a pill with clear and cancel; results show below as Chips + list.",
   why="One 56px pill replaces a 46px box with a 16px clear icon.", useWhen=["Top of Gallery / Lessons tab roots."], notFor=[("Forms", "Input")],
-  anatomy=[("Pill", True, "56 tall, sunken.", ["bg/sunken", "radius/full", "size/control-lg"]), ("Query", True, "body/md; placeholder text/tertiary.", ["text/primary", "text/tertiary"]), ("Clear", False, "Icon Button Tertiary.", ["action/tertiary/*"]), ("Cancel", False, "Tertiary Button.", [])],
+  anatomy=[("Pill", True, "56 tall, sunken.", ["bg/sunken", "radius/full", "size/control-lg"]), ("Query", True, "body/md; placeholder text/secondary.", ["text/primary", "text/secondary"]), ("Clear", False, "Icon Button Tertiary.", ["action/tertiary/*"]), ("Cancel", False, "Tertiary Button.", [])],
   props={"value": P("Query", "string", required=True), "onChange": P("-", "(v) => void", required=True), "placeholder": P("Query (placeholder)", "string"), "onCancel": P("Cancel", "() => void")},
   axis="State", variants=[("Empty", "State=Empty", "Placeholder.", [], []), ("Typing", "State=Typing", "Focus ring + Clear + Cancel.", [], [])],
-  states=[], tokens=[("Pill", "bg/sunken · radius/full"), ("Focus", "border/focus"), ("Placeholder", "text/tertiary")],
+  states=[], tokens=[("Pill", "bg/sunken · radius/full"), ("Focus", "border/focus"), ("Placeholder", "text/secondary")],
   layout=["Full width under the Top Bar.", "Results: Chips for filters, then list/grid."],
   content=dict(rules=["Placeholder names what can be found."], do=["Search your drawings"], dont=["Search..."]),
-  a11y=dict(role="searchbox", pairs=[("text/tertiary", "bg/sunken")], rules=["Clear has aria-label 'Clear search'."]),
+  a11y=dict(role="searchbox", pairs=[("text/secondary", "bg/sunken"), ("text/primary", "bg/sunken")], rules=["Clear has aria-label 'Clear search'."]),
   rules=[("variant-value", "error", "State Empty | Typing.", "validateTree"), ("search-local", "warning", "Searching is local to the screen (no app action); results come from the app, never from the AI.", "Design review")],
   examples=dict(do=[("Search Bar in a Tab Root section", "Tab Root", "slots.Sections[0]", None, {"component": "Search Bar", "props": {"Query": "", "State": "Empty"}}, None)],
                 dont=[("Unknown state", "Tab Root", "slots.Sections[0]", None, {"component": "Search Bar", "props": {"State": "Open"}}, "variant-value")]),
   ai=dict(use="Tab Root sections (Gallery, Lessons).", avoid="", rules=[]), replaces=["Search box"],
-  gaps=[{"item": "Placeholder contrast", "need": "text/tertiary on bg/sunken is 4.24:1, below 4.5:1 for body text.", "proposal": "Use text/secondary for the placeholder, or a bg/surface pill with border/default. Decide in Figma, then update the token here."}],
+  version="1.0.1",
+  changelog=[{"version": "1.0.1", "date": "2026-12-05", "changes": "Placeholder text/tertiary (4.24:1 on bg/sunken) -> text/secondary, to pass 4.5:1. Figma and code updated."}],
 )
 
 # ------------------------------------------------------------------ Day Pill / Streak Card

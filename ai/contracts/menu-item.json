@@ -1,9 +1,9 @@
 {
   "$contract": "doooodle.component-contract/1",
   "component": "Menu Item",
-  "status": "In review",
+  "status": "Approved",
   "version": "1.0.0",
-  "updated": "2026-12-02",
+  "updated": "2026-12-05",
   "figma": {
     "file": "Nv6JODgBtGSMimdioqHIWN",
     "componentSet": "Menu Item",
@@ -220,6 +220,11 @@
   "changelog": [
     {
       "version": "1.0.0",
+      "date": "2026-12-05",
+      "changes": "Approved by Demi Mai."
+    },
+    {
+      "version": "1.0.0-rc",
       "date": "2026-12-02",
       "changes": "First contract, written from the Figma component, its description, the React code and design-system.md. Examples point into the golden examples; dont examples are checked by lintScreen in CI."
     }
