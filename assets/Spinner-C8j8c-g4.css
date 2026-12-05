@@ -1,1 +1,0 @@
-.dd-spinner{animation:dd-spin .8s linear infinite}@keyframes dd-spin{to{transform:rotate(360deg)}}@keyframes dd-pulse{50%{opacity:.4}}@media (prefers-reduced-motion: reduce){.dd-spinner{animation:dd-pulse 1.2s ease-in-out infinite}}
