@@ -28,4 +28,4 @@ This repo is the design system for Doooodle, a drawing app for kids aged 4-10. F
 - Every golden example in `ai/examples/` must pass `validateTree()` with zero issues.
 
 ## Checks before committing
-`npm run typecheck && npm test && npm run build`. Use `-` instead of em dashes in docs.
+`npm run typecheck && npm test && npm run build`. Browser checks: `npm run build-storybook && npm run test:browser` (axe on every story, templates at 320 / 393 / 430). Visual baselines come only from the Visual baselines workflow. Use `-` instead of em dashes in docs.

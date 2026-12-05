@@ -30,7 +30,7 @@
 .dd-step-bar { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-5) 0; }
 .dd-step-title { margin: 0; color: var(--color-text-primary); white-space: pre-line; }
 .dd-step-body { margin: 0; color: var(--color-text-secondary); }
-.dd-on-brand .dd-step-title, .dd-on-brand .dd-step-body, .dd-on-brand .dd-step-bar__skip { color: var(--color-text-on-brand); }
+.dd-on-brand .dd-step-title, .dd-on-brand .dd-step-body { color: var(--color-text-on-brand); }
 
 .dd-fullscreen { padding: 0; }
 .dd-fullscreen > .dd-slot[data-slot='Canvas'] { position: absolute; inset: 0; }

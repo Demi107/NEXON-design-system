@@ -39,6 +39,7 @@ export function Button({ variant = 'Primary', appearance = 'Default', size = 'L'
       disabled={disabled}
       aria-busy={loading || undefined}
       aria-disabled={loading || undefined}
+      aria-label={loading ? label : undefined /* content is visually hidden while loading */}
       onClick={loading ? undefined : onClick}
       className={cx('dd-reset-btn dd-focus dd-button', `dd-button--${mod(variant)}`, app === 'Inverse' && 'dd-button--inverse', `dd-button--${size}`, fullWidth && 'dd-button--full', loading && 'dd-button--loading', className)}
       {...rest}

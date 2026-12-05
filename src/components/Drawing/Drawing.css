@@ -21,7 +21,10 @@
 /* Tool Dock */
 .dd-dock { display: flex; flex-direction: column; gap: var(--space-3); width: 100%; }
 .dd-dock__row { display: flex; align-items: center; gap: var(--space-3); }
-.dd-dock__tray { flex: 1; display: flex; align-items: center; justify-content: space-between; padding: var(--space-2) var(--space-3); border-radius: var(--radius-xl); background: var(--color-bg-sunken); }
+.dd-dock__tray { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: var(--space-1); padding: var(--space-2) var(--space-3); border-radius: var(--radius-xl); background: var(--color-bg-sunken); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+.dd-dock__tray::-webkit-scrollbar { display: none; }
+.dd-dock__tray > * { flex: none; scroll-snap-align: start; }
+/* Narrow phones (320): trays scroll sideways instead of pushing out of the screen. */
 .dd-dock--collapsed { display: inline-flex; flex-direction: column; gap: var(--space-2); width: auto; padding: var(--space-2); border-radius: var(--radius-full); background: var(--color-bg-surface-raised); box-shadow: var(--elevation-2); }
 .dd-dock--collapsed .dd-tool--icon-only { box-shadow: none; }
 
@@ -30,4 +33,4 @@
 .dd-canvas__top, .dd-canvas__bottom { display: flex; align-items: center; justify-content: space-between; }
 .dd-canvas__bottom { justify-content: flex-end; gap: var(--space-2); }
 .dd-canvas__art { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; }
-.dd-canvas__placeholder { color: var(--color-text-tertiary); }
+.dd-canvas__placeholder { color: var(--color-text-secondary); }

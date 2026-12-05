@@ -1,0 +1,22 @@
+name: Visual baselines
+# Re-records the screenshot of every story (and templates at 320 / 430) and commits them.
+# Run it after an intended visual change; CI then compares every push against these.
+on: { workflow_dispatch: {} }
+permissions: { contents: write }
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - run: npm ci
+      - run: npm run build && npm run build-storybook -- --quiet
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test --project=visual --update-snapshots=all
+      - run: |
+          git config user.name "visual-bot"
+          git config user.email "visual-bot@users.noreply.github.com"
+          git add tests/__screenshots__
+          git commit -m "Visual baselines" || exit 0
+          git push

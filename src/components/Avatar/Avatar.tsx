@@ -21,7 +21,7 @@ export function Avatar({ src, initials, size = 'M', hue = 'lime', online, alt = 
   return (
     <span className={cx('dd-avatar', `dd-hue-${hue}`)} style={{ width: px, height: px }}>
       {src ? <img src={src} alt={alt} /> : initials ? <span className={text}>{initials}</span> : <Icon name="user" size={Math.round(px / 2)} />}
-      {online && <span className="dd-avatar__status" style={{ width: Math.max(10, px / 4), height: Math.max(10, px / 4) }} aria-label="online" />}
+      {online && <span className="dd-avatar__status" style={{ width: Math.max(10, px / 4), height: Math.max(10, px / 4) }} role="img" aria-label="online" />}
     </span>
   );
 }

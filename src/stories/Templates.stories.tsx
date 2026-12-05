@@ -13,13 +13,13 @@ import { Tag } from '../components/Tag/Tag';
 import { VocabularyCard } from '../components/VocabularyCard/VocabularyCard';
 
 /** Every template's slots are ReactNode props named exactly like the Figma SLOT properties. */
-const meta: Meta = { title: 'Templates', parameters: { layout: 'centered' }, decorators: [(S) => <div style={{ width: 393, border: '1px solid var(--color-border-default)', borderRadius: 32, overflow: 'hidden', ['--dd-safe-top' as string]: '54px', ['--dd-safe-bottom' as string]: '20px' }}><S /></div>] };
+const meta: Meta = { title: 'Templates', parameters: { layout: 'centered' }, decorators: [(S, ctx) => <div data-device-frame style={{ width: Number(ctx.globals.device ?? 393), border: '1px solid var(--color-border-default)', borderRadius: 32, overflow: 'hidden', ['--dd-safe-top' as string]: '54px', ['--dd-safe-bottom' as string]: '20px' }}><S /></div>] };
 export default meta;
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type S = StoryObj;
 const hueOpt = { control: 'select' as const, options: ['violet', 'pink', 'lime', 'sky', 'peach', 'cream'] };
 
-const Plate = ({ h = 240, label = 'Illustration' }: { h?: number; label?: string }) => <div role="img" aria-label={label} style={{ height: h, width: '100%', borderRadius: 'var(--radius-xl)', background: 'var(--color-accent-cream-bg)', display: 'grid', placeItems: 'center', color: 'var(--color-text-tertiary)', font: '600 14px Manrope' }}>{label}</div>;
+const Plate = ({ h = 240, label = 'Illustration' }: { h?: number; label?: string }) => <div role="img" aria-label={label} style={{ height: h, width: '100%', borderRadius: 'var(--radius-xl)', background: 'var(--color-accent-cream-bg)', display: 'grid', placeItems: 'center', color: 'var(--color-text-secondary)', font: '600 14px Manrope' }}>{label}</div>;
 
 /* Fixed regions are Controls; slot content stays as authored example content (slots take components, not text). */
 
