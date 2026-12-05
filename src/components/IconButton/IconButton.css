@@ -4,7 +4,7 @@
   justify-content: center;
   flex-shrink: 0;
   border-radius: var(--radius-full);
-  transition: background-color 150ms ease;
+  transition: background-color var(--motion-duration-fast) var(--motion-easing-standard);
 }
 .dd-icon-button__plate { display: inline-flex; align-items: center; justify-content: center; border-radius: var(--radius-full); }
 .dd-icon-button--M { width: var(--size-control-md); height: var(--size-control-md); }

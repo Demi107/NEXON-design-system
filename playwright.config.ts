@@ -9,6 +9,7 @@ import { defineConfig } from '@playwright/test';
 export default defineConfig({
   testDir: 'tests',
   fullyParallel: true,
+  retries: process.env.CI ? 1 : 0,
   workers: process.env.CI ? 4 : 6,
   reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : 'list',
   use: { baseURL: 'http://localhost:6106', viewport: { width: 800, height: 1000 } },

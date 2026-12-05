@@ -57,26 +57,37 @@
   --primitive-lime-200: #EBFFA1;
   --primitive-lime-300: #DDF77C;
   --primitive-lime-700: #637033;
+  --primitive-lime-900: #252A12;
   --primitive-sky-50: #EEF8FF;
   --primitive-sky-100: #E2F1FF;
   --primitive-sky-200: #B4E0FF;
+  --primitive-sky-400: #6FB8EC;
   --primitive-sky-700: #306898;
+  --primitive-sky-900: #0E2436;
   --primitive-peach-50: #FEF0ED;
   --primitive-peach-100: #FFDDD6;
   --primitive-peach-200: #FFC0B3;
+  --primitive-peach-400: #F08F7A;
   --primitive-peach-700: #8F4A3C;
+  --primitive-peach-900: #3A1D17;
   --primitive-green-50: #E8FCF7;
   --primitive-green-100: #BFEBE1;
+  --primitive-green-300: #6FD3B8;
   --primitive-green-500: #13AB85;
   --primitive-green-700: #0C7157;
+  --primitive-green-900: #0B2A22;
   --primitive-red-50: #FDE7EA;
   --primitive-red-100: #FACACF;
+  --primitive-red-300: #F59AA4;
   --primitive-red-500: #F25A6B;
   --primitive-red-700: #A62B3B;
+  --primitive-red-900: #3A1218;
   --primitive-amber-50: #FDF6E8;
   --primitive-amber-100: #F7E5BD;
+  --primitive-amber-300: #F2CC6B;
   --primitive-amber-500: #E7A515;
   --primitive-amber-700: #7A5709;
+  --primitive-amber-900: #33260A;
   --primitive-alpha-dark-60: #10121899;
   --primitive-alpha-dark-80: #101218CC;
   --color-bg-canvas: var(--primitive-cream-100);
@@ -160,6 +171,16 @@
   --color-accent-cream-bg: var(--primitive-cream-200);
   --color-accent-cream-strong: var(--primitive-cream-400);
   --color-accent-cream-fg: var(--primitive-cream-800);
+  --motion-duration-instant: 100ms;
+  --motion-duration-fast: 150ms;
+  --motion-duration-base: 200ms;
+  --motion-duration-slow: 250ms;
+  --motion-duration-celebrate: 1200ms;
+  --motion-duration-spinner: 800ms;
+  --motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --motion-easing-enter: cubic-bezier(0, 0, 0, 1);
+  --motion-easing-exit: cubic-bezier(0.3, 0, 1, 1);
+  --motion-easing-playful: cubic-bezier(0.34, 1.56, 0.64, 1);
   --paint-red: #F23D3D;
   --paint-orange: #FF8A1F;
   --paint-yellow: #FFC800;
@@ -252,6 +273,97 @@
   --elevation-1: 0px 2px 8px 0px #0D0D1A0F;
   --elevation-2: 0px 4px 16px 0px #0D0D1A14, 0px 1px 3px 0px #0D0D1A0F;
   --elevation-3: 0px 12px 32px 0px #0D0D1A24;
+}
+
+/* Dark mode (Figma Color collection, mode Dark). Set data-theme="dark" on <html> or any container. Paint colors never change. */
+[data-theme='dark'] {
+  color-scheme: dark;
+  --color-bg-canvas: var(--primitive-neutral-950);
+  --color-bg-surface: var(--primitive-neutral-900);
+  --color-bg-surface-raised: var(--primitive-neutral-800);
+  --color-bg-sunken: var(--primitive-neutral-800);
+  --color-bg-brand: var(--primitive-blue-700);
+  --color-bg-brand-subtle: var(--primitive-blue-800);
+  --color-bg-inverse: var(--primitive-neutral-50);
+  --color-bg-overlay: var(--primitive-neutral-950);
+  --color-brand-accent: var(--primitive-blue-400);
+  --color-text-primary: var(--primitive-neutral-50);
+  --color-text-secondary: var(--primitive-neutral-400);
+  --color-text-tertiary: var(--primitive-neutral-500);
+  --color-text-disabled: var(--primitive-neutral-600);
+  --color-text-brand: var(--primitive-blue-300);
+  --color-text-brand-display: var(--primitive-blue-300);
+  --color-text-on-brand: var(--primitive-neutral-0);
+  --color-text-on-inverse: var(--primitive-neutral-900);
+  --color-text-on-inverse-subtle: var(--primitive-neutral-600);
+  --color-border-default: var(--primitive-neutral-700);
+  --color-border-strong: var(--primitive-neutral-500);
+  --color-border-brand: var(--primitive-blue-400);
+  --color-border-focus: var(--primitive-blue-300);
+  --color-border-selected: var(--primitive-pink-500);
+  --color-action-primary-bg: var(--primitive-blue-600);
+  --color-action-primary-bg-pressed: var(--primitive-blue-700);
+  --color-action-primary-fg: var(--primitive-neutral-0);
+  --color-action-on-brand-bg: var(--primitive-neutral-50);
+  --color-action-on-brand-bg-pressed: var(--primitive-neutral-300);
+  --color-action-on-brand-fg: var(--primitive-neutral-900);
+  --color-action-secondary-bg: var(--primitive-neutral-900);
+  --color-action-secondary-bg-pressed: var(--primitive-blue-800);
+  --color-action-secondary-fg: var(--primitive-neutral-50);
+  --color-action-secondary-border: var(--primitive-blue-400);
+  --color-action-disabled-bg: var(--primitive-neutral-800);
+  --color-action-disabled-fg: var(--primitive-neutral-500);
+  --color-action-tertiary-bg: var(--primitive-blue-800);
+  --color-action-tertiary-bg-pressed: var(--primitive-blue-700);
+  --color-action-tertiary-fg: var(--primitive-neutral-50);
+  --color-action-secondary-inverse-bg: var(--primitive-neutral-0);
+  --color-action-secondary-inverse-bg-pressed: var(--primitive-blue-100);
+  --color-action-secondary-inverse-fg: var(--primitive-neutral-900);
+  --color-action-tertiary-inverse-bg-pressed: var(--primitive-blue-800);
+  --color-action-tertiary-inverse-fg: var(--primitive-neutral-0);
+  --color-action-overlay-bg: var(--primitive-alpha-dark-60);
+  --color-action-overlay-bg-pressed: var(--primitive-alpha-dark-80);
+  --color-action-overlay-fg: var(--primitive-neutral-0);
+  --color-action-tool-bg: var(--primitive-pink-800);
+  --color-action-tool-bg-selected: var(--primitive-pink-700);
+  --color-action-tool-fg: var(--primitive-pink-100);
+  --color-control-track-on: var(--primitive-blue-600);
+  --color-control-track-off: var(--primitive-neutral-600);
+  --color-control-thumb: var(--primitive-neutral-0);
+  --color-selection-bg: var(--primitive-pink-700);
+  --color-selection-fg: var(--primitive-neutral-0);
+  --color-feedback-success-bg: var(--primitive-green-900);
+  --color-feedback-success-fg: var(--primitive-green-300);
+  --color-feedback-success-border: var(--primitive-green-500);
+  --color-feedback-error-bg: var(--primitive-red-900);
+  --color-feedback-error-fg: var(--primitive-red-300);
+  --color-feedback-error-border: var(--primitive-red-500);
+  --color-feedback-warning-bg: var(--primitive-amber-900);
+  --color-feedback-warning-fg: var(--primitive-amber-300);
+  --color-reward-star: var(--primitive-amber-500);
+  --color-accent-violet-bg: var(--primitive-violet-900);
+  --color-accent-violet-strong: var(--primitive-violet-600);
+  --color-accent-violet-fg: var(--primitive-violet-300);
+  --color-accent-pink-bg: var(--primitive-pink-900);
+  --color-accent-pink-strong: var(--primitive-pink-600);
+  --color-accent-pink-fg: var(--primitive-pink-300);
+  --color-accent-lime-bg: var(--primitive-lime-900);
+  --color-accent-lime-strong: var(--primitive-lime-700);
+  --color-accent-lime-fg: var(--primitive-lime-300);
+  --color-accent-sky-bg: var(--primitive-sky-900);
+  --color-accent-sky-strong: var(--primitive-sky-400);
+  --color-accent-sky-fg: var(--primitive-sky-200);
+  --color-accent-peach-bg: var(--primitive-peach-900);
+  --color-accent-peach-strong: var(--primitive-peach-400);
+  --color-accent-peach-fg: var(--primitive-peach-200);
+  --color-accent-cream-bg: var(--primitive-cream-900);
+  --color-accent-cream-strong: var(--primitive-cream-700);
+  --color-accent-cream-fg: var(--primitive-cream-200);
+}
+
+/* Reduce Motion: keep feedback, drop movement. */
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-duration-base: 0ms; --motion-duration-slow: 0ms; --motion-duration-celebrate: 0ms; }
 }
 
 .dd-text-display-lg{font-family:var(--font-family);font-size:var(--font-size-display-lg);line-height:var(--line-height-display-lg);font-weight:var(--font-weight-display-lg);letter-spacing:var(--letter-spacing-display-lg);}

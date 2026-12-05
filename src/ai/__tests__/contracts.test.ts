@@ -133,3 +133,25 @@ describe('pattern and template contracts', () => {
     });
   });
 });
+
+describe('dark mode (Color collection, mode Dark)', () => {
+  type Tok = { $value: string; $extensions?: { modes?: { dark?: string } } };
+  const T = tokensJson as unknown as { color: Record<string, unknown>; primitive: { color: Record<string, Record<string, { $value: string }>> } };
+  const node = (name: string) => name.split('/').reduce<unknown>((o, k) => (o as Record<string, unknown>)?.[k], T.color) as Tok | undefined;
+  const prim = (ref: string) => { const [h, s] = ref.slice(1, -1).split('.').slice(2); return T.primitive.color[h][s].$value; };
+  const hex = (name: string, mode: 'light' | 'dark') => { const t = node(name)!; return prim(mode === 'dark' ? t.$extensions!.modes!.dark! : t.$value); };
+  const lum = (h: string) => { const c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((x) => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+  const ratio = (a: string, b: string) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+  const pairs = contracts.flatMap(({ c }) => (c.accessibility?.contrast ?? []).map((p: { pair: string }) => p.pair.split(' (')[0].split(' on ').map((s: string) => s.trim())))
+    .filter(([a, b]: string[]) => node(a)?.$value && node(b)?.$value);
+
+  it('every semantic color has a dark value', () => {
+    const walk = (o: Record<string, unknown>, pre = ''): string[] => Object.entries(o).flatMap(([k, v]) => (v && typeof v === 'object' && '$value' in v ? [pre + k] : v && typeof v === 'object' ? walk(v as Record<string, unknown>, `${pre}${k}/`) : []));
+    expect(walk(T.color).filter((n) => !node(n)?.$extensions?.modes?.dark)).toEqual([]);
+  });
+  it.each(pairs.map(([a, b]: string[]) => [`${a} on ${b}`, a, b]))('%s keeps its contrast level in dark', (_, a, b) => {
+    const light = ratio(hex(a, 'light'), hex(b, 'light'));
+    const need = light >= 4.5 ? 4.5 : light >= 3 ? 3 : 0;
+    expect(ratio(hex(a, 'dark'), hex(b, 'dark'))).toBeGreaterThanOrEqual(need);
+  });
+});

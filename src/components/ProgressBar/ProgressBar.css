@@ -4,4 +4,4 @@
 .dd-progress__track { width: 100%; border-radius: var(--radius-full); background: var(--color-bg-sunken); overflow: hidden; }
 .dd-progress--M .dd-progress__track { height: 12px; }
 .dd-progress--S .dd-progress__track { height: 8px; }
-.dd-progress__fill { height: 100%; border-radius: var(--radius-full); background: var(--color-brand-accent); transition: width 250ms ease; }
+.dd-progress__fill { height: 100%; border-radius: var(--radius-full); background: var(--color-brand-accent); transition: width var(--motion-duration-slow) var(--motion-easing-standard); }
