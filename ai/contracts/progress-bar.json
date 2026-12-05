@@ -98,6 +98,24 @@
       "note": "Defaults to '<value>%'."
     }
   },
+  "composition": {
+    "contains": [],
+    "usedIn": [
+      "Lesson",
+      "Lesson Card",
+      "Onboarding Step - Brand",
+      "Onboarding Step - Light",
+      "Quiz",
+      "Stage Overview",
+      "Streak Card"
+    ],
+    "placement": [
+      "fixed region",
+      "inside component"
+    ],
+    "slots": [],
+    "aiPlaces": false
+  },
   "figmaProps": {
     "Label": {
       "type": "TEXT"

@@ -143,6 +143,26 @@
       "type": "string"
     }
   },
+  "composition": {
+    "contains": [
+      "Progress Bar",
+      "Tag"
+    ],
+    "usedIn": [
+      "Card Grid",
+      "Stage Overview",
+      "Tab Root"
+    ],
+    "placement": [
+      "inside pattern",
+      "slot"
+    ],
+    "slots": [
+      "Stage Overview · Lessons",
+      "Tab Root · Sections"
+    ],
+    "aiPlaces": true
+  },
   "figmaProps": {
     "Title": {
       "type": "TEXT"

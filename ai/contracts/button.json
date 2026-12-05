@@ -166,6 +166,27 @@
       "note": "In AI trees this is reported through UIRenderer onAction ({ region, action: 'press' })."
     }
   },
+  "composition": {
+    "contains": [],
+    "usedIn": [
+      "Auth Form",
+      "CTA Zone",
+      "Dialog",
+      "Empty State",
+      "Onboarding Step - Brand",
+      "Onboarding Step - Light",
+      "Search Bar",
+      "Section Header",
+      "Vocabulary Card"
+    ],
+    "placement": [
+      "fixed region",
+      "inside component",
+      "inside pattern"
+    ],
+    "slots": [],
+    "aiPlaces": false
+  },
   "variants": [
     {
       "name": "Primary",

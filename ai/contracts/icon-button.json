@@ -135,6 +135,27 @@
       "default": false
     }
   },
+  "composition": {
+    "contains": [],
+    "usedIn": [
+      "Bottom Nav",
+      "Chat Composer",
+      "Lesson Picker",
+      "Onboarding Step - Brand",
+      "Onboarding Step - Light",
+      "Search Bar",
+      "Streak Card",
+      "Top Bar",
+      "Vocabulary Card"
+    ],
+    "placement": [
+      "fixed region",
+      "inside component",
+      "inside pattern"
+    ],
+    "slots": [],
+    "aiPlaces": false
+  },
   "figmaProps": {
     "Icon": {
       "type": "INSTANCE_SWAP"

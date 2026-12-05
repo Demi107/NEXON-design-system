@@ -79,6 +79,17 @@
       "type": "boolean"
     }
   },
+  "composition": {
+    "contains": [],
+    "usedIn": [
+      "Bottom Nav"
+    ],
+    "placement": [
+      "inside component"
+    ],
+    "slots": [],
+    "aiPlaces": false
+  },
   "figmaProps": {
     "Label": {
       "type": "TEXT"

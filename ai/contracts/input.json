@@ -41,8 +41,7 @@
     "whyItMatters": "Typing is slow and error-prone for 4-10 year olds; a visible label and a friendly error keep the parent flow fast.",
     "useWhen": [
       "Sign up / sign in (Auth Form).",
-      "Kid's display name at onboarding.",
-      "Chat Composer (Banana Chat), search."
+      "Parent account and profile edits."
     ],
     "notFor": [
       {
@@ -52,6 +51,10 @@
       {
         "need": "Search with filters",
         "use": "Search Bar"
+      },
+      {
+        "need": "Typing to Banana",
+        "use": "Chat Composer (its own pill field)"
       }
     ]
   },
@@ -136,6 +139,17 @@
       "figma": "State=Disabled",
       "type": "boolean"
     }
+  },
+  "composition": {
+    "contains": [],
+    "usedIn": [
+      "Auth Form"
+    ],
+    "placement": [
+      "inside pattern"
+    ],
+    "slots": [],
+    "aiPlaces": false
   },
   "figmaProps": {
     "Label": {
@@ -306,7 +320,7 @@
     {
       "id": "input-placement",
       "severity": "error",
-      "rule": "Input is placed by patterns (Auth Form, Chat Composer), never directly in a slot by the AI.",
+      "rule": "Input comes with the Auth Form pattern, never directly in a slot by the AI.",
       "enforcedBy": "validateTree (slot-accepts)"
     },
     {
@@ -323,12 +337,7 @@
     }
   ],
   "examples": {
-    "do": [
-      {
-        "caption": "Chat: the Chat Composer pattern renders the Input (fixed region)",
-        "example": "Chat"
-      }
-    ],
+    "do": [],
     "dont": [
       {
         "caption": "Input placed straight into a slot",
@@ -345,7 +354,7 @@
     ]
   },
   "ai": {
-    "use": "Only through Auth Form and Chat Composer.",
+    "use": "Only through Auth Form (parent sign-in).",
     "avoid": "Placing Input in slots; asking kids for personal info.",
     "rules": [
       "Visible label, friendly error text."

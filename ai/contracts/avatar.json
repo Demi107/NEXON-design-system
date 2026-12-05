@@ -100,6 +100,17 @@
       "type": "string"
     }
   },
+  "composition": {
+    "contains": [],
+    "usedIn": [
+      "Settings"
+    ],
+    "placement": [
+      "fixed region"
+    ],
+    "slots": [],
+    "aiPlaces": false
+  },
   "figmaProps": {
     "Initials": {
       "type": "TEXT"

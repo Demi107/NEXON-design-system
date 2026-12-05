@@ -122,6 +122,17 @@
       "default": "Default"
     }
   },
+  "composition": {
+    "contains": [],
+    "usedIn": [
+      "Question Block"
+    ],
+    "placement": [
+      "inside pattern"
+    ],
+    "slots": [],
+    "aiPlaces": false
+  },
   "figmaProps": {
     "Label": {
       "type": "TEXT"

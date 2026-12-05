@@ -35,13 +35,6 @@ Use: Icon-only familiar actions (back, close, share, download, play). Comes insi
 Avoid: Free placement in slots; unfamiliar icons.
 Rules: Primary Inverse M = brand back button. · Overlay only on photos/artwork.
 
-### Input
-Single-line text entry with persistent label.
-Props: Label: text · Value: text · Helper: text · Show helper: bool · Error message: text · Trailing icon: bool · Trailing glyph: Icon/<name> · State: Default|Filled|Focus|Error|Disabled (=Default)
-Use: Only through Auth Form and Chat Composer.
-Avoid: Placing Input in slots; asking kids for personal info.
-Rules: Visible label, friendly error text.
-
 ### Top Bar
 Screen header.
 Props: Title: text · Show back: bool · Show action: bool · Type: Compact|Large title (=Compact)

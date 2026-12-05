@@ -99,6 +99,24 @@
       "type": "string"
     }
   },
+  "composition": {
+    "contains": [
+      "Color Swatch",
+      "Tool Button"
+    ],
+    "usedIn": [
+      "Fullscreen Drawing",
+      "Lesson"
+    ],
+    "placement": [
+      "fixed region",
+      "slot"
+    ],
+    "slots": [
+      "Lesson · Activity"
+    ],
+    "aiPlaces": true
+  },
   "figmaProps": {
     "Mode": {
       "type": "VARIANT",

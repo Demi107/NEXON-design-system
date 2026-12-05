@@ -122,6 +122,23 @@
       "default": "sky"
     }
   },
+  "composition": {
+    "contains": [
+      "Icon Button",
+      "Progress Bar",
+      "Tag"
+    ],
+    "usedIn": [
+      "Tab Root"
+    ],
+    "placement": [
+      "slot"
+    ],
+    "slots": [
+      "Tab Root · Sections"
+    ],
+    "aiPlaces": true
+  },
   "figmaProps": {
     "Title|Value|Body": {
       "type": "TEXT_LAYER"

@@ -109,6 +109,22 @@
       "note": "360-480."
     }
   },
+  "composition": {
+    "contains": [
+      "Timer",
+      "Tool Button"
+    ],
+    "usedIn": [
+      "Lesson"
+    ],
+    "placement": [
+      "slot"
+    ],
+    "slots": [
+      "Lesson · Activity"
+    ],
+    "aiPlaces": true
+  },
   "figmaProps": {
     "Timer|Magic Lens|Undo|Ask Banana": {
       "type": "EXPOSED_INSTANCE"

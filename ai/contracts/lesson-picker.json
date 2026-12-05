@@ -98,6 +98,20 @@
       "type": "boolean"
     }
   },
+  "composition": {
+    "contains": [
+      "Icon Button",
+      "Menu Item"
+    ],
+    "usedIn": [
+      "Lesson"
+    ],
+    "placement": [
+      "fixed region"
+    ],
+    "slots": [],
+    "aiPlaces": false
+  },
   "figmaProps": {
     "Title": {
       "type": "TEXT"

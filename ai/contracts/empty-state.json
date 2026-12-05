@@ -113,6 +113,20 @@
       "type": "ReactNode"
     }
   },
+  "composition": {
+    "contains": [
+      "Button"
+    ],
+    "usedIn": [
+      "Status - Empty",
+      "Status - Error"
+    ],
+    "placement": [
+      "fixed region"
+    ],
+    "slots": [],
+    "aiPlaces": false
+  },
   "figmaProps": {
     "Title": {
       "type": "TEXT"

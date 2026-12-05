@@ -90,6 +90,23 @@
       "default": "Running"
     }
   },
+  "composition": {
+    "contains": [],
+    "usedIn": [
+      "Fullscreen Drawing",
+      "Lesson",
+      "Practice Canvas"
+    ],
+    "placement": [
+      "fixed region",
+      "inside component",
+      "slot"
+    ],
+    "slots": [
+      "Lesson · Activity"
+    ],
+    "aiPlaces": true
+  },
   "figmaProps": {
     "Time": {
       "type": "TEXT"

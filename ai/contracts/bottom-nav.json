@@ -89,6 +89,20 @@
       "type": "() => void"
     }
   },
+  "composition": {
+    "contains": [
+      "Icon Button",
+      "Nav Item"
+    ],
+    "usedIn": [
+      "Tab Root"
+    ],
+    "placement": [
+      "fixed region"
+    ],
+    "slots": [],
+    "aiPlaces": false
+  },
   "figmaProps": {
     "Home|Lessons|Gallery|Me": {
       "type": "EXPOSED_INSTANCE"

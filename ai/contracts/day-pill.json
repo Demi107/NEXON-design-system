@@ -90,6 +90,13 @@
       "default": "Upcoming"
     }
   },
+  "composition": {
+    "contains": [],
+    "usedIn": [],
+    "placement": [],
+    "slots": [],
+    "aiPlaces": false
+  },
   "figmaProps": {
     "Weekday": {
       "type": "TEXT"

@@ -97,6 +97,26 @@
       "note": "White title on bg/brand."
     }
   },
+  "composition": {
+    "contains": [
+      "Icon Button"
+    ],
+    "usedIn": [
+      "Chat",
+      "Lesson",
+      "Lesson Result",
+      "Quiz",
+      "Settings",
+      "Stage Overview",
+      "Status - Empty",
+      "Tab Root"
+    ],
+    "placement": [
+      "fixed region"
+    ],
+    "slots": [],
+    "aiPlaces": false
+  },
   "figmaProps": {
     "Title": {
       "type": "TEXT"

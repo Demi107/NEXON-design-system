@@ -86,6 +86,17 @@
       "type": "boolean"
     }
   },
+  "composition": {
+    "contains": [],
+    "usedIn": [
+      "Tool Dock"
+    ],
+    "placement": [
+      "inside component"
+    ],
+    "slots": [],
+    "aiPlaces": false
+  },
   "figmaProps": {
     "Paint": {
       "type": "FILL_OVERRIDE",

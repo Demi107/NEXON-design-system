@@ -126,6 +126,26 @@
       "type": "IconName"
     }
   },
+  "composition": {
+    "contains": [],
+    "usedIn": [
+      "Lesson",
+      "Lesson Card",
+      "Lesson Result",
+      "Settings",
+      "Stage Overview",
+      "Streak Card"
+    ],
+    "placement": [
+      "fixed region",
+      "inside component",
+      "slot"
+    ],
+    "slots": [
+      "Lesson · Activity"
+    ],
+    "aiPlaces": true
+  },
   "figmaProps": {
     "Label": {
       "type": "TEXT"

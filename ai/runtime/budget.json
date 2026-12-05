@@ -5,10 +5,10 @@
   "perTemplate": [
     {
       "template": "Tab Root",
-      "digest": 1464,
-      "schema": 1850,
-      "components": 8,
-      "total": 6285
+      "digest": 2266,
+      "schema": 2036,
+      "components": 9,
+      "total": 7273
     },
     {
       "template": "Stage Overview",
@@ -61,17 +61,17 @@
     },
     {
       "template": "Chat",
-      "digest": 794,
-      "schema": 1723,
-      "components": 5,
-      "total": 5488
+      "digest": 681,
+      "schema": 1559,
+      "components": 4,
+      "total": 5211
     },
     {
       "template": "Settings",
-      "digest": 726,
-      "schema": 1448,
-      "components": 4,
-      "total": 5145
+      "digest": 1528,
+      "schema": 1634,
+      "components": 5,
+      "total": 6133
     },
     {
       "template": "Status - Empty",

@@ -98,6 +98,20 @@
       "type": "boolean"
     }
   },
+  "composition": {
+    "contains": [],
+    "usedIn": [
+      "Fullscreen Drawing",
+      "Practice Canvas",
+      "Tool Dock"
+    ],
+    "placement": [
+      "fixed region",
+      "inside component"
+    ],
+    "slots": [],
+    "aiPlaces": false
+  },
   "figmaProps": {
     "Label": {
       "type": "TEXT"

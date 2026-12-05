@@ -102,6 +102,21 @@
       "note": "Defaults to 'Banana'."
     }
   },
+  "composition": {
+    "contains": [],
+    "usedIn": [
+      "Chat",
+      "Lesson Result"
+    ],
+    "placement": [
+      "slot"
+    ],
+    "slots": [
+      "Chat · Messages",
+      "Lesson Result · Feedback"
+    ],
+    "aiPlaces": true
+  },
   "figmaProps": {
     "Message": {
       "type": "TEXT"

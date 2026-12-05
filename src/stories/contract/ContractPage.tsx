@@ -23,6 +23,7 @@ export interface ContractV1 extends Omit<Contract, 'variants' | 'states' | 'layo
   ai: { use: string; avoid: string; rules: string[] };
   migration: { replaces: string[] };
   figma: Contract['figma'] & { variantCount: number; boundTokens: string[] };
+  composition: { contains: string[]; usedIn: string[]; placement: string[]; slots: string[]; aiPlaces: boolean };
 }
 
 const ctx = goldenContext as LintContext;
@@ -85,6 +86,14 @@ export function ContractPage({ c, playground }: { c: ContractV1; playground?: Re
         <NotFor c={base} />
       </Section>
       <Section n={n()} title="Anatomy"><AnatomyParts c={base} /></Section>
+      <Section n={n()} title="Composition" lead={<>From <Code>ai/relationships.json</Code>: Figma nesting plus template regions. Explore all of it in Docs / Component relationships.</>}>
+        <Table head={['', '']} rows={[
+          ['Holds', c.composition.contains.length ? c.composition.contains.join(', ') : 'Nothing (leaf)'],
+          ['Used in', c.composition.usedIn.length ? c.composition.usedIn.join(', ') : 'Not used by a template or component yet'],
+          ['Placed as', c.composition.placement.join(', ') || '-'],
+          ['Slots that accept it', c.composition.slots.join(', ') || '- (the AI never places it on its own)'],
+        ].map(([a, b]) => [<b key="a">{a}</b>, b])} />
+      </Section>
       <Section n={n()} title="Props" lead="Code prop, the Figma property it mirrors, and the values allowed. AI trees use the Figma names.">
         <Props c={base} />
       </Section>

@@ -91,6 +91,17 @@
       "default": "Default"
     }
   },
+  "composition": {
+    "contains": [],
+    "usedIn": [
+      "Lesson Picker"
+    ],
+    "placement": [
+      "inside component"
+    ],
+    "slots": [],
+    "aiPlaces": false
+  },
   "figmaProps": {
     "Label": {
       "type": "TEXT"

@@ -81,6 +81,17 @@
       "note": "Accessible name when not inside a labelled List Row."
     }
   },
+  "composition": {
+    "contains": [],
+    "usedIn": [
+      "List Row"
+    ],
+    "placement": [
+      "inside component"
+    ],
+    "slots": [],
+    "aiPlaces": false
+  },
   "figmaProps": {
     "Value": {
       "type": "VARIANT",

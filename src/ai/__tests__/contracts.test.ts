@@ -68,3 +68,34 @@ describe('component contracts', () => {
     });
   });
 });
+
+describe('component relationships (ai/relationships.json)', () => {
+  const rel = JSON.parse(readFileSync(join(root, 'ai/relationships.json'), 'utf8')) as { nodes: { name: string; layer: string }[]; edges: { from: string; to: string; kind: string }[] };
+  const codeName: Record<string, string> = Object.fromEntries(contracts.filter(({ c }) => c.code).map(({ c }) => [c.component, String(c.code.export ?? c.code.import?.match(/\{ (\w+) \}/)?.[1] ?? '').split(' ')[0]]));
+  /** Components that no template or component nests yet: listed on purpose, with the reason. */
+  const STANDALONE: Record<string, string> = { 'Day Pill': 'Used by the My Streak screen, which is not a template yet.' };
+
+  it('has a node for every component', () => {
+    expect(components.map((c) => c.name).filter((n) => !rel.nodes.some((x) => x.name === n))).toEqual([]);
+  });
+
+  it('every component is used somewhere (or listed as standalone)', () => {
+    const used = new Set(rel.edges.map((e) => e.to));
+    expect(components.map((c) => c.name).filter((n) => !used.has(n) && !(n in STANDALONE))).toEqual([]);
+  });
+
+  it('contract composition blocks match the graph', () => {
+    for (const { c } of contracts) {
+      expect(c.composition.contains).toEqual([...new Set(rel.edges.filter((e) => e.from === c.component && e.kind === 'contains').map((e) => e.to))].sort());
+      expect(c.composition.usedIn).toEqual([...new Set(rel.edges.filter((e) => e.to === c.component).map((e) => e.from))].sort());
+    }
+  });
+
+  /** Figma nests these for looks only; code draws them inside the parent's own control. */
+  const VISUAL_ONLY: Record<string, string> = { 'Lesson Picker -> Icon Button': 'The whole trigger row is one <button>; a nested Icon Button would be a button inside a button.' };
+  const internal = (n: string) => /internal/.test(String(byName.get(n)?.code?.export ?? ''));
+  it.each(rel.edges.filter((e) => e.kind === 'contains' && byName.get(e.from)?.code?.source && codeName[e.to] && !internal(e.to) && !VISUAL_ONLY[`${e.from} -> ${e.to}`]).map((e) => [`${e.from} -> ${e.to}`, e]))('code mirrors Figma nesting: %s', (_, e) => {
+    const src = readFileSync(join(root, byName.get(e.from).code.source), 'utf8');
+    expect(src).toMatch(new RegExp(`<${codeName[e.to]}\\b`));
+  });
+});

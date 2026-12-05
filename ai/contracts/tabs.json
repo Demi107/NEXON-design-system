@@ -78,6 +78,19 @@
       "type": "(index) => void"
     }
   },
+  "composition": {
+    "contains": [
+      "Tab Item"
+    ],
+    "usedIn": [
+      "Lesson"
+    ],
+    "placement": [
+      "fixed region"
+    ],
+    "slots": [],
+    "aiPlaces": false
+  },
   "figmaProps": {
     "Tab 1..3": {
       "type": "EXPOSED_INSTANCE"

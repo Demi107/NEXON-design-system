@@ -71,6 +71,17 @@
       "type": "boolean"
     }
   },
+  "composition": {
+    "contains": [],
+    "usedIn": [
+      "Tabs"
+    ],
+    "placement": [
+      "inside component"
+    ],
+    "slots": [],
+    "aiPlaces": false
+  },
   "figmaProps": {
     "Label": {
       "type": "TEXT"

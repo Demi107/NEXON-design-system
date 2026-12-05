@@ -64,10 +64,9 @@ const patternDigests = Object.fromEntries(templates.patterns.map((p) => [p.name,
 
 /* ---------- 3. Which components each template can use ---------- */
 // Components a pattern renders internally (the model sets their props through the pattern).
-const PATTERN_USES = {
-  'CTA Zone': ['Button'], 'Question Block': ['Answer Option'], 'Card Grid': ['Lesson Card', 'Section Header'],
-  'Auth Form': ['Input', 'Button'], 'Chat Composer': ['Input', 'Icon Button'], 'Modal Overlay': ['Dialog', 'Button'], 'Section Header': [],
-};
+// From ai/relationships.json (Figma nesting), never written by hand.
+const relationships = JSON.parse(read('../ai/relationships.json'));
+const PATTERN_USES = Object.fromEntries(templates.patterns.map((p) => [p.name, relationships.edges.filter((e) => e.from === p.name && e.kind === 'contains').map((e) => e.to)]));
 const KNOWN = [...components.components.map((c) => c.name), ...EXTRA, ...templates.patterns.map((p) => p.name)];
 const namesIn = (text) => {
   const out = new Set();

@@ -99,6 +99,22 @@
       "type": "() => void"
     }
   },
+  "composition": {
+    "contains": [
+      "Button",
+      "Icon Button"
+    ],
+    "usedIn": [
+      "Tab Root"
+    ],
+    "placement": [
+      "slot"
+    ],
+    "slots": [
+      "Tab Root · Sections"
+    ],
+    "aiPlaces": true
+  },
   "figmaProps": {
     "Query": {
       "type": "TEXT"

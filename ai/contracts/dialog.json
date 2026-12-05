@@ -131,6 +131,19 @@
       "note": "Confirm only: the risky option."
     }
   },
+  "composition": {
+    "contains": [
+      "Button"
+    ],
+    "usedIn": [
+      "Modal Overlay"
+    ],
+    "placement": [
+      "inside pattern"
+    ],
+    "slots": [],
+    "aiPlaces": false
+  },
   "figmaProps": {
     "Title": {
       "type": "TEXT"

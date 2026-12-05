@@ -104,6 +104,23 @@
       "type": "() => void"
     }
   },
+  "composition": {
+    "contains": [
+      "Toggle"
+    ],
+    "usedIn": [
+      "Onboarding Step - Light",
+      "Settings"
+    ],
+    "placement": [
+      "slot"
+    ],
+    "slots": [
+      "Onboarding Step - Light · Illustration",
+      "Settings · Groups"
+    ],
+    "aiPlaces": true
+  },
   "figmaProps": {
     "Label": {
       "type": "TEXT"

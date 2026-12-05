@@ -114,6 +114,25 @@
       "type": "boolean"
     }
   },
+  "composition": {
+    "contains": [],
+    "usedIn": [
+      "Lesson",
+      "Onboarding Step - Brand",
+      "Onboarding Step - Light",
+      "Tab Root"
+    ],
+    "placement": [
+      "slot"
+    ],
+    "slots": [
+      "Lesson · Activity",
+      "Onboarding Step - Brand · Illustration",
+      "Onboarding Step - Light · Illustration",
+      "Tab Root · Sections"
+    ],
+    "aiPlaces": true
+  },
   "figmaProps": {
     "Label": {
       "type": "TEXT"

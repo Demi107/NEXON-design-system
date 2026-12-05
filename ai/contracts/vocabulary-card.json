@@ -112,6 +112,20 @@
       "type": "boolean"
     }
   },
+  "composition": {
+    "contains": [
+      "Button",
+      "Icon Button"
+    ],
+    "usedIn": [
+      "Lesson"
+    ],
+    "placement": [
+      "overlay"
+    ],
+    "slots": [],
+    "aiPlaces": true
+  },
   "figmaProps": {
     "Word": {
       "type": "TEXT"
