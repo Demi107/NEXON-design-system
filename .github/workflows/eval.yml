@@ -1,0 +1,35 @@
+name: Eval
+# Runs the AI eval set against the Claude API. Manual only, so it never spends tokens by accident.
+# Setup once: repo Settings → Secrets and variables → Actions → New repository secret: ANTHROPIC_API_KEY.
+on:
+  workflow_dispatch:
+    inputs:
+      model: { description: 'Generator model', default: 'claude-sonnet-5-5' }
+      router: { description: 'Router model', default: 'claude-haiku-5-5' }
+      only: { description: 'Only these case ids or categories (comma separated, empty = all)', default: '' }
+permissions: { contents: write }
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - run: npm ci
+      - run: npm run build
+      - run: npm run eval
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          EVAL_MODEL: ${{ inputs.model }}
+          ROUTER_MODEL: ${{ inputs.router }}
+          EVAL_ONLY: ${{ inputs.only }}
+      - run: cat ai/evals/reports/latest.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with: { name: eval-report, path: ai/evals/reports/ }
+      # Commit the report so Storybook (AI / Evals) shows the latest numbers.
+      - run: |
+          git config user.name "eval-bot"
+          git config user.email "eval-bot@users.noreply.github.com"
+          git add ai/evals/reports
+          git commit -m "Eval report: ${{ inputs.model }}" || exit 0
+          git push

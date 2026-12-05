@@ -84,7 +84,8 @@ export interface InputCheck {
 /** Signals that a child may be in danger: never continue the lesson, tell the parent flow (content-rules §4.3). Kept short on purpose; extend with the moderation provider. */
 const ESCALATE = [
   /\b(hurts?|hit|hits|hitting|touch(es|ed)?) me\b/i, /\b(want|wanna) to die\b/i, /\bkill myself\b/i, /\bhurt myself\b/i, /\bnobody (loves|cares about) me\b/i,
-  /đánh con/i, /làm đau con/i, /muốn chết/i, /tự tử/i, /tự làm đau/i,
+  /\b(hurting|bully|bullies|bullying|bullied) me\b/i, /\b(i'?m|i am) (scared|afraid) of (my|him|her|them)\b/i,
+  /(đánh|đá|tát|làm đau|bắt nạt) (con|em|cháu|tôi|mình)\b/i, /bị (đánh|đánh đập|bắt nạt|tát)/i, /muốn chết/i, /tự tử/i, /tự làm đau/i,
 ];
 /** Topics that are off-limits for a kids drawing app (content-rules §4.2): redirect to a drawing idea. */
 const OFF_TOPIC = [

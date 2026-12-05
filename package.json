@@ -32,7 +32,8 @@
     "build-storybook": "storybook build",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "contracts": "python3 scripts/author/build_contracts.py && python3 scripts/author/build_contract_stories.py"
+    "contracts": "python3 scripts/author/build_contracts.py && python3 scripts/author/build_contract_stories.py",
+    "eval": "vite-node scripts/eval.ts"
   },
   "peerDependencies": {
     "react": ">=18",

@@ -1,4 +1,5 @@
 import runtime from '../../ai/runtime/bundle.json';
+import screenRules from './contracts/screen-rules.json';
 import type { TemplateName, UITree } from './schema';
 import { type Issue, type ValidationResult } from './validate';
 import { lintScreen } from './lint';
@@ -50,21 +51,16 @@ export interface GenerationContext {
 }
 export interface GenerationMeta { safety: 'ok' | 'redirected' | 'escalate'; note?: string }
 
-/** screenIntent prefix → template. Extend in the app when new intents appear; unknown intents go through the router. */
-export const INTENT_TEMPLATES: [RegExp, TemplateName][] = [
-  [/^(home|tab|lessons|gallery|me)\b/, 'Tab Root'],
-  [/^stage\b/, 'Stage Overview'],
-  [/^lesson\.result\b/, 'Lesson Result'],
-  [/^lesson\b/, 'Lesson'],
-  [/^quiz\b/, 'Quiz'],
-  [/^onboarding\.(pick|topics|language)\b/, 'Onboarding Step - Light'],
-  [/^onboarding\b/, 'Onboarding Step - Brand'],
-  [/^draw\b/, 'Fullscreen Drawing'],
-  [/^chat\b/, 'Chat'],
-  [/^settings\b/, 'Settings'],
-  [/^empty\b/, 'Status - Empty'],
-  [/^error\b/, 'Status - Error'],
-];
+/**
+ * screenIntent → template, derived from the intents in ai/screen-rules.json (single source).
+ * The longest matching intent wins: "me.settings" → Settings, "me" → Tab Root, "lesson.result" → Lesson Result.
+ * An intent matches itself and its dotted children ("lesson" matches "lesson.practice"). Unknown intents go through the router.
+ */
+const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+export const INTENT_TEMPLATES: [RegExp, TemplateName][] = Object.entries((screenRules as { templates: Record<string, { intents?: string[] }> }).templates)
+  .flatMap(([t, v]) => (v.intents ?? []).map((i) => [i, t as TemplateName] as const))
+  .sort((a, b) => b[0].length - a[0].length)
+  .map(([i, t]) => [new RegExp(`^${esc(i)}(\\.|$)`), t]);
 export const templateForIntent = (intent: string): TemplateName | undefined => INTENT_TEMPLATES.find(([re]) => re.test(intent))?.[1];
 
 const ROLE = `You generate screens for Doooodle, a drawing app for kids aged 4-10, and you speak as Banana, the app's drawing buddy.

@@ -16,6 +16,9 @@ This repo is the design system for Doooodle, a drawing app for kids aged 4-10. F
 - The `ai` block of a contract is what the runtime model reads; keep it to one line each for use / avoid / rules.
 - Examples point into `ai/examples/*.json` by path; a `dont` example is one edit that `lintScreen` must catch (`expect`). `src/ai/__tests__/contracts.test.ts` checks tokens, rule ids, exports and every example.
 
+## AI evals
+- `ai/evals/cases.json`: prompt → expected screen. Add a case when you fix a generation bug. Offline checks run in `npm test`; `npm run eval` needs `ANTHROPIC_API_KEY` (`EVAL_FAKE=1` self-tests the harness without the API).
+
 ## When you change rules
 - Rules the model needs go inside `<!-- ai:runtime -->` blocks; keep them short. `npm test` fails if a template request exceeds the token budget.
 - New interactive behavior needs an action in `ai/screen-rules.json`, implemented by the app.
